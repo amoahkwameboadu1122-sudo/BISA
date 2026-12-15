@@ -76,7 +76,7 @@ declare req public.chat_requests; helper uuid;
 begin
  select * into req from public.chat_requests where id=p_request and status='waiting' for update;
  if not found then return null; end if;
- select p.id into helper from public.profiles p where p.id<>req.requester_id and p.chat_available=true and p.chat_last_seen>now()-interval '2 minutes'
+ select p.id into helper from public.profiles p where p.id<>req.requester_id and p.chat_available=true and p.chat_last_seen>now()-interval '2 minutes' and not exists(select 1 from public.chat_requests active where active.assigned_helper_id=p.id and active.status='matched')
  and ((p.chat_scope='everywhere') or (p.chat_scope='country' and lower(coalesce(p.chat_country,''))=lower(coalesce(req.country,''))) or
  (p.chat_scope='region' and lower(coalesce(p.chat_region,''))=lower(coalesce(req.region,'')) and lower(coalesce(p.chat_country,''))=lower(coalesce(req.country,''))) or
  (p.chat_scope='city' and lower(coalesce(p.chat_city,''))=lower(coalesce(req.city,'')) and lower(coalesce(p.chat_region,''))=lower(coalesce(req.region,''))) or
@@ -114,3 +114,12 @@ begin
  if p_status='available' then perform public.match_bisa_waiting_requests();end if;
 end;$$;
 grant execute on function public.set_bisa_chat_presence(text,text,text,text,text,text,double precision,double precision) to authenticated;
+
+create or replace function public.close_bisa_chat_request(p_request uuid) returns void language plpgsql security definer set search_path=public as $$
+begin
+ if auth.uid() is null then raise exception 'Sign in required.';end if;
+ if not exists(select 1 from public.chat_requests where id=p_request and (requester_id=auth.uid() or assigned_helper_id=auth.uid() or public.is_bisa_admin())) then raise exception 'You are not a participant in this chat.';end if;
+ update public.chat_requests set status='closed',updated_at=now() where id=p_request;
+ perform public.match_bisa_waiting_requests();
+end;$$;
+grant execute on function public.close_bisa_chat_request(uuid) to authenticated;
