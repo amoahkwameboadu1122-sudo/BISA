@@ -1,104 +1,34 @@
 <!DOCTYPE html>
-<!-- HTML5: Declares this document as HTML5 so browsers render elements and CSS properly. -->
 <html lang="en">
-<!-- HTML5: Root element of the page; lang="en" sets the language to English. -->
 <head>
-    <!-- HEAD: Holds page settings, title, Supabase SDK, and link to style.css. -->
     <meta charset="UTF-8">
-    <!-- META CHARSET: Ensures characters and symbols display properly. -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- VIEWPORT: Adapts the layout cleanly across phones, tablets, and laptops. -->
     <title>BISA - Let's Do Business &amp; Share Ideas</title>
-    <!-- TITLE: Sets the text displayed in the browser tab. -->
-
-    <!-- STYLESHEET LINK: Connects this HTML homepage directly to style.css inside B I S A WEBSITE. -->
     <link rel="stylesheet" href="style.css">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <style>
-        .footer-admin-trigger {
-            color: inherit;
-            text-decoration: none;
-            cursor: pointer;
-        }
-        .logo-placement-hero-top .hero-grid {
-            align-items: start;
-        }
-        .logo-placement-hero-top .hero-text-col::before {
-            content: "";
-            display: block;
-            width: 48px;
-            height: 48px;
-            margin-bottom: 14px;
-            background-image: var(--bisa-active-logo, none);
-            background-size: contain;
-            background-repeat: no-repeat;
-            background-position: left center;
-        }
-        .header-brand-wrap {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-        }
-        .header-logo-img {
-            width: 34px;
-            height: 34px;
-            object-fit: contain;
-            border-radius: 6px;
-        }
-        .footer-brand-highlight {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 4px 10px;
-            border-radius: var(--border-radius);
-            background-color: rgba(255, 176, 46, 0.16);
-        }
-        .category-icon-img {
-            width: 44px;
-            height: 44px;
-            object-fit: cover;
-            border-radius: 8px;
-            display: block;
-        }
-        .social-icon-img {
-            width: 22px;
-            height: 22px;
-            object-fit: contain;
-            display: block;
-        }
+        .footer-admin-trigger { color: inherit; text-decoration: none; cursor: pointer; }
+        .header-brand-wrap { display: inline-flex; align-items: center; gap: 10px; }
+        .header-logo-img { width: 34px; height: 34px; object-fit: contain; border-radius: 6px; }
+        .category-icon-img { width: 44px; height: 44px; object-fit: cover; border-radius: 8px; display: block; }
+        .social-icon-img { width: 22px; height: 22px; object-fit: contain; display: block; }
         .media-fallback-label {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 100%;
-            height: 100%;
-            min-height: 110px;
-            background: var(--bg-warm, #f6ede0);
-            color: var(--gray, #6c5867);
-            font-size: 12px;
-            font-weight: 600;
-            padding: 8px;
-            text-align: center;
-            border-radius: 8px;
+            display: inline-flex; align-items: center; justify-content: center;
+            width: 100%; height: 100%; min-height: 110px;
+            background: var(--bg-warm, #FFF1DA); color: var(--gray, #666);
+            font-size: 12px; font-weight: 600; padding: 8px; text-align: center; border-radius: 8px;
         }
     </style>
 </head>
 <body>
-    <!-- BODY: Contains all visible content on the webpage. -->
-
-    <!-- HEADER: Top bar holding the small BISA mark beside BISA and the navigation menu. -->
     <header class="header" id="siteHeader">
         <div class="container header-container" id="headerContainer">
-            <!-- LOGO: Small bisa-logo-mark.png placed right beside the BISA text inside the link. -->
-            <div class="header-brand-wrap" id="headerBrandWrap">
+            <div class="header-brand-wrap">
                 <a href="index.html" class="logo" id="siteLogoLink">
-                    <!-- ASSET PATH: Lvl 300 > AGD 341 Advanced Digital Graphic Design Software > Group 6 > B I S A WEBSITE > assets > bisa-logo-mark.png -->
                     <img src="assets/bisa-logo-mark.png" alt="BISA Logo Mark" id="headerLogoImg" class="header-logo-img">
                     <span id="siteLogoText">BISA</span>
                 </a>
             </div>
-
-            <!-- NAV: Main navigation menu linking across pages in B I S A WEBSITE. -->
             <nav class="nav" aria-label="Main Navigation">
                 <a href="index.html" class="nav-link active">Home</a>
                 <a href="about.html" class="nav-link">About</a>
@@ -110,13 +40,10 @@
         </div>
     </header>
 
-    <!-- MAIN: Unique core content of the BISA homepage. -->
     <main class="main">
-
-        <!-- HERO SECTION: Main banner with headline, action buttons, and hero artwork / slideshow. -->
+        <!-- HERO SECTION -->
         <section class="hero" id="homeHero" aria-labelledby="hero-heading">
             <div class="container hero-grid">
-                <!-- HERO TEXT COLUMN: Main headline, description, and call-to-action buttons. -->
                 <div class="hero-text-col hero-text">
                     <h1 class="hero-title" id="hero-heading">Let's Do Business &amp; Share Ideas</h1>
                     <p class="hero-description" id="homeHeroDescription">
@@ -127,51 +54,13 @@
                         <a href="business.html" class="button button-secondary">List Your Business</a>
                     </div>
                 </div>
-
-                <!-- HERO IMAGE / SLIDESHOW BOX -->
                 <div class="hero-image-box">
-                    <div class="hero-slideshow">
-                        <div class="slideshow-container" id="homeSlideshowContainer">
-                            <div class="slide active">
-                                <div class="slide-content">
-                                    <div class="slide-image">
-                                        <!-- ASSET PATH: Lvl 300 > AGD 341 Advanced Digital Graphic Design Software > Group 6 > B I S A WEBSITE > assets > bisa-flyer.png.png -->
-                                        <img src="assets/bisa-flyer.png.png" alt="BISA Campus Flyer - Find what you need, Connect with student businesses" class="hero-img">
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="slide">
-                                <div class="slide-content">
-                                    <div class="slide-text">
-                                        <h2 class="hero-title">Campus Fresh Chop</h2>
-                                        <p class="hero-description">Fresh campus meals &amp; snacks across campus.</p>
-                                    </div>
-                                    <div class="slide-image">
-                                        <img src="assets/chop-flyer.png" alt="Campus Fresh Chop" class="hero-img">
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="slide">
-                                <div class="slide-content">
-                                    <div class="slide-text">
-                                        <h2 class="hero-title">Luminex Energy Solutions</h2>
-                                        <p class="hero-description">Solar installations, energy audits &amp; creative services.</p>
-                                    </div>
-                                    <div class="slide-image">
-                                        <img src="assets/luminex-energy-solutions.png" alt="Luminex Energy Solutions" class="hero-img">
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <button type="button" class="slide-arrow prev" id="prevSlideBtn" aria-label="Previous slide">&lsaquo;</button>
-                        <button type="button" class="slide-arrow next" id="nextSlideBtn" aria-label="Next slide">&rsaquo;</button>
-                        <div class="slide-indicators" id="slideIndicators"></div>
-                    </div>
+                    <img src="assets/bisa-flyer.png.png" alt="BISA Campus Flyer" id="homeHeroImg" class="hero-img">
                 </div>
             </div>
         </section>
 
-        <!-- SEARCH SECTION: Search form sending ?q= to explore.html. -->
+        <!-- SEARCH SECTION -->
         <section class="search-section" aria-label="Search Campus Businesses">
             <div class="container">
                 <form class="search-form" action="explore.html" method="get">
@@ -181,108 +70,64 @@
             </div>
         </section>
 
-        <!-- CATEGORIES SECTION: Clickable category cards using your icons in assets/. -->
+        <!-- POPULAR CATEGORIES -->
         <section class="section" aria-labelledby="categories-heading">
             <div class="container">
                 <h2 class="section-title" id="categories-heading">Popular Categories</h2>
                 <div class="categories-grid" id="homeCategoriesGrid">
-                    <!-- CATEGORY 1: Food & Snacks -->
                     <a href="explore.html?category=Food%20%26%20Snacks" class="card category-card" data-category="Food & Snacks" data-fallback-icon="assets/food-snacks.png">
-                        <div class="category-icon">
-                            <!-- ASSET PATH: Lvl 300 > AGD 341 Advanced Digital Graphic Design Software > Group 6 > B I S A WEBSITE > assets > food-snacks.png -->
-                            <img src="assets/food-snacks.png" alt="Food and Snacks icon" class="category-icon-img">
-                        </div>
+                        <div class="category-icon"><img src="assets/food-snacks.png" alt="Food and Snacks" class="category-icon-img"></div>
                         <p class="category-name">Food &amp; Snacks</p>
                     </a>
-
-                    <!-- CATEGORY 2: Graphics & Art -->
                     <a href="explore.html?category=Graphics%20%26%20Art" class="card category-card" data-category="Graphics & Art" data-fallback-icon="assets/graphics-art.png">
-                        <div class="category-icon">
-                            <!-- ASSET PATH: Lvl 300 > AGD 341 Advanced Digital Graphic Design Software > Group 6 > B I S A WEBSITE > assets > graphics-art.png -->
-                            <img src="assets/graphics-art.png" alt="Graphics and Art icon" class="category-icon-img">
-                        </div>
+                        <div class="category-icon"><img src="assets/graphics-art.png" alt="Graphics and Art" class="category-icon-img"></div>
                         <p class="category-name">Graphics &amp; Art</p>
                     </a>
-
-                    <!-- CATEGORY 3: Web & Tech -->
                     <a href="explore.html?category=Web%20%26%20Tech" class="card category-card" data-category="Web & Tech" data-fallback-icon="assets/web-tech.png">
-                        <div class="category-icon">
-                            <!-- ASSET PATH: Lvl 300 > AGD 341 Advanced Digital Graphic Design Software > Group 6 > B I S A WEBSITE > assets > web-tech.png -->
-                            <img src="assets/web-tech.png" alt="Web and Tech icon" class="category-icon-img">
-                        </div>
+                        <div class="category-icon"><img src="assets/web-tech.png" alt="Web and Tech" class="category-icon-img"></div>
                         <p class="category-name">Web &amp; Tech</p>
                     </a>
-
-                    <!-- CATEGORY 4: Books & Notes -->
                     <a href="explore.html?category=Books%20%26%20Notes" class="card category-card" data-category="Books & Notes" data-fallback-icon="assets/books-notes.png">
-                        <div class="category-icon">
-                            <!-- ASSET PATH: Lvl 300 > AGD 341 Advanced Digital Graphic Design Software > Group 6 > B I S A WEBSITE > assets > books-notes.png -->
-                            <img src="assets/books-notes.png" alt="Books and Notes icon" class="category-icon-img">
-                        </div>
+                        <div class="category-icon"><img src="assets/books-notes.png" alt="Books and Notes" class="category-icon-img"></div>
                         <p class="category-name">Books &amp; Notes</p>
                     </a>
-
-                    <!-- CATEGORY 5: Laundry -->
                     <a href="explore.html?category=Laundry" class="card category-card" data-category="Laundry" data-fallback-icon="assets/laundry.png">
-                        <div class="category-icon">
-                            <!-- ASSET PATH: Lvl 300 > AGD 341 Advanced Digital Graphic Design Software > Group 6 > B I S A WEBSITE > assets > laundry.png -->
-                            <img src="assets/laundry.png" alt="Laundry icon" class="category-icon-img">
-                        </div>
+                        <div class="category-icon"><img src="assets/laundry.png" alt="Laundry" class="category-icon-img"></div>
                         <p class="category-name">Laundry</p>
                     </a>
-
-                    <!-- CATEGORY 6: Campus Services -->
                     <a href="explore.html?category=Campus%20Services" class="card category-card" data-category="Campus Services" data-fallback-icon="assets/campus-service.png">
-                        <div class="category-icon">
-                            <!-- ASSET PATH: Lvl 300 > AGD 341 Advanced Digital Graphic Design Software > Group 6 > B I S A WEBSITE > assets > campus-service.png -->
-                            <img src="assets/campus-service.png" alt="Campus Services icon" class="category-icon-img">
-                        </div>
+                        <div class="category-icon"><img src="assets/campus-service.png" alt="Campus Services" class="category-icon-img"></div>
                         <p class="category-name">Campus Services</p>
                     </a>
                 </div>
             </div>
         </section>
 
-        <!-- FEATURED BUSINESSES SECTION: Featured cards using your asset images + Supabase approved businesses. -->
+        <!-- FEATURED BUSINESSES -->
         <section class="section" aria-labelledby="featured-heading">
             <div class="container">
                 <h2 class="section-title" id="featured-heading">Featured on Campus</h2>
                 <div class="businesses-grid" id="featuredBusinessesGrid">
-                    <!-- BUSINESS CARD 1 -->
-                    <article class="card business-card" data-default-featured="true">
-                        <div class="business-img-box">
-                            <img src="assets/chop-flyer.png" alt="Chop">
-                        </div>
+                    <article class="card business-card">
+                        <div class="business-img-box"><img src="assets/chop-flyer.png" alt="Chop"></div>
                         <h3 class="business-name">Chop</h3>
                         <p class="business-desc">Fresh campus meals &amp; snacks delivered around campus.</p>
                         <a href="explore.html?q=Chop" class="business-link">View in Explore</a>
                     </article>
-
-                    <!-- BUSINESS CARD 2 -->
-                    <article class="card business-card" data-default-featured="true">
-                        <div class="business-img-box">
-                            <img src="assets/luminex-energy-solutions.png" alt="Luminex Energy Solutions">
-                        </div>
+                    <article class="card business-card">
+                        <div class="business-img-box"><img src="assets/luminex-energy-solutions.png" alt="Luminex Energy Solutions"></div>
                         <h3 class="business-name">Luminex Energy Solutions</h3>
                         <p class="business-desc">Brand identity, flyers &amp; motion graphics for students.</p>
                         <a href="explore.html?q=Luminex%20Energy%20Solutions" class="business-link">View in Explore</a>
                     </article>
-
-                    <!-- BUSINESS CARD 3 -->
-                    <article class="card business-card" data-default-featured="true">
-                        <div class="business-img-box">
-                            <img src="assets/kwams-flyer.jpeg" alt="Kwams Designs">
-                        </div>
+                    <article class="card business-card">
+                        <div class="business-img-box"><img src="assets/kwams-flyer.jpeg" alt="Kwams Designs"></div>
                         <h3 class="business-name">Kwams Designs</h3>
                         <p class="business-desc">Responsive websites, fixes, and student tech support.</p>
                         <a href="explore.html?q=Kwams%20Designs" class="business-link">View in Explore</a>
                     </article>
-
-                    <!-- BUSINESS CARD 4 -->
-                    <article class="card business-card" data-default-featured="true">
-                        <div class="business-img-box">
-                            <img src="assets/flute-flyer.png" alt="Bamboo Craft & Art">
-                        </div>
+                    <article class="card business-card">
+                        <div class="business-img-box"><img src="assets/flute-flyer.png" alt="Bamboo Craft & Art"></div>
                         <h3 class="business-name">Bamboo Craft &amp; Art</h3>
                         <p class="business-desc">Handmade crafts, flutes, and creative campus art.</p>
                         <a href="explore.html?q=Bamboo%20Craft%20%26%20Art" class="business-link">View in Explore</a>
@@ -291,16 +136,26 @@
             </div>
         </section>
 
+        <!-- LOGIN PROMPT MODAL ON LAUNCH (WHEN NOT SIGNED IN) -->
+        <dialog id="homeAuthPromptModal" class="policy-modal">
+            <div class="policy-content">
+                <p class="policy-alert"><strong>Sign In to BISA</strong></p>
+                <p class="policy-text">
+                    Welcome to BISA! Sign in or create an account to unlock full campus marketplace access without repeated policy prompts.
+                </p>
+                <div class="policy-actions">
+                    <button type="button" class="btn-close" id="dismissHomeAuthBtn">Browse as Guest</button>
+                    <a href="account.html" class="btn-agree">Sign In / Register</a>
+                </div>
+            </div>
+        </dialog>
     </main>
 
-    <!-- FOOTER: Bottom section with links, Facebook, Instagram, and WhatsApp icons, and copyright. -->
     <footer class="footer">
         <div class="container footer-content">
             <div class="footer-col">
-                <h4 id="footerBrandWrap">
-                    <a href="admin.html" class="footer-admin-trigger" id="footerBrandLink" title="Open Admin Portal">BISA</a>
-                </h4>
-                <p>Let's Do Business &amp; Share Ideas.</p>
+                <h4><a href="admin.html" class="footer-admin-trigger" id="footerBrandLink">BISA</a></h4>
+                <p id="footerTagline">Let's Do Business &amp; Share Ideas.</p>
             </div>
             <div class="footer-col">
                 <h4>Quick Links</h4>
@@ -317,378 +172,135 @@
             <div class="footer-col">
                 <h4>Socials</h4>
                 <div class="social-circles" id="footerSocialLinks">
-                    <!-- ASSET PATH: Lvl 300 > AGD 341 Advanced Digital Graphic Design Software > Group 6 > B I S A WEBSITE > assets > facebook.png -->
-                    <a href="#" class="circle" aria-label="BISA on Facebook">
-                        <img src="assets/facebook.png" alt="Facebook">
-                    </a>
-                    <!-- ASSET PATH: Lvl 300 > AGD 341 Advanced Digital Graphic Design Software > Group 6 > B I S A WEBSITE > assets > instagram.png -->
-                    <a href="#" class="circle" aria-label="BISA on Instagram">
-                        <img src="assets/instagram.png" alt="Instagram">
-                    </a>
-                    <!-- ASSET PATH: Lvl 300 > AGD 341 Advanced Digital Graphic Design Software > Group 6 > B I S A WEBSITE > assets > whatsapp.png -->
-                    <a href="#" class="circle" aria-label="BISA on WhatsApp">
-                        <img src="assets/whatsapp.png" alt="WhatsApp">
-                    </a>
+                    <a href="#" class="circle" aria-label="BISA on Facebook"><img src="assets/facebook.png" alt="Facebook"></a>
+                    <a href="#" class="circle" aria-label="BISA on Instagram"><img src="assets/instagram.png" alt="Instagram"></a>
+                    <a href="#" class="circle" aria-label="BISA on WhatsApp"><img src="assets/whatsapp.png" alt="WhatsApp"></a>
                 </div>
             </div>
         </div>
-        <div class="footer-bottom">
-            <p>&copy; 2026 BISA. All rights reserved.</p>
-        </div>
+        <div class="footer-bottom"><p>&copy; 2026 BISA. All rights reserved.</p></div>
     </footer>
 
     <script>
         (function () {
             const SUPABASE_URL = 'https://vrgbataasdiyyhtsmjsp.supabase.co';
             const SUPABASE_KEY = 'sb_publishable_cJh3pYYwrQDqWPSNJJOdGg_oEjRqqkY';
-            const sb = window.supabase && typeof window.supabase.createClient === 'function'
-                ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY)
-                : null;
+            const sb = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
 
-            const CONFIG_KEY = 'bisa_admin_config_v1';
             const LS_SETTINGS_KEY = 'bisa_settings_cache';
             const LS_BUSINESSES_KEY = 'bisa_businesses_cache';
-
-            const featuredGrid = document.getElementById('featuredBusinessesGrid');
-            let currentSlide = 0;
-            let currentSettings = {};
-            let approvedBusinesses = [];
+            const GUEST_DISMISS_KEY = 'bisa_guest_prompt_dismissed';
 
             function isSafeUrl(url) {
                 const raw = String(url || '').trim();
-                if (!raw) return false;
-                if (raw.startsWith('data:')) return false;
-                if (raw.startsWith('https://') || raw.startsWith('http://')) return true;
-                return !/^\s*(javascript|data|vbscript):/i.test(raw);
-            }
-
-            function attachFallback(imgEl, fallbackText) {
-                if (!imgEl) return;
-                imgEl.addEventListener('error', () => {
-                    const span = document.createElement('span');
-                    span.className = 'media-fallback-label';
-                    span.textContent = fallbackText || 'Image unavailable';
-                    imgEl.replaceWith(span);
-                }, { once: true });
-            }
-
-            function initSlideshowControls() {
-                const slides = Array.from(document.querySelectorAll('#homeSlideshowContainer .slide'));
-                const indicatorsWrap = document.getElementById('slideIndicators');
-                const prevBtn = document.getElementById('prevSlideBtn');
-                const nextBtn = document.getElementById('nextSlideBtn');
-
-                currentSlide = 0;
-
-                function showSlide(index) {
-                    if (!slides.length) return;
-                    currentSlide = (index + slides.length) % slides.length;
-                    slides.forEach((s, i) => s.classList.toggle('active', i === currentSlide));
-                    if (indicatorsWrap) {
-                        Array.from(indicatorsWrap.children).forEach((dot, i) => {
-                            dot.classList.toggle('active', i === currentSlide);
-                        });
-                    }
-                }
-
-                if (slides.length > 0 && indicatorsWrap) {
-                    indicatorsWrap.innerHTML = '';
-                    slides.forEach((_, idx) => {
-                        const dot = document.createElement('span');
-                        dot.className = 'indicator' + (idx === 0 ? ' active' : '');
-                        dot.addEventListener('click', () => showSlide(idx));
-                        indicatorsWrap.appendChild(dot);
-                    });
-                }
-
-                if (prevBtn) prevBtn.onclick = () => showSlide(currentSlide - 1);
-                if (nextBtn) nextBtn.onclick = () => showSlide(currentSlide + 1);
-            }
-
-            function mergeSupabaseFeaturedCards() {
-                if (!featuredGrid || !approvedBusinesses.length) return;
-
-                const featuredIds = new Set(
-                    Array.isArray(currentSettings?.site_assets?.featured_business_ids)
-                        ? currentSettings.site_assets.featured_business_ids.map(String)
-                        : []
-                );
-
-                const featuredItems = approvedBusinesses.filter((biz) => {
-                    if ((biz.status || '').toLowerCase() !== 'approved') return false;
-                    return biz.featured_on_campus === true || featuredIds.has(String(biz.id));
-                });
-
-                const existingNames = new Set(
-                    Array.from(featuredGrid.querySelectorAll('.business-name'))
-                        .map(el => (el.textContent || '').trim().toLowerCase())
-                );
-
-                featuredItems.forEach((biz) => {
-                    const bizName = (biz.business_name || biz.name || 'Campus Business').trim();
-                    if (!bizName || existingNames.has(bizName.toLowerCase())) return;
-
-                    const desc = biz.description || '';
-                    const imgUrl = isSafeUrl(biz.image_url) ? String(biz.image_url).trim() : '';
-
-                    const article = document.createElement('article');
-                    article.className = 'card business-card';
-
-                    const imgBox = document.createElement('div');
-                    imgBox.className = 'business-img-box';
-                    if (imgUrl) {
-                        const img = document.createElement('img');
-                        img.src = imgUrl;
-                        img.alt = bizName;
-                        attachFallback(img, 'Photo unavailable');
-                        imgBox.appendChild(img);
-                    } else {
-                        const span = document.createElement('span');
-                        span.className = 'media-fallback-label';
-                        span.textContent = 'No photo';
-                        imgBox.appendChild(span);
-                    }
-
-                    const h3 = document.createElement('h3');
-                    h3.className = 'business-name';
-                    h3.textContent = bizName;
-
-                    const p = document.createElement('p');
-                    p.className = 'business-desc';
-                    p.textContent = desc;
-
-                    const link = document.createElement('a');
-                    link.href = `explore.html?q=${encodeURIComponent(bizName)}`;
-                    link.className = 'business-link';
-                    link.textContent = 'View in Explore';
-
-                    article.appendChild(imgBox);
-                    article.appendChild(h3);
-                    article.appendChild(p);
-                    article.appendChild(link);
-
-                    featuredGrid.prepend(article);
-                    existingNames.add(bizName.toLowerCase());
-                });
-            }
-
-            function renderFooterSocials(cfg) {
-                const wrap = document.getElementById('footerSocialLinks');
-                if (!wrap) return;
-
-                const icons = cfg.social_icons || cfg.socialIcons || {};
-                const links = (cfg.site_assets && cfg.site_assets.social_links) || {};
-                const entries = Object.entries(icons).filter(([, url]) => isSafeUrl(url));
-
-                if (!entries.length) return;
-
-                wrap.innerHTML = '';
-                entries.forEach(([platform, iconUrl]) => {
-                    const href = links[platform] && isSafeUrl(links[platform]) ? links[platform] : '#';
-                    const el = document.createElement(href !== '#' ? 'a' : 'span');
-                    el.className = 'circle';
-                    if (href !== '#') {
-                        el.href = href;
-                        el.target = '_blank';
-                        el.rel = 'noopener noreferrer';
-                    }
-                    el.setAttribute('aria-label', platform);
-
-                    const img = document.createElement('img');
-                    img.src = String(iconUrl).trim();
-                    img.alt = platform;
-                    img.className = 'social-icon-img';
-                    img.addEventListener('error', () => {
-                        el.textContent = platform.slice(0, 2).toUpperCase();
-                    }, { once: true });
-
-                    el.appendChild(img);
-                    wrap.appendChild(el);
-                });
+                return Boolean(raw) && !/^\s*(javascript|data|vbscript):/i.test(raw);
             }
 
             function applySettings(cfg) {
                 if (!cfg) return;
-                currentSettings = { ...currentSettings, ...cfg };
+                const assets = cfg.site_assets || {};
+                const brand = cfg.brand_name || 'BISA';
+                document.getElementById('siteLogoText').textContent = brand;
+                document.getElementById('footerBrandLink').textContent = brand;
 
-                const brandText = cfg.brand_name || cfg.brandName || 'BISA';
-                const logoEl = document.getElementById('siteLogoText');
-                const footerBrandLink = document.getElementById('footerBrandLink');
-                if (logoEl) logoEl.textContent = brandText;
-                if (footerBrandLink) footerBrandLink.textContent = brandText;
+                if (cfg.main_headline) document.getElementById('hero-heading').textContent = cfg.main_headline;
+                if (cfg.hero_subtext) document.getElementById('homeHeroDescription').textContent = cfg.hero_subtext;
+                if (assets.footer_tagline) document.getElementById('footerTagline').textContent = assets.footer_tagline;
 
-                const mainHeadline = cfg.main_headline || cfg.mainHeadline;
-                if (mainHeadline) {
-                    const heroTitle = document.getElementById('hero-heading');
-                    if (heroTitle) heroTitle.textContent = mainHeadline;
+                if (cfg.logo_url && isSafeUrl(cfg.logo_url)) {
+                    document.getElementById('headerLogoImg').src = cfg.logo_url;
                 }
-
-                const heroSubtext = cfg.hero_subtext || cfg.heroSubtext;
-                if (heroSubtext) {
-                    const heroDesc = document.getElementById('homeHeroDescription');
-                    if (heroDesc) heroDesc.textContent = heroSubtext;
-                }
-
-                const activeLogo = cfg.logo_url || cfg.activeLogo;
-                const headerLogoImg = document.getElementById('headerLogoImg');
-                const headerContainer = document.getElementById('headerContainer');
-                const footerBrandWrap = document.getElementById('footerBrandWrap');
-                const placement = cfg.logo_placement || cfg.logoPlacement || 'header-left';
-
-                if (activeLogo && isSafeUrl(activeLogo) && headerLogoImg) {
-                    headerLogoImg.src = String(activeLogo).trim();
-                    headerLogoImg.alt = brandText + ' Logo';
-                    headerLogoImg.style.display = 'inline-block';
-                    document.documentElement.style.setProperty('--bisa-active-logo', `url("${String(activeLogo).trim()}")`);
-                }
-
-                if (headerContainer) {
-                    headerContainer.style.justifyContent = placement === 'header-center' ? 'center' : 'space-between';
-                }
-                document.body.classList.toggle('logo-placement-hero-top', placement === 'hero-top');
-                if (footerBrandWrap) {
-                    footerBrandWrap.classList.toggle('footer-brand-highlight', placement === 'footer-brand');
+                if (assets.hero_image_url && isSafeUrl(assets.hero_image_url)) {
+                    document.getElementById('homeHeroImg').src = assets.hero_image_url;
                 }
 
                 const catMedia = cfg.category_media || {};
                 document.querySelectorAll('#homeCategoriesGrid .category-card').forEach((card) => {
-                    const catName = card.dataset.category;
-                    const fallbackSrc = card.dataset.fallbackIcon || '';
-                    const iconBox = card.querySelector('.category-icon');
-                    const chosenUrl = isSafeUrl(catMedia[catName]) ? String(catMedia[catName]).trim() : fallbackSrc;
-                    if (iconBox && chosenUrl) {
-                        const img = document.createElement('img');
-                        img.src = chosenUrl;
-                        img.alt = `${catName} icon`;
-                        img.className = 'category-icon-img';
-                        if (fallbackSrc && chosenUrl !== fallbackSrc) {
-                            img.addEventListener('error', () => {
-                                img.src = fallbackSrc;
-                            }, { once: true });
-                        }
-                        iconBox.innerHTML = '';
-                        iconBox.appendChild(img);
+                    const cat = card.dataset.category;
+                    if (catMedia[cat] && isSafeUrl(catMedia[cat])) {
+                        const img = card.querySelector('img');
+                        if (img) img.src = catMedia[cat];
                     }
                 });
 
-                const rawSlides = Array.isArray(cfg.slideshow) && cfg.slideshow.length
-                    ? cfg.slideshow
-                    : (Array.isArray(cfg.slides) && cfg.slides.length ? cfg.slides : null);
-
-                if (rawSlides) {
-                    const container = document.getElementById('homeSlideshowContainer');
-                    if (container) {
-                        container.innerHTML = '';
-                        rawSlides.forEach((slide, idx) => {
-                            const slideEl = document.createElement('div');
-                            slideEl.className = 'slide' + (idx === 0 ? ' active' : '');
-
-                            const contentEl = document.createElement('div');
-                            contentEl.className = 'slide-content';
-
-                            if (slide.title || slide.subtitle || slide.caption) {
-                                const textCol = document.createElement('div');
-                                textCol.className = 'slide-text';
-
-                                if (slide.title) {
-                                    const h2 = document.createElement('h2');
-                                    h2.className = 'hero-title';
-                                    h2.textContent = slide.title;
-                                    textCol.appendChild(h2);
-                                }
-
-                                if (slide.subtitle || slide.caption) {
-                                    const p = document.createElement('p');
-                                    p.className = 'hero-description';
-                                    p.textContent = slide.subtitle || slide.caption;
-                                    textCol.appendChild(p);
-                                }
-
-                                contentEl.appendChild(textCol);
-                            }
-
-                            const imgSrc = slide.image_url || slide.image || '';
-                            if (imgSrc && isSafeUrl(imgSrc)) {
-                                const imgCol = document.createElement('div');
-                                imgCol.className = 'slide-image';
-                                const img = document.createElement('img');
-                                img.src = String(imgSrc).trim();
-                                img.alt = slide.title || 'Slide image';
-                                img.className = 'hero-img';
-                                attachFallback(img, 'Slide image unavailable');
-                                imgCol.appendChild(img);
-                                contentEl.appendChild(imgCol);
-                            }
-
-                            slideEl.appendChild(contentEl);
-                            container.appendChild(slideEl);
-                        });
-                        initSlideshowControls();
+                const links = assets.social_links || {};
+                const socialAnchors = document.querySelectorAll('#footerSocialLinks a');
+                ['facebook', 'instagram', 'whatsapp'].forEach((key, i) => {
+                    if (links[key] && isSafeUrl(links[key]) && socialAnchors[i]) {
+                        socialAnchors[i].href = links[key];
+                        socialAnchors[i].target = '_blank';
+                        socialAnchors[i].rel = 'noopener noreferrer';
                     }
-                }
-
-                renderFooterSocials(cfg);
-                mergeSupabaseFeaturedCards();
+                });
             }
 
-            if (sb) {
-                sb.auth.getSession().then(({ data }) => {
-                    const navLink = document.getElementById('navAccountLink');
-                    if (navLink && data && data.session) {
-                        navLink.textContent = 'Profile';
-                    }
-                }).catch(() => {});
+            function renderFeatured(list) {
+                const grid = document.getElementById('featuredBusinessesGrid');
+                const featured = list.filter((b) => (b.status || '').toLowerCase() === 'approved' && b.featured_on_campus);
+                if (!featured.length) return;
+
+                const existing = new Set(Array.from(grid.querySelectorAll('.business-name')).map((el) => el.textContent.trim().toLowerCase()));
+                featured.forEach((biz) => {
+                    const name = (biz.business_name || biz.name || '').trim();
+                    if (!name || existing.has(name.toLowerCase())) return;
+                    const article = document.createElement('article');
+                    article.className = 'card business-card';
+                    article.innerHTML = `
+                        <div class="business-img-box"><img src="${isSafeUrl(biz.image_url) ? biz.image_url : 'assets/bisa-flyer.png.png'}" alt="${name}"></div>
+                        <h3 class="business-name">${name}</h3>
+                        <p class="business-desc">${biz.description || ''}</p>
+                        <a href="explore.html?q=${encodeURIComponent(name)}" class="business-link">View in Explore</a>
+                    `;
+                    grid.prepend(article);
+                    existing.add(name.toLowerCase());
+                });
             }
 
-            document.querySelectorAll('img').forEach((img) => {
-                attachFallback(img, 'Image unavailable');
+            // Auth check: force sign-in prompt if user has not signed in
+            const authModal = document.getElementById('homeAuthPromptModal');
+            document.getElementById('dismissHomeAuthBtn').addEventListener('click', () => {
+                sessionStorage.setItem(GUEST_DISMISS_KEY, '1');
+                if (authModal.open) authModal.close();
             });
 
-            initSlideshowControls();
+            async function init() {
+                try {
+                    const cachedCfg = localStorage.getItem(LS_SETTINGS_KEY);
+                    if (cachedCfg) applySettings(JSON.parse(cachedCfg));
+                    const cachedBiz = localStorage.getItem(LS_BUSINESSES_KEY);
+                    if (cachedBiz) renderFeatured(JSON.parse(cachedBiz));
+                } catch (_) {}
 
-            try {
-                const cached = localStorage.getItem(LS_SETTINGS_KEY) || localStorage.getItem(CONFIG_KEY);
-                if (cached) applySettings(JSON.parse(cached));
-            } catch (_) {}
+                if (!sb) return;
 
-            try {
-                const rawBiz = localStorage.getItem(LS_BUSINESSES_KEY);
-                const cachedBiz = rawBiz ? JSON.parse(rawBiz) : [];
-                if (Array.isArray(cachedBiz)) {
-                    approvedBusinesses = cachedBiz.filter((b) => (b.status || '').toLowerCase() === 'approved');
-                    mergeSupabaseFeaturedCards();
+                const { data: sessionData } = await sb.auth.getSession();
+                const user = sessionData && sessionData.session && sessionData.session.user;
+                const navLink = document.getElementById('navAccountLink');
+
+                if (user) {
+                    if (navLink) navLink.textContent = 'Profile';
+                } else {
+                    if (navLink) navLink.textContent = 'Login';
+                    if (!sessionStorage.getItem(GUEST_DISMISS_KEY) && authModal && typeof authModal.showModal === 'function') {
+                        authModal.showModal();
+                    }
                 }
-            } catch (_) {}
 
-            if (sb) {
-                sb.from('bisa_settings')
-                    .select('*')
-                    .eq('id', 1)
-                    .maybeSingle()
-                    .then(({ data, error }) => {
-                        if (!error && data) {
-                            try {
-                                localStorage.setItem(LS_SETTINGS_KEY, JSON.stringify(data));
-                            } catch (_) {}
-                            applySettings(data);
-                        }
-                    })
-                    .catch(() => {});
+                const { data: settingsData } = await sb.from('bisa_settings').select('*').eq('id', 1).maybeSingle();
+                if (settingsData) {
+                    localStorage.setItem(LS_SETTINGS_KEY, JSON.stringify(settingsData));
+                    applySettings(settingsData);
+                }
 
-                sb.from('bisa_businesses')
-                    .select('*')
-                    .eq('status', 'approved')
-                    .order('created_at', { ascending: false })
-                    .then(({ data, error }) => {
-                        if (!error && Array.isArray(data)) {
-                            approvedBusinesses = data;
-                            mergeSupabaseFeaturedCards();
-                        }
-                    })
-                    .catch(() => {});
+                const { data: bizData } = await sb.from('bisa_businesses').select('*').eq('status', 'approved');
+                if (Array.isArray(bizData)) {
+                    localStorage.setItem(LS_BUSINESSES_KEY, JSON.stringify(bizData));
+                    renderFeatured(bizData);
+                }
             }
+
+            init();
         })();
     </script>
-
 </body>
 </html>
