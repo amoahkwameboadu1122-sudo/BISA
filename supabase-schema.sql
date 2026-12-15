@@ -155,3 +155,9 @@ grant execute on function public.set_bisa_chat_presence(text,text,text,text,text
 grant execute on function public.close_bisa_chat_request(uuid) to authenticated;
 grant execute on function public.is_bisa_chat_participant(uuid) to authenticated;
 grant execute on function public.is_bisa_admin() to authenticated;
+
+
+-- BISA optional-location and 24-hour waiting-queue update.
+alter table public.chat_requests add column if not exists expires_at timestamptz not null default (now() + interval '24 hours');
+create index if not exists chat_requests_waiting_expiry_idx on public.chat_requests(status, expires_at, created_at) where status='waiting';
+-- Matching and create-request functions are defined by migration bisa_optional_location_24h_chat_queue.
