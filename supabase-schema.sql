@@ -173,3 +173,13 @@ create index if not exists chat_requests_waiting_expiry_idx on public.chat_reque
 alter table public.businesses
  add column if not exists image_urls jsonb not null default '[]'::jsonb;
 notify pgrst, 'reload schema';
+
+
+-- BISA owner-submitted profile revisions and homepage slideshow video storage.
+alter table public.businesses add column if not exists opening_hours text, add column if not exists price_range text, add column if not exists service_area text, add column if not exists social_links jsonb not null default '{}'::jsonb;
+create table if not exists public.business_update_requests(id uuid primary key default gen_random_uuid(),business_id uuid not null references public.businesses(id) on delete cascade,owner_id uuid not null references public.profiles(id) on delete cascade,proposed_changes jsonb not null,status text not null default 'pending' check(status in('pending','approved','rejected')),submitted_at timestamptz not null default now(),reviewed_at timestamptz,reviewed_by uuid references public.profiles(id) on delete set null);
+alter table public.business_update_requests enable row level security;
+drop policy if exists business_update_requests_owner_read on public.business_update_requests;
+create policy business_update_requests_owner_read on public.business_update_requests for select to authenticated using(owner_id=auth.uid() or public.is_bisa_admin());
+grant select on public.business_update_requests to authenticated;
+-- Install the RPCs and storage policies from the Supabase migration: bisa_business_profile_updates_and_video_slides.
