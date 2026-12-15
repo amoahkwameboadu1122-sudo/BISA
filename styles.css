@@ -36,3 +36,6 @@ body.bisa-admin-mode{background:#f5f3f6}body.bisa-admin-mode>header,body.bisa-ad
 .chat-author{display:block;font-size:.7rem;margin-bottom:3px;color:#54234a}
 .chat-message.mine .chat-author{color:#ffe0ad}
 @media(max-width:560px){.bisa-chat-root{right:10px;bottom:10px}.bisa-chat-panel{height:min(76vh,690px)}}
+
+/* Business profile editor and mixed-media hero slides */
+.business-profile-manager{margin:24px 0;padding:22px;border:1px solid #eadfe7;border-radius:16px;background:#fffaf7}.business-profile-manager .form-panel{margin-top:18px}.owner-business-card{padding:15px 0;border-bottom:1px solid var(--line)}.owner-business-card .pending-note{font-size:.82rem;color:#9a681e}.owner-current-image{display:inline-flex;align-items:center;gap:5px;margin:4px}.owner-current-image img{width:88px;height:72px;object-fit:cover;border-radius:8px}.owner-current-image label{font-size:.72rem;display:flex;align-items:center;gap:3px}.hero-slide-video{width:100%;height:100%;object-fit:cover;background:#21121f}.hero-slide video::-webkit-media-controls{display:none!important}
