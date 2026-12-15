@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <!-- HTML: Metadata, stylesheet, and Supabase v2 SDK -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>BISA - About Us</title>
@@ -9,64 +8,63 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
-
-    <!-- HTML: Site navigation header -->
     <header class="header">
         <div class="container header-container">
-            <a href="index.html" class="logo" id="siteLogoText">BISA</a>
-            <nav class="nav">
+            <a href="index.html" class="logo">
+                <img src="assets/bisa-logo-mark.png" alt="BISA Logo Mark" id="headerLogoImg">
+                <span id="siteLogoText">BISA</span>
+            </a>
+            <nav class="nav" aria-label="Main Navigation">
                 <a href="index.html" class="nav-link">Home</a>
+                <a href="about.html" class="nav-link active">About</a>
                 <a href="explore.html" class="nav-link">Explore</a>
                 <a href="business.html" class="nav-link">List Your Business</a>
-                <a href="about.html" class="nav-link active">About</a>
                 <a href="contact.html" class="nav-link">Contact</a>
+                <a href="account.html" class="nav-link" id="navAccountLink">Login</a>
             </nav>
         </div>
     </header>
 
-    <!-- HTML: Main About Us content -->
     <main class="main">
-
-        <div class="page-header-section">
+        <section class="page-header-section" aria-labelledby="about-page-title">
             <div class="container">
                 <p class="breadcrumb">Home / About Us</p>
-                <h1 class="page-title" id="aboutPageTitle">About BISA</h1>
-                <p class="page-subtitle" id="aboutPageSubtitle">Empowering student entrepreneurs and connecting campus innovators.</p>
-            </div>
-        </div>
-
-        <section class="section about-section">
-            <div class="container about-grid">
-                <div class="about-text-content">
-                    <h2>Our Mission &amp; Vision</h2>
-                    <p>
-                        <strong>BISA</strong> stands for <strong>Business, Ideas, Sharing and Action</strong> (Motto: <em>"Think. Talk. Build."</em>).
-                        Our platform is designed to bridge the gap between talented student entrepreneurs offering unique products and services and the campus community looking for convenient, reliable solutions.
-                    </p>
-                    <p>
-                        Whether you provide graphic design, coding services, catering, or handmade crafts, BISA gives you the digital space to display your work, build your brand, and grow your customer base.
-                    </p>
-                </div>
-                <div class="about-image-box" id="aboutImageBox">
-                    <span class="image-placeholder-text" id="aboutPlaceholderText">BISA COMMUNITY</span>
-                </div>
+                <h1 class="page-title" id="about-page-title">About BISA</h1>
+                <p class="page-subtitle">Empowering student entrepreneurs and connecting campus innovators.</p>
             </div>
         </section>
 
+        <section class="section about-section" aria-labelledby="mission-vision-heading">
+            <div class="container about-grid">
+                <div class="about-text-content">
+                    <h2 id="mission-vision-heading">Our Mission &amp; Vision</h2>
+                    <p id="aboutMissionText">
+                        <strong>BISA</strong> stands for <strong>Business, Ideas, Sharing and Action</strong> (Motto: <em>"Think. Talk. Build."</em>).
+                        Our platform is designed to bridge the gap between talented student entrepreneurs offering unique products and services and the campus community looking for convenient, reliable solutions.
+                    </p>
+                    <p id="aboutVisionText">
+                        Whether you provide graphic design, coding services, catering, or handmade crafts, BISA gives you the digital space to display your work, build your brand, and grow your customer base.
+                    </p>
+                </div>
+                <div class="about-image-box">
+                    <img src="assets/bisa-logo-full.png" alt="BISA Community" id="aboutShowcaseImg" class="hero-img">
+                </div>
+            </div>
+        </section>
     </main>
 
-    <!-- HTML: Footer with Admin Portal link -->
     <footer class="footer">
         <div class="container footer-content">
             <div class="footer-col">
-                <h4><a href="admin.html" class="footer-admin-trigger" id="footerBrandLink" title="Open Admin Portal">BISA</a></h4>
-                <p>Let's Do Business &amp; Share Ideas.</p>
+                <h4><a href="admin.html" id="footerBrandLink">BISA</a></h4>
+                <p id="footerTagline">Let's Do Business &amp; Share Ideas.</p>
             </div>
             <div class="footer-col">
                 <h4>Quick Links</h4>
                 <a href="index.html">Home</a>
                 <a href="explore.html">Explore</a>
                 <a href="business.html">List Your Business</a>
+                <a href="account.html">Login &amp; Profile</a>
             </div>
             <div class="footer-col">
                 <h4>Support</h4>
@@ -75,83 +73,66 @@
             </div>
             <div class="footer-col">
                 <h4>Socials</h4>
-                <div class="social-circles">
-                    <span class="circle"></span>
-                    <span class="circle"></span>
-                    <span class="circle"></span>
+                <div class="social-circles" id="footerSocialLinks">
+                    <a href="#" class="circle" aria-label="BISA on Facebook"><img src="assets/facebook.png" alt="Facebook"></a>
+                    <a href="#" class="circle" aria-label="BISA on Instagram"><img src="assets/instagram.png" alt="Instagram"></a>
+                    <a href="#" class="circle" aria-label="BISA on WhatsApp"><img src="assets/whatsapp.png" alt="WhatsApp"></a>
                 </div>
             </div>
         </div>
-        <div class="footer-bottom">
-            <p>&copy; 2026 BISA. All rights reserved.</p>
-        </div>
+        <div class="footer-bottom"><p>&copy; 2026 BISA. All rights reserved.</p></div>
     </footer>
 
     <script>
-        // JS: Syncs site branding/assets from Supabase and provides Supabase Auth admin access
         (function () {
             const SUPABASE_URL = 'https://vrgbataasdiyyhtsmjsp.supabase.co';
-            const SUPABASE_ANON_KEY = 'sb_publishable_cJh3pYYwrQDqWPSNJJOdGg_oEjRqqkY';
-            const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-
+            const SUPABASE_KEY = 'sb_publishable_cJh3pYYwrQDqWPSNJJOdGg_oEjRqqkY';
+            const sb = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
             const LS_SETTINGS_KEY = 'bisa_settings_cache';
-            const LS_CONFIG_KEY = 'bisa_admin_config_v1';
 
-            function applyAboutSettings(cfg) {
+            function applySettings(cfg) {
                 if (!cfg) return;
-                const brand = cfg.brand_name || cfg.brandName;
-                if (brand) {
-                    const siteLogo = document.getElementById('siteLogoText');
-                    const footerLink = document.getElementById('footerBrandLink');
-                    if (siteLogo) siteLogo.textContent = brand;
-                    if (footerLink) footerLink.textContent = brand;
-                }
-
                 const assets = cfg.site_assets || {};
-                const aboutImgUrl = assets.about_image || assets.promo_flyer || '';
-                if (aboutImgUrl) {
-                    const box = document.getElementById('aboutImageBox');
-                    if (box) {
-                        box.style.border = 'none';
-                        box.innerHTML = `<img src="${aboutImgUrl}" alt="BISA Community">`;
-                    }
-                }
-            }
+                const brand = cfg.brand_name || 'BISA';
+                document.getElementById('siteLogoText').textContent = brand;
+                document.getElementById('footerBrandLink').textContent = brand;
+                if (cfg.logo_url) document.getElementById('headerLogoImg').src = cfg.logo_url;
+                if (cfg.about_mission) document.getElementById('aboutMissionText').textContent = cfg.about_mission;
+                if (cfg.about_vision) document.getElementById('aboutVisionText').textContent = cfg.about_vision;
+                if (assets.about_image_url) document.getElementById('aboutShowcaseImg').src = assets.about_image_url;
+                if (assets.footer_tagline) document.getElementById('footerTagline').textContent = assets.footer_tagline;
 
-            try {
-                const cached = JSON.parse(localStorage.getItem(LS_SETTINGS_KEY) || localStorage.getItem(LS_CONFIG_KEY) || 'null');
-                if (cached) applyAboutSettings(cached);
-            } catch (_) {}
-
-            sb.from('bisa_settings')
-                .select('*')
-                .eq('id', 1)
-                .maybeSingle()
-                .then(({ data, error }) => {
-                    if (!error && data) applyAboutSettings(data);
-                })
-                .catch(() => {});
-
-            const adminEmail = 'admin@bisa.edu.gh';
-            const footerAdminLink = document.getElementById('footerBrandLink');
-            if (footerAdminLink) {
-                footerAdminLink.addEventListener('click', async (e) => {
-                    e.preventDefault();
-                    const { data: { session } } = await sb.auth.getSession();
-                    if (session) {
-                        window.location.href = 'admin.html';
-                        return;
-                    }
-                    const password = prompt(`Enter admin credentials:\n\nAdmin Email: ${adminEmail}\n\nPassword:`);
-                    if (!password) return;
-                    const { error } = await sb.auth.signInWithPassword({ email: adminEmail, password });
-                    if (error) {
-                        alert('Invalid credentials. Please try again.');
-                    } else {
-                        window.location.href = 'admin.html';
+                const links = assets.social_links || {};
+                const socialAnchors = document.querySelectorAll('#footerSocialLinks a');
+                ['facebook', 'instagram', 'whatsapp'].forEach((key, i) => {
+                    if (links[key] && socialAnchors[i]) {
+                        socialAnchors[i].href = links[key];
+                        socialAnchors[i].target = '_blank';
+                        socialAnchors[i].rel = 'noopener noreferrer';
                     }
                 });
             }
+
+            async function init() {
+                try {
+                    const cached = localStorage.getItem(LS_SETTINGS_KEY);
+                    if (cached) applySettings(JSON.parse(cached));
+                } catch (_) {}
+
+                if (!sb) return;
+                const { data: sessionData } = await sb.auth.getSession();
+                if (sessionData && sessionData.session) {
+                    document.getElementById('navAccountLink').textContent = 'Profile';
+                }
+
+                const { data } = await sb.from('bisa_settings').select('*').eq('id', 1).maybeSingle();
+                if (data) {
+                    localStorage.setItem(LS_SETTINGS_KEY, JSON.stringify(data));
+                    applySettings(data);
+                }
+            }
+
+            init();
         })();
     </script>
 </body>
