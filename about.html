@@ -1,19 +1,77 @@
 <!DOCTYPE html>
+<!-- HTML5: Declares this document as HTML5 so browsers render elements and CSS properly. -->
 <html lang="en">
+<!-- HTML5: Root element of the page; lang="en" sets the language to English. -->
 <head>
+    <!-- HEAD: Holds page settings, title, Supabase SDK, and link to style.css. -->
     <meta charset="UTF-8">
+    <!-- META CHARSET: Ensures characters and symbols display properly. -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- VIEWPORT: Adapts the layout cleanly across phones, tablets, and laptops. -->
     <title>BISA - About Us</title>
+    <!-- TITLE: Sets the text shown in the browser tab. -->
+
+    <!-- STYLESHEET LINK: Connects this About page directly to style.css inside B I S A WEBSITE. -->
     <link rel="stylesheet" href="style.css">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <style>
+        .logo-placement-hero-top .about-grid {
+            align-items: start;
+        }
+        .logo-placement-hero-top .about-text-content::before {
+            content: "";
+            display: block;
+            width: 48px;
+            height: 48px;
+            margin-bottom: 14px;
+            background-image: var(--bisa-active-logo, none);
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: left center;
+        }
+        .header-brand-wrap {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .header-logo-img {
+            width: 34px;
+            height: 34px;
+            object-fit: contain;
+            border-radius: 6px;
+        }
+        .footer-brand-highlight {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 4px 10px;
+            border-radius: var(--border-radius);
+            background-color: rgba(255, 176, 46, 0.16);
+        }
+        .social-icon-img {
+            width: 22px;
+            height: 22px;
+            object-fit: contain;
+            display: block;
+        }
+    </style>
 </head>
 <body>
-    <header class="header">
-        <div class="container header-container">
-            <a href="index.html" class="logo">
-                <img src="assets/bisa-logo-mark.png" alt="BISA Logo Mark" id="headerLogoImg">
-                <span id="siteLogoText">BISA</span>
-            </a>
+    <!-- BODY: Contains all visible content on the About page. -->
+
+    <!-- HEADER: Top bar holding the BISA logo mark, brand name, and navigation menu. -->
+    <header class="header" id="siteHeader">
+        <div class="container header-container" id="headerContainer">
+            <!-- LOGO: Small bisa-logo-mark.png placed right beside the BISA text inside the link. -->
+            <div class="header-brand-wrap" id="headerBrandWrap">
+                <a href="index.html" class="logo" id="siteLogoLink">
+                    <!-- ASSET PATH: Lvl 300 > AGD 341 Advanced Digital Graphic Design Software > Group 6 > B I S A WEBSITE > assets > bisa-logo-mark.png -->
+                    <img src="assets/bisa-logo-mark.png" alt="BISA Logo Mark" id="headerLogoImg" class="header-logo-img">
+                    <span id="siteLogoText">BISA</span>
+                </a>
+            </div>
+
+            <!-- NAV: Main navigation menu linking across pages in B I S A WEBSITE. -->
             <nav class="nav" aria-label="Main Navigation">
                 <a href="index.html" class="nav-link">Home</a>
                 <a href="about.html" class="nav-link active">About</a>
@@ -25,7 +83,10 @@
         </div>
     </header>
 
+    <!-- MAIN: Unique core content of the About page. -->
     <main class="main">
+
+        <!-- PAGE HEADER SECTION: Breadcrumb trail, main page heading, and subtitle. -->
         <section class="page-header-section" aria-labelledby="about-page-title">
             <div class="container">
                 <p class="breadcrumb">Home / About Us</p>
@@ -34,6 +95,7 @@
             </div>
         </section>
 
+        <!-- ABOUT CONTENT SECTION: Mission & Vision text on the left and BISA community artwork on the right. -->
         <section class="section about-section" aria-labelledby="mission-vision-heading">
             <div class="container about-grid">
                 <div class="about-text-content">
@@ -46,18 +108,24 @@
                         Whether you provide graphic design, coding services, catering, or handmade crafts, BISA gives you the digital space to display your work, build your brand, and grow your customer base.
                     </p>
                 </div>
+
                 <div class="about-image-box">
-                    <img src="assets/bisa-logo-full.png" alt="BISA Community" id="aboutShowcaseImg" class="hero-img">
+                    <!-- ASSET PATH: Lvl 300 > AGD 341 Advanced Digital Graphic Design Software > Group 6 > B I S A WEBSITE > assets > bisa-logo-full.png -->
+                    <img src="assets/bisa-logo-full.png" alt="BISA Community - Business, Ideas, Sharing and Action" id="aboutShowcaseImg" class="hero-img">
                 </div>
             </div>
         </section>
+
     </main>
 
+    <!-- FOOTER: Bottom section with links, Facebook, Instagram, and WhatsApp icons, and copyright. -->
     <footer class="footer">
         <div class="container footer-content">
             <div class="footer-col">
-                <h4><a href="admin.html" id="footerBrandLink">BISA</a></h4>
-                <p id="footerTagline">Let's Do Business &amp; Share Ideas.</p>
+                <h4 id="footerBrandWrap">
+                    <a href="admin.html" class="footer-admin-trigger" id="footerBrandLink" title="Open Admin Portal">BISA</a>
+                </h4>
+                <p>Let's Do Business &amp; Share Ideas.</p>
             </div>
             <div class="footer-col">
                 <h4>Quick Links</h4>
@@ -74,66 +142,163 @@
             <div class="footer-col">
                 <h4>Socials</h4>
                 <div class="social-circles" id="footerSocialLinks">
-                    <a href="#" class="circle" aria-label="BISA on Facebook"><img src="assets/facebook.png" alt="Facebook"></a>
-                    <a href="#" class="circle" aria-label="BISA on Instagram"><img src="assets/instagram.png" alt="Instagram"></a>
-                    <a href="#" class="circle" aria-label="BISA on WhatsApp"><img src="assets/whatsapp.png" alt="WhatsApp"></a>
+                    <!-- ASSET PATH: Lvl 300 > AGD 341 Advanced Digital Graphic Design Software > Group 6 > B I S A WEBSITE > assets > facebook.png -->
+                    <a href="#" class="circle" aria-label="BISA on Facebook">
+                        <img src="assets/facebook.png" alt="Facebook">
+                    </a>
+                    <!-- ASSET PATH: Lvl 300 > AGD 341 Advanced Digital Graphic Design Software > Group 6 > B I S A WEBSITE > assets > instagram.png -->
+                    <a href="#" class="circle" aria-label="BISA on Instagram">
+                        <img src="assets/instagram.png" alt="Instagram">
+                    </a>
+                    <!-- ASSET PATH: Lvl 300 > AGD 341 Advanced Digital Graphic Design Software > Group 6 > B I S A WEBSITE > assets > whatsapp.png -->
+                    <a href="#" class="circle" aria-label="BISA on WhatsApp">
+                        <img src="assets/whatsapp.png" alt="WhatsApp">
+                    </a>
                 </div>
             </div>
         </div>
-        <div class="footer-bottom"><p>&copy; 2026 BISA. All rights reserved.</p></div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 BISA. All rights reserved.</p>
+        </div>
     </footer>
 
     <script>
         (function () {
             const SUPABASE_URL = 'https://vrgbataasdiyyhtsmjsp.supabase.co';
             const SUPABASE_KEY = 'sb_publishable_cJh3pYYwrQDqWPSNJJOdGg_oEjRqqkY';
-            const sb = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
+            const sb = window.supabase && typeof window.supabase.createClient === 'function'
+                ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY)
+                : null;
+
+            const CONFIG_KEY = 'bisa_admin_config_v1';
             const LS_SETTINGS_KEY = 'bisa_settings_cache';
 
-            function applySettings(cfg) {
-                if (!cfg) return;
-                const assets = cfg.site_assets || {};
-                const brand = cfg.brand_name || 'BISA';
-                document.getElementById('siteLogoText').textContent = brand;
-                document.getElementById('footerBrandLink').textContent = brand;
-                if (cfg.logo_url) document.getElementById('headerLogoImg').src = cfg.logo_url;
-                if (cfg.about_mission) document.getElementById('aboutMissionText').textContent = cfg.about_mission;
-                if (cfg.about_vision) document.getElementById('aboutVisionText').textContent = cfg.about_vision;
-                if (assets.about_image_url) document.getElementById('aboutShowcaseImg').src = assets.about_image_url;
-                if (assets.footer_tagline) document.getElementById('footerTagline').textContent = assets.footer_tagline;
+            function isSafeUrl(url) {
+                const raw = String(url || '').trim();
+                if (!raw) return false;
+                if (raw.startsWith('data:')) return false;
+                if (raw.startsWith('https://') || raw.startsWith('http://')) return true;
+                return !/^\s*(javascript|data|vbscript):/i.test(raw);
+            }
 
-                const links = assets.social_links || {};
-                const socialAnchors = document.querySelectorAll('#footerSocialLinks a');
-                ['facebook', 'instagram', 'whatsapp'].forEach((key, i) => {
-                    if (links[key] && socialAnchors[i]) {
-                        socialAnchors[i].href = links[key];
-                        socialAnchors[i].target = '_blank';
-                        socialAnchors[i].rel = 'noopener noreferrer';
+            function renderFooterSocials(cfg) {
+                const wrap = document.getElementById('footerSocialLinks');
+                if (!wrap) return;
+
+                const icons = cfg.social_icons || cfg.socialIcons || {};
+                const links = (cfg.site_assets && cfg.site_assets.social_links) || {};
+                const entries = Object.entries(icons).filter(([, url]) => isSafeUrl(url));
+
+                if (!entries.length) return;
+
+                wrap.innerHTML = '';
+                entries.forEach(([platform, iconUrl]) => {
+                    const href = links[platform] && isSafeUrl(links[platform]) ? links[platform] : '#';
+                    const el = document.createElement(href !== '#' ? 'a' : 'span');
+                    el.className = 'circle';
+                    if (href !== '#') {
+                        el.href = href;
+                        el.target = '_blank';
+                        el.rel = 'noopener noreferrer';
                     }
+                    el.setAttribute('aria-label', platform);
+
+                    const img = document.createElement('img');
+                    img.src = String(iconUrl).trim();
+                    img.alt = platform;
+                    img.className = 'social-icon-img';
+                    img.addEventListener('error', () => {
+                        el.textContent = platform.slice(0, 2).toUpperCase();
+                    }, { once: true });
+
+                    el.appendChild(img);
+                    wrap.appendChild(el);
                 });
             }
 
-            async function init() {
-                try {
-                    const cached = localStorage.getItem(LS_SETTINGS_KEY);
-                    if (cached) applySettings(JSON.parse(cached));
-                } catch (_) {}
+            function applySettings(cfg) {
+                if (!cfg) return;
 
-                if (!sb) return;
-                const { data: sessionData } = await sb.auth.getSession();
-                if (sessionData && sessionData.session) {
-                    document.getElementById('navAccountLink').textContent = 'Profile';
+                const brandText = cfg.brand_name || cfg.brandName || 'BISA';
+                const logoEl = document.getElementById('siteLogoText');
+                const footerBrandLink = document.getElementById('footerBrandLink');
+                if (logoEl) logoEl.textContent = brandText;
+                if (footerBrandLink) footerBrandLink.textContent = brandText;
+
+                const activeLogo = cfg.logo_url || cfg.activeLogo;
+                const headerLogoImg = document.getElementById('headerLogoImg');
+                const headerContainer = document.getElementById('headerContainer');
+                const footerBrandWrap = document.getElementById('footerBrandWrap');
+                const placement = cfg.logo_placement || cfg.logoPlacement || 'header-left';
+
+                if (activeLogo && isSafeUrl(activeLogo) && headerLogoImg) {
+                    headerLogoImg.src = String(activeLogo).trim();
+                    headerLogoImg.alt = brandText + ' Logo';
+                    headerLogoImg.style.display = 'inline-block';
+                    document.documentElement.style.setProperty('--bisa-active-logo', `url("${String(activeLogo).trim()}")`);
                 }
 
-                const { data } = await sb.from('bisa_settings').select('*').eq('id', 1).maybeSingle();
-                if (data) {
-                    localStorage.setItem(LS_SETTINGS_KEY, JSON.stringify(data));
-                    applySettings(data);
+                if (headerContainer) {
+                    headerContainer.style.justifyContent = placement === 'header-center' ? 'center' : 'space-between';
                 }
+                document.body.classList.toggle('logo-placement-hero-top', placement === 'hero-top');
+                if (footerBrandWrap) {
+                    footerBrandWrap.classList.toggle('footer-brand-highlight', placement === 'footer-brand');
+                }
+
+                if (cfg.about_mission) {
+                    const missionEl = document.getElementById('aboutMissionText');
+                    if (missionEl) missionEl.textContent = cfg.about_mission;
+                }
+                if (cfg.about_vision) {
+                    const visionEl = document.getElementById('aboutVisionText');
+                    if (visionEl) visionEl.textContent = cfg.about_vision;
+                }
+                const aboutImgUrl = (cfg.site_assets && cfg.site_assets.about_image_url) || cfg.about_image_url;
+                if (aboutImgUrl && isSafeUrl(aboutImgUrl)) {
+                    const aboutImg = document.getElementById('aboutShowcaseImg');
+                    if (aboutImg) {
+                        aboutImg.src = String(aboutImgUrl).trim();
+                        aboutImg.addEventListener('error', () => {
+                            aboutImg.src = 'assets/bisa-logo-full.png';
+                        }, { once: true });
+                    }
+                }
+
+                renderFooterSocials(cfg);
             }
 
-            init();
+            if (sb) {
+                sb.auth.getSession().then(({ data }) => {
+                    const navLink = document.getElementById('navAccountLink');
+                    if (navLink && data && data.session) {
+                        navLink.textContent = 'Profile';
+                    }
+                }).catch(() => {});
+            }
+
+            try {
+                const cached = localStorage.getItem(LS_SETTINGS_KEY) || localStorage.getItem(CONFIG_KEY);
+                if (cached) applySettings(JSON.parse(cached));
+            } catch (_) {}
+
+            if (sb) {
+                sb.from('bisa_settings')
+                    .select('*')
+                    .eq('id', 1)
+                    .maybeSingle()
+                    .then(({ data, error }) => {
+                        if (!error && data) {
+                            try {
+                                localStorage.setItem(LS_SETTINGS_KEY, JSON.stringify(data));
+                            } catch (_) {}
+                            applySettings(data);
+                        }
+                    })
+                    .catch(() => {});
+            }
         })();
     </script>
+
 </body>
 </html>
