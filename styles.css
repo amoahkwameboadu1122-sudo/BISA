@@ -39,3 +39,38 @@ body.bisa-admin-mode{background:#f5f3f6}body.bisa-admin-mode>header,body.bisa-ad
 
 /* Business profile editor and mixed-media hero slides */
 .business-profile-manager{margin:24px 0;padding:22px;border:1px solid #eadfe7;border-radius:16px;background:#fffaf7}.business-profile-manager .form-panel{margin-top:18px}.owner-business-card{padding:15px 0;border-bottom:1px solid var(--line)}.owner-business-card .pending-note{font-size:.82rem;color:#9a681e}.owner-current-image{display:inline-flex;align-items:center;gap:5px;margin:4px}.owner-current-image img{width:88px;height:72px;object-fit:cover;border-radius:8px}.owner-current-image label{font-size:.72rem;display:flex;align-items:center;gap:3px}.hero-slide-video{width:100%;height:100%;object-fit:cover;background:#21121f}.hero-slide video::-webkit-media-controls{display:none!important}
+
+/* Public member portfolio */
+.member-portfolio-manager{margin:25px 0 32px;padding:24px;background:#fff;border:1px solid #eadfe7;border-radius:18px;box-shadow:0 8px 28px rgba(84,35,74,.06)}
+.member-portfolio-manager h2{color:var(--plum);margin:5px 0 8px}
+.member-directory-section{border-top:1px solid var(--line)}
+.member-directory-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.member-card{display:flex;flex-direction:column;background:#fff;border:1px solid #efe3e1;border-radius:17px;overflow:hidden;box-shadow:0 7px 25px rgba(84,35,74,.05);transition:transform .2s,box-shadow .2s}
+.member-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.member-card>img,.member-card-avatar{width:100%;height:190px;object-fit:cover;background:var(--gradient)}
+.member-card-avatar{display:flex;align-items:center;justify-content:center;color:#fff;font-size:4rem;font-weight:900}
+.member-card-copy{padding:17px;display:flex;flex-direction:column;align-items:flex-start;flex:1}
+.member-card-copy h3{color:var(--plum);margin:8px 0 4px}
+.member-card-copy p{margin:4px 0 12px;color:var(--muted);font-size:.92rem}
+.member-card-copy small{color:var(--muted)}
+.member-card-link{margin-top:auto;padding-top:13px;color:var(--coral);font-weight:800;font-size:.85rem}
+.member-hero{display:flex;align-items:center;gap:28px;padding:28px;background:linear-gradient(120deg,#fff1da,#fffaf3);border:1px solid #f0e2d1;border-radius:22px;margin-bottom:26px}
+.member-avatar{width:150px;height:150px;border-radius:50%;object-fit:cover;border:5px solid #fff;box-shadow:var(--shadow);flex:0 0 auto}
+.member-avatar-fallback{display:flex;align-items:center;justify-content:center;background:var(--gradient);color:#fff;font-size:3.5rem;font-weight:900}
+.member-hero h1{color:var(--plum);margin:7px 0;font-size:clamp(2rem,4vw,3.4rem)}
+.member-hero h2{font-size:1.15rem;color:#6d5268;font-weight:600;margin:0}
+.member-hero p{color:var(--muted)}
+.member-profile-section{background:#fff;border:1px solid #efe3e1;border-radius:17px;padding:24px;margin:18px 0}
+.member-profile-section h2{color:var(--plum);margin:0 0 13px}
+.member-profile-section>p{white-space:pre-wrap;color:var(--muted)}
+.portfolio-tags{display:flex;gap:9px;flex-wrap:wrap}
+.portfolio-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.portfolio-work{margin:0;min-width:0}
+.portfolio-work img,.portfolio-work video{width:100%;height:220px;object-fit:cover;border-radius:12px;background:#241624}
+.portfolio-work p{font-size:.85rem;color:var(--muted);margin:5px 2px}
+.portfolio-media-item{display:inline-flex;flex-direction:column;gap:5px;width:120px;margin:7px;padding:8px;border:1px solid var(--line);border-radius:10px;font-size:.76rem}
+.portfolio-media-item img,.portfolio-media-item video{width:100%;height:82px;object-fit:cover;border-radius:7px}
+.portfolio-media-item input{align-self:flex-start}
+#portfolio-public-link{display:inline-block;margin-left:10px}
+@media(max-width:800px){.member-directory-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.portfolio-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.member-hero{align-items:flex-start}}
+@media(max-width:540px){.member-directory-grid,.portfolio-gallery{grid-template-columns:1fr}.member-hero{flex-direction:column;align-items:center;text-align:center;padding:22px}.member-avatar{width:125px;height:125px}.member-portfolio-manager{padding:18px}.portfolio-work img,.portfolio-work video{height:240px}}
