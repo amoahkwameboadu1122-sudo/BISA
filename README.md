@@ -1,40 +1,32 @@
-# BISA - Campus Marketplace
+# BISA — Campus Business Directory
 
-**BISA** (*Business, Ideas, Sharing and Action* / *"Let's Do Business & Share Ideas"*) is a campus marketplace that connects students with student-owned businesses, products, and services. Students can browse listings, review policy notices, view business details, and connect directly with providers.
+A plain HTML, CSS and vanilla JavaScript directory backed by Supabase and hosted on Vercel.
 
-## Project Structure
+## Files
+- `index.html`: homepage and featured approved listings
+- `explore.html`: searchable, category-filtered approved directory
+- `business.html`: authenticated business submission form
+- `about.html`: how BISA works and editable policy text
+- `contact.html`: authenticated contact form
+- `accounts.html`: authentication and role-gated admin workspace
+- `styles.css`: shared responsive styling
+- `supabase-config.js`: browser Supabase URL and publishable key
+- `app.js`: shared page behaviour
+- `supabase-schema.sql`: database tables, trigger and RLS policies
+- `vercel.json`: static hosting headers and clean URLs
 
-- `index.html` - Homepage with hero slideshow, search, categories, featured businesses, and footer
-- `explore.html` - Browse businesses and services with filters, policy gate modal, and business details modal with slideshow
-- `business.html` - Vendor registration page with policy notice modal and pending listing submission
-- `about.html` - About BISA mission, vision, and community overview
-- `contact.html` - Contact form and platform details
-- `admin.html` - Login-protected admin portal for approving/rejecting listings, managing site settings, slideshow items, policy notices, and media uploads
-- `style.css` - Shared stylesheet defining BISA theme variables, layout grids, and modals
-- `assets/` - Images and brand logos
+## Setup
+1. Open the Supabase project SQL Editor and run `supabase-schema.sql`.
+2. Create an account at `/accounts.html`, then confirm the email if confirmation is enabled.
+3. In Supabase SQL Editor, promote your account: `update public.profiles set role='admin' where email='YOUR-ADMIN-EMAIL';`
+4. Push this repository to the connected Vercel project. GitHub pushes to the configured production branch trigger deployments.
+5. In Supabase Authentication URL Configuration, add the production site URL and any Vercel preview URLs to Site URL / Redirect URLs.
 
-## Brand Identity & Colors
+## Static environment variables
+This project is plain static HTML. Vercel environment variables are not automatically injected into browser JavaScript. The supplied public Supabase URL and publishable key are configured in `supabase-config.js`. If you later introduce a build step, read build-time variables there and generate this config file. Never place a Supabase secret/service-role key in this repository or browser.
 
-- **Brand:** BISA (*Motto: "Think. Talk. Build."*)
-- **Typography:** `Montserrat`
-- **Berry Plum:** `#54234A` (`--primary`)
-- **Mango Gold:** `#FFB02E` (`--secondary`)
-- **Hot Coral:** `#F16B4B` (`--accent`)
-- **Warm Vanilla:** `#FFF1DA` (`--bg-warm`)
+## Security
+The publishable key is designed for public clients. RLS policies in the SQL schema control access. Admin access is granted only through the database profile role; hiding the interface is not the security boundary. Never let a user change their own role. The initial admin promotion is a one-time trusted SQL operation.
 
-## Backend & Storage (Supabase)
-
-- **Tables:** `bisa_settings` (row `id = 1`), `bisa_businesses` (`status` in `'pending'`, `'approved'`, `'rejected'`)
-- **Storage Bucket:** `bisa-media` (with `localStorage` fallback)
-- **Auth:** Supabase Auth (`signInWithPassword` / `signOut`) for admin access
-
-## Development & Deployment
-
-- **Local Development:** No build step required. Open the `.html` files using a local static server or browser.
-- **Deployment:** Configured for static hosting (such as Vercel) from the repository branch.
-
-## Assets
-
-- `bisa-flyer.png.png` - Flyer image
-- `bisa-logo-full.png` - Full logo image
-- `bisa-logo-mark.png` - Logo mark image
+## Important
+The SQL schema creates the new tables. Back up existing Supabase data before running it. The browser app does not upload files or expose privileged keys.
