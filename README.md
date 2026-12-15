@@ -1,32 +1,24 @@
-# BISA — Campus Business Directory
 
-A plain HTML, CSS and vanilla JavaScript directory backed by Supabase and hosted on Vercel.
+# BISA — Let’s Do Business & Share Ideas
 
-## Files
-- `index.html`: homepage and featured approved listings
-- `explore.html`: searchable, category-filtered approved directory
-- `business.html`: authenticated business submission form
-- `about.html`: how BISA works and editable policy text
-- `contact.html`: authenticated contact form
-- `accounts.html`: authentication and role-gated admin workspace
-- `styles.css`: shared responsive styling
-- `supabase-config.js`: browser Supabase URL and publishable key
-- `app.js`: shared page behaviour
-- `supabase-schema.sql`: database tables, trigger and RLS policies
-- `vercel.json`: static hosting headers and clean URLs
+Multi-page campus business directory built with HTML, CSS, vanilla JavaScript and Supabase.
 
 ## Setup
-1. Open the Supabase project SQL Editor and run `supabase-schema.sql`.
-2. Create an account at `/accounts.html`, then confirm the email if confirmation is enabled.
-3. In Supabase SQL Editor, promote your account: `update public.profiles set role='admin' where email='YOUR-ADMIN-EMAIL';`
-4. Push this repository to the connected Vercel project. GitHub pushes to the configured production branch trigger deployments.
-5. In Supabase Authentication URL Configuration, add the production site URL and any Vercel preview URLs to Site URL / Redirect URLs.
+1. Run `supabase-schema.sql` in your Supabase SQL Editor. Back up existing data first.
+2. In Supabase Authentication > Providers, enable Email and Google. Add your production and preview website URLs under Authentication URL Configuration.
+3. Register the account you want to use as administrator. Confirm the email.
+4. In Supabase SQL Editor, run `update public.profiles set role='admin' where email='YOUR-EMAIL-ADDRESS';` with your exact admin email.
+5. Open `accounts.html`, sign in, and the private dashboard will appear for that admin profile.
+6. GitHub pushes to the connected Vercel production branch trigger deployments.
 
-## Static environment variables
-This project is plain static HTML. Vercel environment variables are not automatically injected into browser JavaScript. The supplied public Supabase URL and publishable key are configured in `supabase-config.js`. If you later introduce a build step, read build-time variables there and generate this config file. Never place a Supabase secret/service-role key in this repository or browser.
+## Admin dashboard
+The BISA wordmark in the footer links to `accounts.html`. The dashboard is only displayed when Supabase confirms that the signed-in profile has the admin role. Use the dashboard to approve/reject business submissions, edit website text and vendor policy, upload homepage slideshow images, inspect messages, and manage profile roles.
 
-## Security
-The publishable key is designed for public clients. RLS policies in the SQL schema control access. Admin access is granted only through the database profile role; hiding the interface is not the security boundary. Never let a user change their own role. The initial admin promotion is a one-time trusted SQL operation.
+## Vendor submissions and image uploads
+A signed-in vendor can submit a business with multiple optional photos. Files upload to the public `bisa-media` bucket; the business remains pending until approved. BISA then shows a confirmation notice that the team will review the submission and contact the vendor.
 
-## Important
-The SQL schema creates the new tables. Back up existing Supabase data before running it. The browser app does not upload files or expose privileged keys.
+## Passwords and Google sign-in
+Each requester creates their own password during registration. Existing users can use Forgot password to receive a reset email. Google sign-in is handled by Supabase OAuth; you must enable Google in Supabase and configure the Google OAuth client credentials and redirect URI in the Google Cloud console.
+
+## Security notes
+The browser uses only the Supabase publishable key. RLS policies enforce database permissions; never put a service-role or secret key in client code. Promote the first admin using the trusted SQL command above. Admin UI visibility is not itself security.
