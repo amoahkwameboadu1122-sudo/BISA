@@ -25,7 +25,7 @@ drop policy if exists messages_read_owner_or_admin on public.messages;create pol
 drop policy if exists messages_authenticated_insert on public.messages;create policy messages_authenticated_insert on public.messages for insert to authenticated with check(user_id=auth.uid());
 drop policy if exists messages_admin_update on public.messages;create policy messages_admin_update on public.messages for update to authenticated using(public.is_bisa_admin()) with check(public.is_bisa_admin());
 grant select,insert,update,delete on public.messages to authenticated;
-drop policy if exists site_content_public_read on public.site_content;create policy site_content_public_read on public.site_content for select to anon,authenticated using(is_public=true or public.is_bisa_admin());
+drop policy if exists site_content_public_read on public.site_content;create policy site_content_public_read on public.site_content for select to anon,authenticated using(true);
 drop policy if exists site_content_admin_insert on public.site_content;create policy site_content_admin_insert on public.site_content for insert to authenticated with check(public.is_bisa_admin());
 drop policy if exists site_content_admin_update on public.site_content;create policy site_content_admin_update on public.site_content for update to authenticated using(public.is_bisa_admin()) with check(public.is_bisa_admin());
 drop policy if exists site_content_admin_delete on public.site_content;create policy site_content_admin_delete on public.site_content for delete to authenticated using(public.is_bisa_admin());
@@ -123,3 +123,19 @@ begin
  perform public.match_bisa_waiting_requests();
 end;$$;
 grant execute on function public.close_bisa_chat_request(uuid) to authenticated;
+
+-- Default copy for page-by-page admin editing. Existing values are preserved.
+insert into public.site_content(key,content,is_public) values
+('home_notice','Good ideas deserve to be found. A practical place to discover what students are making, selling and offering.',true),
+('about_headline','Ask. Discover. Connect.',true),
+('about_intro','BISA — Let’s Do Business & Share Ideas — connects campus communities with student-owned businesses, products and services.',true),
+('about_how','Explore approved businesses, view their details and contact vendors directly. Vendors submit a listing for review before it becomes visible. BISA helps people find each other; payments, delivery and collection are arranged directly with the vendor.',true),
+('about_notice','A listing being approved does not mean BISA guarantees a vendor, product, service, transaction or outcome.',true),
+('business_headline','List your business on BISA.',true),
+('business_intro','Tell us about your business. Our team will review your submission and contact you to arrange a discussion before any listing is approved.',true),
+('explore_headline','Find what you need. Meet who makes it.',true),
+('explore_intro','Search campus businesses, filter by category and open a listing to review the vendor policy before viewing full details.',true),
+('contact_headline','Ask BISA a question.',true),
+('contact_intro','We’re here for questions about listings, accounts and the campus directory.',true),
+('footer_tagline','Let’s Do Business & Share Ideas.',true)
+on conflict(key) do nothing;
