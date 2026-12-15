@@ -3,7 +3,7 @@ const db=window.supabaseClient,$=s=>document.querySelector(s),esc=v=>String(v??"
 const note=(el,msg,bad=false)=>{if(el){el.textContent=msg;el.className="feedback"+(bad?" error":"");}};
 const split=v=>String(v||"").split(",").map(x=>x.trim()).filter(Boolean).slice(0,20);
 const safeUrl=v=>/^https:\/\//i.test(String(v||"").trim())?String(v).trim():"";
-const bucket="bisa-member-portfolio";
+const bucket="bisa-member-portfolio";let editorReady=false;
 async function upload(file,userId,kind){
  let ready=file;
  if(file.type.startsWith("image/"))ready=await window.BISAMedia.image(file,5);
@@ -49,5 +49,5 @@ async function renderPublic(){const root=$("#member-profile-view");if(!root)retu
  const gallery=(p.portfolio_items||[]).map(x=>'<article class="portfolio-work">'+(x.type==="video"?'<video src="'+esc(x.url)+'" controls playsinline preload="metadata"></video>':'<img src="'+esc(x.url)+'" alt="'+esc(x.title||"Portfolio work")+'">')+'<p>'+esc(x.title||"")+'</p></article>').join("");
  root.innerHTML='<section class="member-hero">'+(p.avatar_url?'<img class="member-avatar" src="'+esc(p.avatar_url)+'" alt="'+esc(p.full_name)+'">':'<div class="member-avatar member-avatar-fallback">B</div>')+'<div><span class="eyebrow">BISA member portfolio</span><h1>'+esc(p.full_name||p.username)+'</h1><h2>'+esc(p.headline||"")+'</h2><p>'+esc([p.campus,p.location].filter(Boolean).join(" · "))+'</p></div></section><section class="member-profile-section"><h2>About me</h2><p>'+esc(p.bio||"This member has not added an introduction yet.")+'</p></section>'+(p.skills?.length?'<section class="member-profile-section"><h2>Skills & expertise</h2><div class="portfolio-tags">'+p.skills.map(x=>'<span class="tag">'+esc(x)+'</span>').join("")+'</div></section>':"")+(p.services?.length?'<section class="member-profile-section"><h2>Services & interests</h2><div class="portfolio-tags">'+p.services.map(x=>'<span class="tag">'+esc(x)+'</span>').join("")+'</div></section>':"")+'<section class="member-profile-section"><h2>Selected work</h2><div class="portfolio-gallery">'+(gallery||'<p class="muted">No portfolio items have been added yet.</p>')+'</div></section>'+(socials.length?'<section class="member-profile-section"><h2>Find me online</h2><div class="actions">'+socials.map(x=>'<a class="button secondary" href="'+esc(x[1])+'" target="_blank" rel="noopener">'+esc(x[0])+'</a>').join("")+'</div></section>':"")+(p.whatsapp?'<a class="button" href="https://wa.me/'+encodeURIComponent(p.whatsapp.replace(/\D/g,""))+'" target="_blank" rel="noopener">Connect on WhatsApp</a>':"");
 }
-document.addEventListener("DOMContentLoaded",async()=>{if(!db)return;await initEditor();await loadDirectory();await renderPublic();});
+document.addEventListener("DOMContentLoaded",async()=>{if(!db)return;await initEditor();await loadDirectory();await renderPublic();db.auth.onAuthStateChange((event,session)=>{if(session?.user)setTimeout(initEditor,0);});});
 })();
