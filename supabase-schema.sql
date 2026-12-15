@@ -79,8 +79,8 @@ begin
  select p.id into helper from public.profiles p where p.id<>req.requester_id and p.chat_available=true and p.chat_last_seen>now()-interval '2 minutes' and not exists(select 1 from public.chat_requests active where active.assigned_helper_id=p.id and active.status='matched')
  and ((p.chat_scope='everywhere') or (p.chat_scope='country' and lower(coalesce(p.chat_country,''))=lower(coalesce(req.country,''))) or
  (p.chat_scope='region' and lower(coalesce(p.chat_region,''))=lower(coalesce(req.region,'')) and lower(coalesce(p.chat_country,''))=lower(coalesce(req.country,''))) or
- (p.chat_scope='city' and lower(coalesce(p.chat_city,''))=lower(coalesce(req.city,'')) and lower(coalesce(p.chat_region,''))=lower(coalesce(req.region,''))) or
- (p.chat_scope='campus' and coalesce(p.chat_campus,'')<>'' and lower(p.chat_campus)=lower(coalesce(req.campus,''))))
+ (p.chat_scope='city' and lower(coalesce(p.chat_city,''))=lower(coalesce(req.city,'')) and lower(coalesce(p.chat_region,''))=lower(coalesce(req.region,'')) and lower(coalesce(p.chat_country,''))=lower(coalesce(req.country,''))) or
+ (p.chat_scope='campus' and coalesce(p.chat_campus,'')<>'' and lower(p.chat_campus)=lower(coalesce(req.campus,'')) and lower(coalesce(p.chat_country,''))=lower(coalesce(req.country,''))))
  order by case when lower(coalesce(p.chat_campus,''))=lower(coalesce(req.campus,' ')) then 0 when lower(coalesce(p.chat_city,''))=lower(coalesce(req.city,' ')) then 1 when lower(coalesce(p.chat_region,''))=lower(coalesce(req.region,' ')) then 2 when lower(coalesce(p.chat_country,''))=lower(coalesce(req.country,' ')) then 3 else 4 end,
  case when p.chat_lat is not null and p.chat_lng is not null and req.lat is not null and req.lng is not null then 6371*2*asin(sqrt(least(1,power(sin(radians(p.chat_lat-req.lat)/2),2)+cos(radians(req.lat))*cos(radians(p.chat_lat))*power(sin(radians(p.chat_lng-req.lng)/2),2)))) else 999999 end,p.chat_last_seen desc limit 1;
  if helper is not null then update public.chat_requests set assigned_helper_id=helper,status='matched',updated_at=now() where id=p_request;end if;return helper;
