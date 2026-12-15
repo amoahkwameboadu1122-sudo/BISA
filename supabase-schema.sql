@@ -139,3 +139,19 @@ insert into public.site_content(key,content,is_public) values
 ('contact_intro','We’re here for questions about listings, accounts and the campus directory.',true),
 ('footer_tagline','Let’s Do Business & Share Ideas.',true)
 on conflict(key) do nothing;
+
+
+-- Final permissions for BISA live-chat RPCs.
+-- These routines are intentionally available only to signed-in members.
+revoke all on function public.create_bisa_chat_request(text,text,text,text,text,double precision,double precision) from public,anon;
+revoke all on function public.set_bisa_chat_presence(text,text,text,text,text,text,double precision,double precision) from public,anon;
+revoke all on function public.close_bisa_chat_request(uuid) from public,anon;
+revoke all on function public.is_bisa_chat_participant(uuid) from public,anon;
+revoke all on function public.match_bisa_chat_request(uuid) from public,anon,authenticated;
+revoke all on function public.match_bisa_waiting_requests() from public,anon,authenticated;
+revoke all on function public.is_bisa_admin() from public,anon;
+grant execute on function public.create_bisa_chat_request(text,text,text,text,text,double precision,double precision) to authenticated;
+grant execute on function public.set_bisa_chat_presence(text,text,text,text,text,text,double precision,double precision) to authenticated;
+grant execute on function public.close_bisa_chat_request(uuid) to authenticated;
+grant execute on function public.is_bisa_chat_participant(uuid) to authenticated;
+grant execute on function public.is_bisa_admin() to authenticated;
