@@ -97,3 +97,8 @@ drop policy if exists "BISA chat participants read media" on storage.objects;cre
 drop policy if exists "BISA chat participants upload media" on storage.objects;create policy "BISA chat participants upload media" on storage.objects for insert to authenticated with check(bucket_id='bisa-chat' and (storage.foldername(name))[2]=auth.uid()::text and public.is_bisa_chat_participant((storage.foldername(name))[1]::uuid));
 do $$begin alter publication supabase_realtime add table public.chat_requests;exception when duplicate_object then null;when undefined_object then null;end$$;
 do $$begin alter publication supabase_realtime add table public.chat_messages;exception when duplicate_object then null;when undefined_object then null;end$$;
+
+insert into public.site_content(key,content,is_public) values
+('social_links','[{"name":"Instagram","url":""},{"name":"Facebook","url":""},{"name":"TikTok","url":""},{"name":"YouTube","url":""},{"name":"LinkedIn","url":""},{"name":"WhatsApp","url":""}]',true)
+on conflict(key) do nothing;
+revoke all on function public.match_bisa_waiting_requests() from public,authenticated;
