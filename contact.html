@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <title>BISA - Contact Us</title>
+</head>
+<body>
+    <header class="header" id="siteHeader">
+        <div class="container header-container" id="headerContainer">
+            <a href="index.html" class="logo brand-lockup" id="siteLogoLink">
+                <svg class="brand-mark-svg" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                    <rect width="36" height="36" rx="10" fill="#FFB319"/>
+                    <path d="M10 10H19.5C23.1 10 25.5 11.9 25.5 14.9C25.5 16.9 24.3 18.4 22.4 19C24.7 19.6 26.2 21.3 26.2 23.8C26.2 27.1 23.5 29 19.6 29H10V10ZM14 13.3V17.4H18.9C20.7 17.4 21.7 16.6 21.7 15.3C21.7 14 20.7 13.3 18.9 13.3H14ZM14 20.5V25.7H19.3C21.2 25.7 22.3 24.9 22.3 23.1C22.3 21.4 21.2 20.5 19.3 20.5H14Z" fill="#36132F"/>
+                </svg>
+                <span class="brand-wordmark" id="siteLogoText">BISA</span>
+            </a>
+            <nav class="nav" aria-label="Main Navigation">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="explore.html" class="nav-link">Explore</a>
+                <a href="business.html" class="nav-link">List Your Business</a>
+                <a href="contact.html" class="nav-link active">Contact</a>
+                <a href="account.html" class="nav-link" id="navAccountLink">Profile</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="page-header-section">
+            <div class="container">
+                <p class="breadcrumb">Home / Contact</p>
+                <h1 class="page-title">Contact BISA</h1>
+                <p class="page-subtitle">Have a question about listings, partnerships, or support? Send a message directly to the team.</p>
+            </div>
+        </div>
+
+        <section class="section">
+            <div class="container form-container">
+                <div id="contactFeedback" style="display:none;padding:12px 16px;border-radius:10px;font-weight:700;margin-bottom:16px;"></div>
+
+                <form class="contact-form" id="contactForm">
+                    <div class="form-group">
+                        <label for="contactName" class="form-label">Your Name</label>
+                        <input type="text" id="contactName" class="input" placeholder="Enter your full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contactEmail" class="form-label">Your Email</label>
+                        <input type="email" id="contactEmail" class="input" placeholder="you@bisa.edu.gh" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contactMessage" class="form-label">Message</label>
+                        <textarea id="contactMessage" class="input textarea" placeholder="How can we help you?" required></textarea>
+                    </div>
+                    <button type="submit" class="button button-primary" id="sendContactBtn" style="width:100%;">Send Message</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer" id="siteFooter">
+        <div class="container footer-content">
+            <div class="footer-col" id="footerBrandWrap">
+                <a href="admin.html" class="brand-lockup footer-brand-lockup" id="footerBrandLink" title="Admin Portal">
+                    <svg class="brand-mark-svg" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                        <rect width="36" height="36" rx="10" fill="#FFB319"/>
+                        <path d="M10 10H19.5C23.1 10 25.5 11.9 25.5 14.9C25.5 16.9 24.3 18.4 22.4 19C24.7 19.6 26.2 21.3 26.2 23.8C26.2 27.1 23.5 29 19.6 29H10V10ZM14 13.3V17.4H18.9C20.7 17.4 21.7 16.6 21.7 15.3C21.7 14 20.7 13.3 18.9 13.3H14ZM14 20.5V25.7H19.3C21.2 25.7 22.3 24.9 22.3 23.1C22.3 21.4 21.2 20.5 19.3 20.5H14Z" fill="#36132F"/>
+                    </svg>
+                    <span class="brand-wordmark" id="footerBrandText">BISA</span>
+                </a>
+                <p id="footerTagline">Let's Do Business &amp; Share Ideas across campus.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="explore.html">Explore</a>
+                <a href="business.html">List Your Business</a>
+            </div>
+            <div class="footer-col">
+                <h4>Account &amp; Support</h4>
+                <a href="contact.html">Contact</a>
+                <a href="account.html">Profile</a>
+            </div>
+            <div class="footer-col">
+                <h4>Socials</h4>
+                <div class="social-circles" id="footerSocialLinks">
+                    <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="social-circle-btn" aria-label="Facebook">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.6c0-.9.3-1.6 1.6-1.6h1.7V4.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H7.7v3.2h2.8V22h3z"/></svg>
+                    </a>
+                    <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-circle-btn" aria-label="Instagram">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+                    </a>
+                    <a href="https://whatsapp.com" target="_blank" rel="noopener noreferrer" class="social-circle-btn" aria-label="WhatsApp">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.8 14.2c-.2.7-1.4 1.3-1.9 1.4-.5.1-1.1.2-3.4-.7-2.9-1.2-4.8-4.1-5-4.3-.1-.2-1.2-1.6-1.2-3s.7-2.1 1-2.4c.3-.3.6-.4.8-.4h.6c.2 0 .5 0 .7.5.2.6.9 2.2 1 2.4.1.2.1.4 0 .6-.1.2-.2.4-.4.6l-.3.4c-.1.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1.2-.2.8-.9 1-1.2.2-.3.4-.2.7-.1.3.1 1.9.9 2.2 1.1.3.1.5.2.6.4.1.2.1 1-.1 1.7z"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 BISA Campus Marketplace. All rights reserved.</p>
+        </div>
+    </footer>
+    <script>
+      window.BISA_CONFIG = {
+        supabaseUrl: "https://vrgbataasdiyyhtsmjsp.supabase.co",
+        supabaseKey: "sb_publishable_cJh3pYYwrQDqWPSNJJOdGg_oEjRqqkY",
+        siteOrigin: "https://bisa-blue.vercel.app",
+        adminEmail: "admin@bisa.edu.gh",
+        settingsKey: "bisa_settings_cache",
+        businessesKey: "bisa_businesses_cache",
+        messagesKey: "bisa_messages_cache",
+        notificationsKey: "bisa_approval_notifications_v1"
+      };
+
+      (function () {
+        const cfg = window.BISA_CONFIG;
+        const sb = window.supabase && typeof window.supabase.createClient === "function"
+          ? window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseKey)
+          : null;
+        window.bisaSb = sb;
+
+        function isSafeUrl(url) {
+          const raw = String(url || "").trim();
+          if (!raw) return false;
+          if (/^\s*(javascript|data|vbscript):/i.test(raw)) return false;
+          return raw.startsWith("https://") || raw.startsWith("http://") || raw.startsWith("./") || raw.startsWith("/") || !raw.includes(":");
+        }
+
+        function applyBrandSettings(settings) {
+          if (!settings) return;
+          const brandName = (settings.brand_name || "BISA").trim() || "BISA";
+          const headerText = document.getElementById("siteLogoText");
+          const footerText = document.getElementById("footerBrandText");
+          if (headerText) headerText.textContent = brandName;
+          if (footerText) footerText.textContent = brandName;
+
+          const tagline = settings.site_assets && settings.site_assets.footer_tagline;
+          const taglineEl = document.getElementById("footerTagline");
+          if (tagline && taglineEl) taglineEl.textContent = tagline;
+
+          const placement = settings.logo_placement || "header-left";
+          const headerContainer = document.getElementById("headerContainer");
+          const footerBrandWrap = document.getElementById("footerBrandWrap");
+          if (headerContainer) headerContainer.classList.toggle("header-center", placement === "header-center");
+          if (footerBrandWrap) footerBrandWrap.classList.toggle("footer-brand-highlight", placement === "footer-brand");
+
+          const socialLinks = (settings.site_assets && settings.site_assets.social_links) || {};
+          const socialWrap = document.getElementById("footerSocialLinks");
+          if (socialWrap) {
+            const anchors = socialWrap.querySelectorAll("a");
+            const keys = ["facebook", "instagram", "whatsapp"];
+            anchors.forEach((a, idx) => {
+              const k = keys[idx];
+              if (k && socialLinks[k] && isSafeUrl(socialLinks[k])) {
+                a.href = socialLinks[k].trim();
+              }
+            });
+          }
+        }
+
+        try {
+          const cached = localStorage.getItem(cfg.settingsKey);
+          if (cached) applyBrandSettings(JSON.parse(cached));
+        } catch (_) {}
+
+        if (sb) {
+          sb.from("bisa_settings")
+            .select("*")
+            .eq("id", 1)
+            .maybeSingle()
+            .then(({ data, error }) => {
+              if (!error && data) {
+                try { localStorage.setItem(cfg.settingsKey, JSON.stringify(data)); } catch (_) {}
+                applyBrandSettings(data);
+                document.dispatchEvent(new CustomEvent("bisa:settings-loaded", { detail: data }));
+              }
+            })
+            .catch(() => {});
+        }
+
+        // Footer "BISA" link opens Admin Portal
+        const footerAdminLink = document.getElementById("footerBrandLink");
+        if (footerAdminLink) {
+          footerAdminLink.addEventListener("click", async (e) => {
+            e.preventDefault();
+            if (!sb) {
+              window.location.href = "admin.html";
+              return;
+            }
+            try {
+              const { data: { session } } = await sb.auth.getSession();
+              if (session && session.user && (session.user.email || "").toLowerCase() === cfg.adminEmail.toLowerCase()) {
+                window.location.href = "admin.html";
+                return;
+              }
+            } catch (_) {}
+            window.location.href = "admin.html";
+          });
+        }
+
+        // Policy helper: signed-in users see policy once per session; guests see it each visit to Explore/Business
+        window.BISA_POLICY = {
+          async hasSession() {
+            if (!sb) return false;
+            try {
+              const { data: { session } } = await sb.auth.getSession();
+              return Boolean(session && session.user);
+            } catch (_) {
+              return false;
+            }
+          },
+          async shouldShowPagePolicy(pageKey) {
+            const signedIn = await this.hasSession();
+            if (signedIn) {
+              return sessionStorage.getItem("bisa_signed_policy_" + pageKey) !== "accepted";
+            }
+            return true;
+          },
+          async markPagePolicyAccepted(pageKey) {
+            const signedIn = await this.hasSession();
+            if (signedIn) {
+              sessionStorage.setItem("bisa_signed_policy_" + pageKey, "accepted");
+            }
+          },
+          async shouldShowListingPolicy(listingId) {
+            const signedIn = await this.hasSession();
+            if (signedIn) {
+              return sessionStorage.getItem("bisa_signed_listing_" + listingId) !== "accepted";
+            }
+            return true;
+          },
+          async markListingPolicyAccepted(listingId) {
+            const signedIn = await this.hasSession();
+            if (signedIn) {
+              sessionStorage.setItem("bisa_signed_listing_" + listingId, "accepted");
+            }
+          },
+          openModal({ title, body, confirmText = "I Understand & Continue", onConfirm, onCancel }) {
+            let backdrop = document.getElementById("bisaGlobalPolicyModal");
+            if (!backdrop) {
+              backdrop = document.createElement("div");
+              backdrop.id = "bisaGlobalPolicyModal";
+              backdrop.className = "bisa-modal-backdrop";
+              backdrop.innerHTML = `
+                <div class="bisa-modal-box" role="dialog" aria-modal="true">
+                  <h3 class="bisa-modal-title" id="bisaPolicyModalTitle"></h3>
+                  <div class="bisa-modal-body" id="bisaPolicyModalBody"></div>
+                  <div class="bisa-modal-actions">
+                    <button type="button" class="btn-close" id="bisaPolicyCancelBtn">Cancel</button>
+                    <button type="button" class="button button-primary" id="bisaPolicyConfirmBtn"></button>
+                  </div>
+                </div>
+              `;
+              document.body.appendChild(backdrop);
+            }
+            document.getElementById("bisaPolicyModalTitle").textContent = title;
+            document.getElementById("bisaPolicyModalBody").textContent = body;
+            const confirmBtn = document.getElementById("bisaPolicyConfirmBtn");
+            const cancelBtn = document.getElementById("bisaPolicyCancelBtn");
+            confirmBtn.textContent = confirmText;
+
+            const newConfirm = confirmBtn.cloneNode(true);
+            const newCancel = cancelBtn.cloneNode(true);
+            confirmBtn.replaceWith(newConfirm);
+            cancelBtn.replaceWith(newCancel);
+
+            function closeModal() {
+              backdrop.classList.remove("open");
+            }
+
+            newConfirm.addEventListener("click", () => {
+              closeModal();
+              if (typeof onConfirm === "function") onConfirm();
+            });
+
+            newCancel.addEventListener("click", () => {
+              closeModal();
+              if (typeof onCancel === "function") onCancel();
+            });
+
+            backdrop.classList.add("open");
+          }
+        };
+      })();
+    </script>
+    <script>
+      (function () {
+        const cfg = window.BISA_CONFIG;
+        const sb = window.bisaSb;
+
+        function showFeedback(msg, isError = false) {
+          const box = document.getElementById("contactFeedback");
+          box.style.display = "block";
+          box.style.background = isError ? "#FDECEA" : "#E6F7ED";
+          box.style.color = isError ? "#8A1F17" : "#145C32";
+          box.style.border = isError ? "1px solid #F5B5B0" : "1px solid #9FD8B7";
+          box.textContent = msg;
+        }
+
+        document.getElementById("contactForm").addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const btn = document.getElementById("sendContactBtn");
+          btn.disabled = true;
+          btn.textContent = "Sending...";
+
+          const payload = {
+            name: document.getElementById("contactName").value.trim(),
+            email: document.getElementById("contactEmail").value.trim(),
+            message: document.getElementById("contactMessage").value.trim(),
+            is_read: false,
+            created_at: new Date().toISOString()
+          };
+
+          try {
+            const msgs = JSON.parse(localStorage.getItem(cfg.messagesKey) || "[]");
+            msgs.unshift({ ...payload, id: "msg_" + Date.now() });
+            localStorage.setItem(cfg.messagesKey, JSON.stringify(msgs));
+          } catch (_) {}
+
+          if (sb) {
+            const { error } = await sb.from("bisa_messages").insert(payload);
+            if (error) {
+              showFeedback("Message saved locally. (Supabase note: " + error.message + ")", false);
+            } else {
+              showFeedback("Thank you! Your message has been sent to BISA.", false);
+            }
+          } else {
+            showFeedback("Thank you! Your message has been sent.", false);
+          }
+
+          e.target.reset();
+          btn.disabled = false;
+          btn.textContent = "Send Message";
+        });
+      })();
+    </script>
+</body>
+</html>

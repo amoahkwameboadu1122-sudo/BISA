@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <title>BISA - Profile &amp; Account</title>
+    <style>
+      .account-box {
+        max-width: 560px;
+        margin: 0 auto;
+        background: var(--white);
+        border: 1px solid var(--light-gray);
+        border-radius: 16px;
+        padding: clamp(20px, 4vw, 32px);
+        box-shadow: var(--shadow-sm);
+      }
+      .auth-switch-tabs {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        background: var(--bg-warm);
+        padding: 6px;
+        border-radius: 10px;
+        margin-bottom: 18px;
+      }
+      .auth-tab {
+        min-height: 40px;
+        border: none;
+        border-radius: 8px;
+        background: transparent;
+        color: var(--primary);
+        font-family: inherit;
+        font-weight: 700;
+        cursor: pointer;
+        transition: background-color 0.25s ease, color 0.25s ease;
+      }
+      .auth-tab.active {
+        background: linear-gradient(135deg, var(--primary) 0%, var(--primary-soft) 100%);
+        color: var(--white);
+      }
+      .auth-animated-form {
+        display: none;
+        opacity: 0;
+        transform: translateY(10px) scale(0.99);
+        transition: opacity 0.28s ease, transform 0.28s ease;
+      }
+      .auth-animated-form.active {
+        display: block;
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+      .google-signin-btn {
+        width: 100%;
+        min-height: 44px;
+        border-radius: 10px;
+        border: 1px solid #D7C7B8;
+        background: linear-gradient(135deg, #FFF9EE 0%, #FFF1DA 100%);
+        color: var(--primary-deep);
+        font-family: inherit;
+        font-weight: 700;
+        cursor: pointer;
+        margin-bottom: 16px;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+      .google-signin-btn:hover {
+        transform: translateY(-1px);
+        box-shadow: var(--shadow-sm);
+      }
+      .notice-item {
+        border: 1px solid var(--light-gray);
+        border-left: 4px solid var(--secondary);
+        background: var(--bg-cream);
+        border-radius: 10px;
+        padding: 12px 14px;
+        margin-bottom: 10px;
+      }
+    </style>
+</head>
+<body>
+    <header class="header" id="siteHeader">
+        <div class="container header-container" id="headerContainer">
+            <a href="index.html" class="logo brand-lockup" id="siteLogoLink">
+                <svg class="brand-mark-svg" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                    <rect width="36" height="36" rx="10" fill="#FFB319"/>
+                    <path d="M10 10H19.5C23.1 10 25.5 11.9 25.5 14.9C25.5 16.9 24.3 18.4 22.4 19C24.7 19.6 26.2 21.3 26.2 23.8C26.2 27.1 23.5 29 19.6 29H10V10ZM14 13.3V17.4H18.9C20.7 17.4 21.7 16.6 21.7 15.3C21.7 14 20.7 13.3 18.9 13.3H14ZM14 20.5V25.7H19.3C21.2 25.7 22.3 24.9 22.3 23.1C22.3 21.4 21.2 20.5 19.3 20.5H14Z" fill="#36132F"/>
+                </svg>
+                <span class="brand-wordmark" id="siteLogoText">BISA</span>
+            </a>
+            <nav class="nav" aria-label="Main Navigation">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="explore.html" class="nav-link">Explore</a>
+                <a href="business.html" class="nav-link">List Your Business</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+                <a href="account.html" class="nav-link active" id="navAccountLink">Profile</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="page-header-section">
+            <div class="container">
+                <p class="breadcrumb">Home / Profile</p>
+                <h1 class="page-title">Your BISA Profile</h1>
+                <p class="page-subtitle">Sign in with Google or email, update your profile, and view business approval feedback notices.</p>
+            </div>
+        </div>
+
+        <section class="section">
+            <div class="container">
+                <div id="accountBanner" style="display:none;max-width:560px;margin:0 auto 16px;padding:12px 16px;border-radius:10px;font-weight:700;"></div>
+
+                <div class="account-box" id="authSection">
+                    <div class="auth-switch-tabs">
+                        <button type="button" class="auth-tab active" id="showLoginTab">Sign In</button>
+                        <button type="button" class="auth-tab" id="showRegisterTab">Register</button>
+                    </div>
+
+                    <button type="button" class="google-signin-btn" id="googleBtn">Continue with Google</button>
+
+                    <form id="loginForm" class="auth-animated-form active">
+                        <div class="form-group">
+                            <label for="loginEmail" class="form-label">Email Address</label>
+                            <input type="email" id="loginEmail" class="input" placeholder="you@bisa.edu.gh" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="loginPassword" class="form-label">Password</label>
+                            <input type="password" id="loginPassword" class="input" placeholder="Enter your password" required>
+                        </div>
+                        <button type="submit" class="button button-primary" id="loginSubmitBtn" style="width:100%;">Sign In</button>
+                    </form>
+
+                    <form id="registerForm" class="auth-animated-form">
+                        <div class="form-group">
+                            <label for="regName" class="form-label">Full Name</label>
+                            <input type="text" id="regName" class="input" placeholder="Your full name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="regEmail" class="form-label">Email Address</label>
+                            <input type="email" id="regEmail" class="input" placeholder="you@bisa.edu.gh" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="regPassword" class="form-label">Password (min 6 characters)</label>
+                            <input type="password" id="regPassword" class="input" minlength="6" required>
+                        </div>
+                        <button type="submit" class="button button-secondary" id="registerSubmitBtn" style="width:100%;">Create Account</button>
+                    </form>
+                </div>
+
+                <div class="account-box" id="profileSection" style="display:none;">
+                    <h2 class="section-title" style="margin-bottom:14px;">Member Details</h2>
+                    <form id="profileForm">
+                        <div class="form-group">
+                            <label for="profileEmail" class="form-label">Email</label>
+                            <input type="email" id="profileEmail" class="input" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label for="profileName" class="form-label">Full Name</label>
+                            <input type="text" id="profileName" class="input" placeholder="Your name">
+                        </div>
+                        <div class="form-group">
+                            <label for="profilePhone" class="form-label">Phone / WhatsApp</label>
+                            <input type="text" id="profilePhone" class="input" placeholder="0554611569">
+                        </div>
+                        <div class="hero-buttons" style="margin-bottom:24px;">
+                            <button type="submit" class="button button-primary">Save Profile</button>
+                            <button type="button" class="btn-close" id="signOutBtn">Sign Out</button>
+                        </div>
+                    </form>
+
+                    <div style="border-top:1px solid var(--light-gray);padding-top:18px;">
+                        <h3 style="font-size:1.1rem;font-weight:800;color:var(--primary);margin-bottom:10px;">Business Approval &amp; Review Notices</h3>
+                        <div id="userNoticesList"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer" id="siteFooter">
+        <div class="container footer-content">
+            <div class="footer-col" id="footerBrandWrap">
+                <a href="admin.html" class="brand-lockup footer-brand-lockup" id="footerBrandLink" title="Admin Portal">
+                    <svg class="brand-mark-svg" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                        <rect width="36" height="36" rx="10" fill="#FFB319"/>
+                        <path d="M10 10H19.5C23.1 10 25.5 11.9 25.5 14.9C25.5 16.9 24.3 18.4 22.4 19C24.7 19.6 26.2 21.3 26.2 23.8C26.2 27.1 23.5 29 19.6 29H10V10ZM14 13.3V17.4H18.9C20.7 17.4 21.7 16.6 21.7 15.3C21.7 14 20.7 13.3 18.9 13.3H14ZM14 20.5V25.7H19.3C21.2 25.7 22.3 24.9 22.3 23.1C22.3 21.4 21.2 20.5 19.3 20.5H14Z" fill="#36132F"/>
+                    </svg>
+                    <span class="brand-wordmark" id="footerBrandText">BISA</span>
+                </a>
+                <p id="footerTagline">Let's Do Business &amp; Share Ideas across campus.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="explore.html">Explore</a>
+                <a href="business.html">List Your Business</a>
+            </div>
+            <div class="footer-col">
+                <h4>Account &amp; Support</h4>
+                <a href="contact.html">Contact</a>
+                <a href="account.html">Profile</a>
+            </div>
+            <div class="footer-col">
+                <h4>Socials</h4>
+                <div class="social-circles" id="footerSocialLinks">
+                    <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="social-circle-btn" aria-label="Facebook">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.6c0-.9.3-1.6 1.6-1.6h1.7V4.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H7.7v3.2h2.8V22h3z"/></svg>
+                    </a>
+                    <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-circle-btn" aria-label="Instagram">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+                    </a>
+                    <a href="https://whatsapp.com" target="_blank" rel="noopener noreferrer" class="social-circle-btn" aria-label="WhatsApp">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.8 14.2c-.2.7-1.4 1.3-1.9 1.4-.5.1-1.1.2-3.4-.7-2.9-1.2-4.8-4.1-5-4.3-.1-.2-1.2-1.6-1.2-3s.7-2.1 1-2.4c.3-.3.6-.4.8-.4h.6c.2 0 .5 0 .7.5.2.6.9 2.2 1 2.4.1.2.1.4 0 .6-.1.2-.2.4-.4.6l-.3.4c-.1.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1.2-.2.8-.9 1-1.2.2-.3.4-.2.7-.1.3.1 1.9.9 2.2 1.1.3.1.5.2.6.4.1.2.1 1-.1 1.7z"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 BISA Campus Marketplace. All rights reserved.</p>
+        </div>
+    </footer>
+    <script>
+      window.BISA_CONFIG = {
+        supabaseUrl: "https://vrgbataasdiyyhtsmjsp.supabase.co",
+        supabaseKey: "sb_publishable_cJh3pYYwrQDqWPSNJJOdGg_oEjRqqkY",
+        siteOrigin: "https://bisa-blue.vercel.app",
+        adminEmail: "admin@bisa.edu.gh",
+        settingsKey: "bisa_settings_cache",
+        businessesKey: "bisa_businesses_cache",
+        messagesKey: "bisa_messages_cache",
+        notificationsKey: "bisa_approval_notifications_v1"
+      };
+
+      (function () {
+        const cfg = window.BISA_CONFIG;
+        const sb = window.supabase && typeof window.supabase.createClient === "function"
+          ? window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseKey)
+          : null;
+        window.bisaSb = sb;
+
+        function isSafeUrl(url) {
+          const raw = String(url || "").trim();
+          if (!raw) return false;
+          if (/^\s*(javascript|data|vbscript):/i.test(raw)) return false;
+          return raw.startsWith("https://") || raw.startsWith("http://") || raw.startsWith("./") || raw.startsWith("/") || !raw.includes(":");
+        }
+
+        function applyBrandSettings(settings) {
+          if (!settings) return;
+          const brandName = (settings.brand_name || "BISA").trim() || "BISA";
+          const headerText = document.getElementById("siteLogoText");
+          const footerText = document.getElementById("footerBrandText");
+          if (headerText) headerText.textContent = brandName;
+          if (footerText) footerText.textContent = brandName;
+
+          const tagline = settings.site_assets && settings.site_assets.footer_tagline;
+          const taglineEl = document.getElementById("footerTagline");
+          if (tagline && taglineEl) taglineEl.textContent = tagline;
+
+          const placement = settings.logo_placement || "header-left";
+          const headerContainer = document.getElementById("headerContainer");
+          const footerBrandWrap = document.getElementById("footerBrandWrap");
+          if (headerContainer) headerContainer.classList.toggle("header-center", placement === "header-center");
+          if (footerBrandWrap) footerBrandWrap.classList.toggle("footer-brand-highlight", placement === "footer-brand");
+
+          const socialLinks = (settings.site_assets && settings.site_assets.social_links) || {};
+          const socialWrap = document.getElementById("footerSocialLinks");
+          if (socialWrap) {
+            const anchors = socialWrap.querySelectorAll("a");
+            const keys = ["facebook", "instagram", "whatsapp"];
+            anchors.forEach((a, idx) => {
+              const k = keys[idx];
+              if (k && socialLinks[k] && isSafeUrl(socialLinks[k])) {
+                a.href = socialLinks[k].trim();
+              }
+            });
+          }
+        }
+
+        try {
+          const cached = localStorage.getItem(cfg.settingsKey);
+          if (cached) applyBrandSettings(JSON.parse(cached));
+        } catch (_) {}
+
+        if (sb) {
+          sb.from("bisa_settings")
+            .select("*")
+            .eq("id", 1)
+            .maybeSingle()
+            .then(({ data, error }) => {
+              if (!error && data) {
+                try { localStorage.setItem(cfg.settingsKey, JSON.stringify(data)); } catch (_) {}
+                applyBrandSettings(data);
+                document.dispatchEvent(new CustomEvent("bisa:settings-loaded", { detail: data }));
+              }
+            })
+            .catch(() => {});
+        }
+
+        // Footer "BISA" link opens Admin Portal
+        const footerAdminLink = document.getElementById("footerBrandLink");
+        if (footerAdminLink) {
+          footerAdminLink.addEventListener("click", async (e) => {
+            e.preventDefault();
+            if (!sb) {
+              window.location.href = "admin.html";
+              return;
+            }
+            try {
+              const { data: { session } } = await sb.auth.getSession();
+              if (session && session.user && (session.user.email || "").toLowerCase() === cfg.adminEmail.toLowerCase()) {
+                window.location.href = "admin.html";
+                return;
+              }
+            } catch (_) {}
+            window.location.href = "admin.html";
+          });
+        }
+
+        // Policy helper: signed-in users see policy once per session; guests see it each visit to Explore/Business
+        window.BISA_POLICY = {
+          async hasSession() {
+            if (!sb) return false;
+            try {
+              const { data: { session } } = await sb.auth.getSession();
+              return Boolean(session && session.user);
+            } catch (_) {
+              return false;
+            }
+          },
+          async shouldShowPagePolicy(pageKey) {
+            const signedIn = await this.hasSession();
+            if (signedIn) {
+              return sessionStorage.getItem("bisa_signed_policy_" + pageKey) !== "accepted";
+            }
+            return true;
+          },
+          async markPagePolicyAccepted(pageKey) {
+            const signedIn = await this.hasSession();
+            if (signedIn) {
+              sessionStorage.setItem("bisa_signed_policy_" + pageKey, "accepted");
+            }
+          },
+          async shouldShowListingPolicy(listingId) {
+            const signedIn = await this.hasSession();
+            if (signedIn) {
+              return sessionStorage.getItem("bisa_signed_listing_" + listingId) !== "accepted";
+            }
+            return true;
+          },
+          async markListingPolicyAccepted(listingId) {
+            const signedIn = await this.hasSession();
+            if (signedIn) {
+              sessionStorage.setItem("bisa_signed_listing_" + listingId, "accepted");
+            }
+          },
+          openModal({ title, body, confirmText = "I Understand & Continue", onConfirm, onCancel }) {
+            let backdrop = document.getElementById("bisaGlobalPolicyModal");
+            if (!backdrop) {
+              backdrop = document.createElement("div");
+              backdrop.id = "bisaGlobalPolicyModal";
+              backdrop.className = "bisa-modal-backdrop";
+              backdrop.innerHTML = `
+                <div class="bisa-modal-box" role="dialog" aria-modal="true">
+                  <h3 class="bisa-modal-title" id="bisaPolicyModalTitle"></h3>
+                  <div class="bisa-modal-body" id="bisaPolicyModalBody"></div>
+                  <div class="bisa-modal-actions">
+                    <button type="button" class="btn-close" id="bisaPolicyCancelBtn">Cancel</button>
+                    <button type="button" class="button button-primary" id="bisaPolicyConfirmBtn"></button>
+                  </div>
+                </div>
+              `;
+              document.body.appendChild(backdrop);
+            }
+            document.getElementById("bisaPolicyModalTitle").textContent = title;
+            document.getElementById("bisaPolicyModalBody").textContent = body;
+            const confirmBtn = document.getElementById("bisaPolicyConfirmBtn");
+            const cancelBtn = document.getElementById("bisaPolicyCancelBtn");
+            confirmBtn.textContent = confirmText;
+
+            const newConfirm = confirmBtn.cloneNode(true);
+            const newCancel = cancelBtn.cloneNode(true);
+            confirmBtn.replaceWith(newConfirm);
+            cancelBtn.replaceWith(newCancel);
+
+            function closeModal() {
+              backdrop.classList.remove("open");
+            }
+
+            newConfirm.addEventListener("click", () => {
+              closeModal();
+              if (typeof onConfirm === "function") onConfirm();
+            });
+
+            newCancel.addEventListener("click", () => {
+              closeModal();
+              if (typeof onCancel === "function") onCancel();
+            });
+
+            backdrop.classList.add("open");
+          }
+        };
+      })();
+    </script>
+    <script>
+      (function () {
+        const cfg = window.BISA_CONFIG;
+        const sb = window.bisaSb;
+        const authSection = document.getElementById("authSection");
+        const profileSection = document.getElementById("profileSection");
+        const loginForm = document.getElementById("loginForm");
+        const registerForm = document.getElementById("registerForm");
+        const showLoginTab = document.getElementById("showLoginTab");
+        const showRegisterTab = document.getElementById("showRegisterTab");
+
+        function showBanner(msg, isError = false) {
+          const b = document.getElementById("accountBanner");
+          b.style.display = "block";
+          b.style.background = isError ? "#FDECEA" : "#E6F7ED";
+          b.style.color = isError ? "#8A1F17" : "#145C32";
+          b.style.border = isError ? "1px solid #F5B5B0" : "1px solid #9FD8B7";
+          b.textContent = msg;
+        }
+
+        function switchForm(mode) {
+          const isReg = mode === "register";
+          showLoginTab.classList.toggle("active", !isReg);
+          showRegisterTab.classList.toggle("active", isReg);
+          const outForm = isReg ? loginForm : registerForm;
+          const inForm = isReg ? registerForm : loginForm;
+          outForm.classList.remove("active");
+          setTimeout(() => {
+            outForm.style.display = "none";
+            inForm.style.display = "block";
+            requestAnimationFrame(() => inForm.classList.add("active"));
+          }, 120);
+        }
+
+        showLoginTab.addEventListener("click", () => switchForm("login"));
+        showRegisterTab.addEventListener("click", () => switchForm("register"));
+
+        function cleanCallbackUrl() {
+          const hasHash = Boolean(window.location.hash) && /(access_token|refresh_token|error)/i.test(window.location.hash);
+          const q = new URLSearchParams(window.location.search);
+          const hasQuery = q.has("code") || q.has("error");
+          if (hasHash || hasQuery) {
+            window.history.replaceState(null, "", window.location.pathname);
+          }
+        }
+
+        function getRedirectUrl() {
+          const u = new URL(window.location.href);
+          u.hash = "";
+          u.search = "";
+          if (!u.pathname.endsWith("/account.html")) {
+            u.pathname = u.pathname.replace(/[^/]*$/, "account.html");
+          }
+          return u.toString();
+        }
+
+        function renderNoticesForUser(user) {
+          const listEl = document.getElementById("userNoticesList");
+          let notices = [];
+          try {
+            notices = JSON.parse(localStorage.getItem(cfg.notificationsKey) || "[]");
+          } catch (_) {}
+          const emailLower = (user.email || "").toLowerCase();
+          const matched = notices.filter(n =>
+            (n.owner_id && n.owner_id === user.id) ||
+            (n.email && String(n.email).toLowerCase() === emailLower)
+          );
+          if (!matched.length) {
+            listEl.innerHTML = '<p class="card-meta">No approval or review notices yet.</p>';
+            return;
+          }
+          listEl.innerHTML = matched.map(n => `
+            <div class="notice-item">
+              <div style="font-weight:800;color:var(--primary);">${n.business_name || "Listing Update"} &mdash; ${String(n.status || "updated").toUpperCase()}</div>
+              <div style="font-size:0.9rem;margin-top:4px;">${n.note || ""}</div>
+              <div class="card-meta" style="margin-top:4px;">${n.created_at ? new Date(n.created_at).toLocaleString() : ""}</div>
+            </div>
+          `).join("");
+        }
+
+        async function openProfile(user) {
+          authSection.style.display = "none";
+          profileSection.style.display = "block";
+          document.getElementById("profileEmail").value = user.email || "";
+          document.getElementById("profileName").value = (user.user_metadata && (user.user_metadata.full_name || user.user_metadata.name)) || "";
+          document.getElementById("profilePhone").value = "";
+
+          if (sb) {
+            try {
+              const { data } = await sb.from("profiles").select("*").eq("id", user.id).maybeSingle();
+              if (data) {
+                if (data.full_name) document.getElementById("profileName").value = data.full_name;
+                if (data.phone) document.getElementById("profilePhone").value = data.phone;
+              }
+            } catch (_) {}
+          }
+          renderNoticesForUser(user);
+        }
+
+        if (sb) {
+          sb.auth.getSession().then(({ data }) => {
+            cleanCallbackUrl();
+            if (data && data.session && data.session.user) {
+              openProfile(data.session.user);
+            }
+          }).catch(() => {});
+
+          sb.auth.onAuthStateChange((_event, session) => {
+            cleanCallbackUrl();
+            if (session && session.user) {
+              openProfile(session.user);
+            } else {
+              authSection.style.display = "block";
+              profileSection.style.display = "none";
+            }
+          });
+
+          document.getElementById("googleBtn").addEventListener("click", async () => {
+            const { error } = await sb.auth.signInWithOAuth({
+              provider: "google",
+              options: { redirectTo: getRedirectUrl() }
+            });
+            if (error) showBanner(error.message, true);
+          });
+
+          loginForm.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const email = document.getElementById("loginEmail").value.trim();
+            const password = document.getElementById("loginPassword").value;
+            const { error } = await sb.auth.signInWithPassword({ email, password });
+            if (error) showBanner(error.message, true);
+            else showBanner("Signed in successfully.");
+          });
+
+          registerForm.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const fullName = document.getElementById("regName").value.trim();
+            const email = document.getElementById("regEmail").value.trim();
+            const password = document.getElementById("regPassword").value;
+            const { data, error } = await sb.auth.signUp({
+              email,
+              password,
+              options: {
+                data: { full_name: fullName },
+                emailRedirectTo: getRedirectUrl()
+              }
+            });
+            if (error) {
+              showBanner(error.message, true);
+            } else {
+              if (data && data.user) {
+                await sb.from("profiles").upsert({
+                  id: data.user.id,
+                  email,
+                  full_name: fullName,
+                  updated_at: new Date().toISOString()
+                }).catch(() => {});
+              }
+              showBanner("Account created! Check your email if verification is enabled.");
+            }
+          });
+
+          document.getElementById("profileForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const { data: { user } } = await sb.auth.getUser();
+            if (!user) return;
+            const fullName = document.getElementById("profileName").value.trim();
+            const phone = document.getElementById("profilePhone").value.trim();
+            const { error } = await sb.from("profiles").upsert({
+              id: user.id,
+              email: user.email,
+              full_name: fullName,
+              phone,
+              updated_at: new Date().toISOString()
+            });
+            if (error) showBanner(error.message, true);
+            else showBanner("Profile updated.");
+          });
+
+          document.getElementById("signOutBtn").addEventListener("click", async () => {
+            await sb.auth.signOut();
+            showBanner("Signed out.");
+          });
+        }
+      })();
+    </script>
+</body>
+</html>
