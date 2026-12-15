@@ -1,643 +1,407 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BISA - Login &amp; Profile</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <style>
-    :root {
-      --plum: #54234A;
-      --plum-dark: #3d1836;
-      --gold: #FFB02E;
-      --coral: #F16B4B;
-      --vanilla: #FFF1DA;
-      --surface: #ffffff;
-      --border: #e6d7c3;
-      --text: #2a1625;
-      --muted: #6c5867;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: 'Montserrat', sans-serif;
-      background: var(--vanilla);
-      color: var(--text);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .account-main {
-      flex: 1;
-      max-width: 920px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 2.25rem 1.25rem 3.5rem;
-    }
-
-    .account-hero {
-      text-align: center;
-      margin-bottom: 1.75rem;
-    }
-
-    .account-hero h1 {
-      color: var(--plum);
-      font-size: 1.85rem;
-      font-weight: 800;
-      margin-bottom: 0.4rem;
-    }
-
-    .account-hero p {
-      color: var(--muted);
-      font-size: 0.94rem;
-    }
-
-    .account-card {
-      background: var(--surface);
-      border: 1.5px solid var(--border);
-      border-radius: 16px;
-      padding: 1.75rem;
-      box-shadow: 0 8px 24px rgba(84, 35, 74, 0.07);
-    }
-
-    .auth-tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.5rem;
-      background: #f8efe0;
-      padding: 0.35rem;
-      border-radius: 11px;
-      margin-bottom: 1.5rem;
-    }
-
-    .auth-tab-btn {
-      border: none;
-      background: transparent;
-      color: var(--plum);
-      font-family: inherit;
-      font-weight: 700;
-      font-size: 0.9rem;
-      padding: 0.65rem;
-      border-radius: 8px;
-      cursor: pointer;
-      transition: 0.18s ease;
-    }
-
-    .auth-tab-btn.active {
-      background: var(--plum);
-      color: #fff;
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 1rem;
-    }
-
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 0.4rem;
-      margin-bottom: 1rem;
-    }
-
-    label {
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: var(--plum);
-    }
-
-    input[type="text"],
-    input[type="email"],
-    input[type="password"],
-    input[type="tel"],
-    select,
-    textarea {
-      width: 100%;
-      padding: 0.72rem 0.85rem;
-      border: 1.5px solid var(--border);
-      border-radius: 9px;
-      font-family: inherit;
-      font-size: 0.92rem;
-      color: var(--text);
-      background: #fff;
-    }
-
-    input:focus,
-    select:focus,
-    textarea:focus {
-      outline: none;
-      border-color: var(--plum);
-    }
-
-    textarea {
-      min-height: 88px;
-      resize: vertical;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.45rem;
-      padding: 0.7rem 1.2rem;
-      border-radius: 9px;
-      border: none;
-      font-family: inherit;
-      font-weight: 700;
-      font-size: 0.88rem;
-      cursor: pointer;
-      transition: 0.18s ease;
-      text-decoration: none;
-    }
-
-    .btn-primary {
-      background: var(--plum);
-      color: #fff;
-    }
-
-    .btn-primary:hover {
-      background: var(--plum-dark);
-    }
-
-    .btn-gold {
-      background: var(--gold);
-      color: var(--plum-dark);
-    }
-
-    .btn-coral {
-      background: var(--coral);
-      color: #fff;
-    }
-
-    .btn-outline {
-      background: transparent;
-      border: 1.5px solid var(--plum);
-      color: var(--plum);
-    }
-
-    .btn-outline:hover {
-      background: var(--plum);
-      color: #fff;
-    }
-
-    .profile-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      flex-wrap: wrap;
-      padding-bottom: 1.25rem;
-      margin-bottom: 1.5rem;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .profile-identity {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-    }
-
-    .profile-avatar {
-      width: 60px;
-      height: 60px;
-      border-radius: 50%;
-      background: var(--plum);
-      color: var(--gold);
-      font-size: 1.35rem;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .profile-name {
-      color: var(--plum);
-      font-size: 1.25rem;
-      font-weight: 800;
-    }
-
-    .profile-email {
-      color: var(--muted);
-      font-size: 0.86rem;
-    }
-
-    .status-banner {
-      padding: 0.75rem 1rem;
-      border-radius: 9px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      margin-bottom: 1rem;
-      display: none;
-    }
-
-    .status-banner.show {
-      display: block;
-    }
-
-    .status-banner.success {
-      background: #e6f7ed;
-      color: #145c32;
-      border: 1px solid #9fd8b7;
-    }
-
-    .status-banner.error {
-      background: #fdecea;
-      color: #8a1f17;
-      border: 1px solid #f5b5b0;
-    }
-
-    .hidden {
-      display: none !important;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BISA - Profile &amp; Account</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <style>
+        .account-shell {
+            max-width: 540px;
+            margin: 0 auto;
+        }
+        .auth-card,
+        .profile-card {
+            background: var(--white);
+            border: 1px solid var(--light-gray);
+            border-radius: 14px;
+            padding: clamp(20px, 4vw, 32px);
+            box-shadow: var(--shadow-sm);
+        }
+        .auth-mode-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            background: var(--bg-warm);
+            padding: 6px;
+            border-radius: var(--border-radius);
+            margin-bottom: 20px;
+        }
+        .auth-tab-btn {
+            min-height: 40px;
+            border: none;
+            border-radius: 6px;
+            background: transparent;
+            font-family: inherit;
+            font-size: 13.5px;
+            font-weight: 700;
+            color: var(--primary);
+            cursor: pointer;
+            transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s ease;
+        }
+        .auth-tab-btn.active {
+            background: var(--primary);
+            color: var(--white);
+        }
+        .auth-panels-viewport {
+            overflow: hidden;
+            position: relative;
+        }
+        .auth-panel {
+            display: none;
+            opacity: 0;
+            transform: translateX(18px);
+            transition: opacity 0.28s ease, transform 0.28s ease;
+        }
+        .auth-panel.active {
+            display: block;
+            opacity: 1;
+            transform: translateX(0);
+        }
+        .google-auth-btn {
+            width: 100%;
+            min-height: 44px;
+            border-radius: var(--border-radius);
+            border: 1px solid var(--light-gray);
+            background: var(--white);
+            color: var(--dark);
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            cursor: pointer;
+            margin-bottom: 16px;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+        .google-auth-btn:hover {
+            background: var(--bg-warm);
+            border-color: var(--primary);
+        }
+        .auth-divider {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--gray);
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+        .auth-divider::before,
+        .auth-divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: var(--light-gray);
+        }
+        .account-status-banner {
+            padding: 12px 14px;
+            border-radius: var(--border-radius);
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            display: none;
+        }
+        .account-status-banner.show {
+            display: block;
+        }
+        .account-status-banner.success {
+            background: #e6f7ed;
+            color: #145c32;
+            border: 1px solid #9fd8b7;
+        }
+        .account-status-banner.error {
+            background: #fdecea;
+            color: #8a1f17;
+            border: 1px solid #f5b5b0;
+        }
+    </style>
 </head>
 <body>
-
-  <header class="header">
-    <div class="container header-container">
-      <a href="index.html" class="logo" id="siteLogoText">BISA</a>
-      <nav class="nav">
-        <a href="index.html" class="nav-link">Home</a>
-        <a href="explore.html" class="nav-link">Explore</a>
-        <a href="business.html" class="nav-link">List Your Business</a>
-        <a href="about.html" class="nav-link">About</a>
-        <a href="contact.html" class="nav-link">Contact</a>
-        <a href="account.html" class="nav-link active" id="navAccountLink">Login</a>
-      </nav>
-    </div>
-  </header>
-
-  <main class="account-main">
-    <div class="account-hero">
-      <h1 id="accountPageTitle">Account &amp; Profile</h1>
-      <p id="accountPageSubtitle">Sign in or create an account to manage your BISA profile and listings.</p>
-    </div>
-
-    <div id="accountAlert" class="status-banner"></div>
-
-    <!-- LOGIN & SIGN UP VIEW -->
-    <section id="authSection" class="account-card" style="max-width: 480px; margin: 0 auto;">
-      <div class="auth-tabs">
-        <button type="button" class="auth-tab-btn active" id="tabLoginBtn">Log In</button>
-        <button type="button" class="auth-tab-btn" id="tabSignupBtn">Create Account</button>
-      </div>
-
-      <form id="loginForm">
-        <div class="form-group">
-          <label for="loginEmail">Email Address</label>
-          <input type="email" id="loginEmail" placeholder="you@bisa.edu.gh" required />
+    <header class="header">
+        <div class="container header-container" id="headerContainer">
+            <div class="header-brand-wrap">
+                <a href="index.html" class="logo" id="siteLogoLink">
+                    <img src="assets/bisa-logo-mark.png" alt="BISA Logo Mark" id="headerLogoImg" class="header-logo-img">
+                    <span id="siteLogoText">BISA</span>
+                </a>
+            </div>
+            <nav class="nav" aria-label="Main Navigation">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="explore.html" class="nav-link">Explore</a>
+                <a href="business.html" class="nav-link">List Your Business</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+                <a href="account.html" class="nav-link active" id="navAccountLink">Profile</a>
+            </nav>
         </div>
-        <div class="form-group">
-          <label for="loginPassword">Password</label>
-          <input type="password" id="loginPassword" placeholder="Enter your password" required />
-        </div>
-        <button type="submit" class="btn btn-primary" style="width: 100%;" id="loginSubmitBtn">Log In</button>
-      </form>
+    </header>
 
-      <form id="signupForm" class="hidden">
-        <div class="form-group">
-          <label for="signupFullName">Full Name</label>
-          <input type="text" id="signupFullName" placeholder="Kwame Mensah" required />
-        </div>
-        <div class="form-group">
-          <label for="signupEmail">Email Address</label>
-          <input type="email" id="signupEmail" placeholder="you@bisa.edu.gh" required />
-        </div>
-        <div class="form-group">
-          <label for="signupPassword">Password (min. 6 characters)</label>
-          <input type="password" id="signupPassword" minlength="6" placeholder="Create a password" required />
-        </div>
-        <button type="submit" class="btn btn-gold" style="width: 100%;" id="signupSubmitBtn">Create Account</button>
-      </form>
-    </section>
-
-    <!-- PROFILE VIEW -->
-    <section id="profileSection" class="account-card hidden">
-      <div class="profile-header">
-        <div class="profile-identity">
-          <div class="profile-avatar" id="profileAvatarInitials">B</div>
-          <div>
-            <div class="profile-name" id="profileDisplayName">Member</div>
-            <div class="profile-email" id="profileDisplayEmail"></div>
-          </div>
-        </div>
-        <div style="display: flex; gap: 0.55rem; flex-wrap: wrap;">
-          <a href="business.html" class="btn btn-gold">List Your Business</a>
-          <button type="button" class="btn btn-coral" id="logoutBtn">Log Out</button>
-        </div>
-      </div>
-
-      <form id="profileForm">
-        <div class="form-grid">
-          <div class="form-group">
-            <label for="profileFullName">Full Name</label>
-            <input type="text" id="profileFullName" placeholder="Your full name" required />
-          </div>
-          <div class="form-group">
-            <label for="profilePhone">Phone / WhatsApp</label>
-            <input type="tel" id="profilePhone" placeholder="+233 ..." />
-          </div>
+    <main class="main">
+        <div class="page-header-section">
+            <div class="container">
+                <p class="breadcrumb">Home / Profile</p>
+                <h1 class="page-title">Your BISA Account</h1>
+                <p class="page-subtitle">Sign in, register a new account, or manage your campus profile.</p>
+            </div>
         </div>
 
-        <div class="form-grid">
-          <div class="form-group">
-            <label for="profileLocation">Location / Campus Area</label>
-            <input type="text" id="profileLocation" placeholder="e.g., Elmina, Central Region" />
-          </div>
-          <div class="form-group">
-            <label for="profileRole">Account Type</label>
-            <select id="profileRole">
-              <option value="Buyer / Student">Buyer / Student</option>
-              <option value="Vendor / Business Owner">Vendor / Business Owner</option>
-            </select>
-          </div>
+        <section class="section">
+            <div class="container account-shell">
+                <div id="accountBanner" class="account-status-banner" role="status" aria-live="polite"></div>
+
+                <!-- AUTH CARD (WHEN SIGNED OUT) -->
+                <div class="auth-card" id="authCard">
+                    <div class="auth-mode-tabs" role="tablist">
+                        <button type="button" class="auth-tab-btn active" id="tabLoginBtn" role="tab" aria-selected="true">Sign In</button>
+                        <button type="button" class="auth-tab-btn" id="tabRegisterBtn" role="tab" aria-selected="false">Register</button>
+                    </div>
+
+                    <button type="button" class="google-auth-btn" id="googleSignInBtn">
+                        <span>Continue with Google</span>
+                    </button>
+
+                    <div class="auth-divider">OR WITH EMAIL</div>
+
+                    <div class="auth-panels-viewport">
+                        <form id="loginForm" class="auth-panel active">
+                            <div class="form-group">
+                                <label for="loginEmail" class="form-label">Email Address</label>
+                                <input type="email" id="loginEmail" class="input" placeholder="you@bisa.edu.gh" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="loginPassword" class="form-label">Password</label>
+                                <input type="password" id="loginPassword" class="input" placeholder="Enter your password" required>
+                            </div>
+                            <button type="submit" class="button button-primary submit-btn" id="loginSubmitBtn">Sign In</button>
+                        </form>
+
+                        <form id="registerForm" class="auth-panel">
+                            <div class="form-group">
+                                <label for="regName" class="form-label">Full Name</label>
+                                <input type="text" id="regName" class="input" placeholder="Enter your full name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="regEmail" class="form-label">Email Address</label>
+                                <input type="email" id="regEmail" class="input" placeholder="you@bisa.edu.gh" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="regPassword" class="form-label">Create Password</label>
+                                <input type="password" id="regPassword" class="input" placeholder="At least 6 characters" minlength="6" required>
+                            </div>
+                            <button type="submit" class="button button-secondary submit-btn" id="registerSubmitBtn">Create Account</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- PROFILE CARD (WHEN SIGNED IN) -->
+                <div class="profile-card" id="profileCard" style="display: none;">
+                    <h2 style="margin-bottom: 14px;">Member Profile</h2>
+                    <form id="profileForm">
+                        <div class="form-group">
+                            <label for="profileEmail" class="form-label">Account Email</label>
+                            <input type="email" id="profileEmail" class="input" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label for="profileName" class="form-label">Display Name</label>
+                            <input type="text" id="profileName" class="input" placeholder="Your name">
+                        </div>
+                        <div class="form-group">
+                            <label for="profilePhone" class="form-label">Phone / WhatsApp</label>
+                            <input type="text" id="profilePhone" class="input" placeholder="0554611569">
+                        </div>
+                        <div class="hero-buttons">
+                            <button type="submit" class="button button-primary" id="saveProfileBtn">Save Profile</button>
+                            <button type="button" class="btn-close" id="signOutBtn">Sign Out</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-col">
+                <h4><a href="admin.html" class="footer-admin-trigger" id="footerBrandLink" title="Open Admin Portal">BISA</a></h4>
+                <p id="footerTagline">Let's Do Business &amp; Share Ideas.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="explore.html">Explore</a>
+                <a href="business.html">List Your Business</a>
+            </div>
+            <div class="footer-col">
+                <h4>Support</h4>
+                <a href="about.html">About Us</a>
+                <a href="contact.html">Contact Us</a>
+                <a href="account.html">Profile</a>
+            </div>
+            <div class="footer-col">
+                <h4>Socials</h4>
+                <div class="social-circles" id="footerSocialLinks">
+                    <a href="#" class="circle" aria-label="BISA on Facebook"><img src="assets/facebook.png" alt="Facebook"></a>
+                    <a href="#" class="circle" aria-label="BISA on Instagram"><img src="assets/instagram.png" alt="Instagram"></a>
+                    <a href="#" class="circle" aria-label="BISA on WhatsApp"><img src="assets/whatsapp.png" alt="WhatsApp"></a>
+                </div>
+            </div>
         </div>
-
-        <div class="form-group">
-          <label for="profileBio">Bio / Notes</label>
-          <textarea id="profileBio" placeholder="Tell others a bit about yourself or what you offer..."></textarea>
+        <div class="footer-bottom">
+            <p>&copy; 2026 BISA. All rights reserved.</p>
         </div>
+    </footer>
 
-        <button type="submit" class="btn btn-primary" id="saveProfileBtn">Save Profile</button>
-      </form>
-    </section>
-  </main>
+    <script>
+        (function () {
+            const SUPABASE_URL = 'https://vrgbataasdiyyhtsmjsp.supabase.co';
+            const SUPABASE_KEY = 'sb_publishable_cJh3pYYwrQDqWPSNJJOdGg_oEjRqqkY';
+            const sb = window.supabase && typeof window.supabase.createClient === 'function'
+                ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY)
+                : null;
 
-  <footer class="footer">
-    <div class="container footer-content">
-      <div class="footer-col">
-        <h4><a href="admin.html" class="footer-admin-trigger" id="footerBrandLink" title="Open Admin Portal">BISA</a></h4>
-        <p>Let's Do Business &amp; Share Ideas.</p>
-      </div>
-      <div class="footer-col">
-        <h4>Quick Links</h4>
-        <a href="index.html">Home</a>
-        <a href="explore.html">Explore</a>
-        <a href="business.html">List Your Business</a>
-        <a href="account.html">Login &amp; Profile</a>
-      </div>
-      <div class="footer-col">
-        <h4>Support</h4>
-        <a href="about.html">About Us</a>
-        <a href="contact.html">Contact Us</a>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <p>&copy; 2026 BISA. All rights reserved.</p>
-    </div>
-  </footer>
+            const LS_SETTINGS_KEY = 'bisa_settings_cache';
+            const banner = document.getElementById('accountBanner');
+            const tabLoginBtn = document.getElementById('tabLoginBtn');
+            const tabRegisterBtn = document.getElementById('tabRegisterBtn');
+            const loginForm = document.getElementById('loginForm');
+            const registerForm = document.getElementById('registerForm');
+            const googleBtn = document.getElementById('googleSignInBtn');
+            const authCard = document.getElementById('authCard');
+            const profileCard = document.getElementById('profileCard');
+            const profileForm = document.getElementById('profileForm');
+            const signOutBtn = document.getElementById('signOutBtn');
 
-  <script>
-    (function () {
-      const SUPABASE_URL = 'https://vrgbataasdiyyhtsmjsp.supabase.co';
-      const SUPABASE_KEY = 'sb_publishable_cJh3pYYwrQDqWPSNJJOdGg_oEjRqqkY';
-      const sb = window.supabase && typeof window.supabase.createClient === 'function'
-        ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY)
-        : null;
+            function showBanner(msg, type = 'success') {
+                banner.textContent = msg;
+                banner.className = `account-status-banner show ${type}`;
+            }
 
-      const PROFILE_CACHE_PREFIX = 'bisa_profile_cache_';
+            function switchAuthMode(mode) {
+                const isRegister = mode === 'register';
+                tabLoginBtn.classList.toggle('active', !isRegister);
+                tabRegisterBtn.classList.toggle('active', isRegister);
+                tabLoginBtn.setAttribute('aria-selected', String(!isRegister));
+                tabRegisterBtn.setAttribute('aria-selected', String(isRegister));
 
-      const alertEl = document.getElementById('accountAlert');
-      const authSection = document.getElementById('authSection');
-      const profileSection = document.getElementById('profileSection');
-      const tabLoginBtn = document.getElementById('tabLoginBtn');
-      const tabSignupBtn = document.getElementById('tabSignupBtn');
-      const loginForm = document.getElementById('loginForm');
-      const signupForm = document.getElementById('signupForm');
-      const profileForm = document.getElementById('profileForm');
-      const navAccountLink = document.getElementById('navAccountLink');
+                loginForm.classList.toggle('active', !isRegister);
+                registerForm.classList.toggle('active', isRegister);
+            }
 
-      let activeUser = null;
+            tabLoginBtn.addEventListener('click', () => switchAuthMode('login'));
+            tabRegisterBtn.addEventListener('click', () => switchAuthMode('register'));
 
-      function showAlert(message, type = 'success') {
-        alertEl.textContent = message;
-        alertEl.className = `status-banner show ${type}`;
-      }
-
-      function setAuthTab(mode) {
-        const isLogin = mode === 'login';
-        tabLoginBtn.classList.toggle('active', isLogin);
-        tabSignupBtn.classList.toggle('active', !isLogin);
-        loginForm.classList.toggle('hidden', !isLogin);
-        signupForm.classList.toggle('hidden', isLogin);
-        alertEl.classList.remove('show');
-      }
-
-      tabLoginBtn.addEventListener('click', () => setAuthTab('login'));
-      tabSignupBtn.addEventListener('click', () => setAuthTab('signup'));
-
-      function getInitials(nameOrEmail) {
-        const clean = String(nameOrEmail || 'B').trim();
-        const parts = clean.split(/\s+/);
-        if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
-        return clean.slice(0, 2).toUpperCase();
-      }
-
-      function applyProfileToUI(user, profileData) {
-        const fullName =
-          (profileData && profileData.full_name) ||
-          (user.user_metadata && user.user_metadata.full_name) ||
-          user.email.split('@')[0];
-
-        document.getElementById('profileDisplayName').textContent = fullName;
-        document.getElementById('profileDisplayEmail').textContent = user.email;
-        document.getElementById('profileAvatarInitials').textContent = getInitials(fullName || user.email);
-
-        document.getElementById('profileFullName').value = fullName;
-        document.getElementById('profilePhone').value = (profileData && profileData.phone) || '';
-        document.getElementById('profileLocation').value = (profileData && profileData.location) || '';
-        document.getElementById('profileRole').value = (profileData && profileData.role) || 'Buyer / Student';
-        document.getElementById('profileBio').value = (profileData && profileData.bio) || '';
-      }
-
-      async function loadProfile(user) {
-        activeUser = user;
-        authSection.classList.add('hidden');
-        profileSection.classList.remove('hidden');
-        navAccountLink.textContent = 'Profile';
-
-        let cached = null;
-        try {
-          const raw = localStorage.getItem(PROFILE_CACHE_PREFIX + user.id);
-          if (raw) cached = JSON.parse(raw);
-        } catch (_) {}
-
-        applyProfileToUI(user, cached);
-
-        if (!sb) return;
-
-        try {
-          const { data, error } = await sb
-            .from('profiles')
-            .select('*')
-            .eq('id', user.id)
-            .maybeSingle();
-
-          if (!error && data) {
             try {
-              localStorage.setItem(PROFILE_CACHE_PREFIX + user.id, JSON.stringify(data));
+                const cachedCfg = JSON.parse(localStorage.getItem(LS_SETTINGS_KEY) || 'null');
+                if (cachedCfg && cachedCfg.brand_name) {
+                    document.getElementById('siteLogoText').textContent = cachedCfg.brand_name;
+                    document.getElementById('footerBrandLink').textContent = cachedCfg.brand_name;
+                }
             } catch (_) {}
-            applyProfileToUI(user, data);
-          }
-        } catch (_) {}
-      }
 
-      function showLoggedOutState() {
-        activeUser = null;
-        profileSection.classList.add('hidden');
-        authSection.classList.remove('hidden');
-        navAccountLink.textContent = 'Login';
-      }
+            async function loadUserProfile(user) {
+                authCard.style.display = 'none';
+                profileCard.style.display = 'block';
+                document.getElementById('profileEmail').value = user.email || '';
+                document.getElementById('profileName').value = (user.user_metadata && (user.user_metadata.full_name || user.user_metadata.name)) || '';
 
-      loginForm.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        if (!sb) {
-          showAlert('Authentication service is unavailable.', 'error');
-          return;
-        }
-        const btn = document.getElementById('loginSubmitBtn');
-        btn.disabled = true;
-        btn.textContent = 'Logging In...';
+                if (!sb) return;
+                const { data } = await sb.from('profiles').select('*').eq('id', user.id).maybeSingle();
+                if (data) {
+                    if (data.full_name) document.getElementById('profileName').value = data.full_name;
+                    if (data.phone) document.getElementById('profilePhone').value = data.phone;
+                }
+            }
 
-        const email = document.getElementById('loginEmail').value.trim();
-        const password = document.getElementById('loginPassword').value;
+            if (sb) {
+                sb.auth.getSession().then(({ data }) => {
+                    if (data && data.session && data.session.user) {
+                        loadUserProfile(data.session.user);
+                    }
+                }).catch(() => {});
 
-        const { data, error } = await sb.auth.signInWithPassword({ email, password });
-        btn.disabled = false;
-        btn.textContent = 'Log In';
+                sb.auth.onAuthStateChange((_event, session) => {
+                    if (session && session.user) {
+                        loadUserProfile(session.user);
+                    } else {
+                        authCard.style.display = 'block';
+                        profileCard.style.display = 'none';
+                    }
+                });
 
-        if (error) {
-          showAlert(error.message || 'Unable to log in.', 'error');
-          return;
-        }
+                googleBtn.addEventListener('click', async () => {
+                    const redirectUrl = `${window.location.origin}/account.html`;
+                    const { error } = await sb.auth.signInWithOAuth({
+                        provider: 'google',
+                        options: { redirectTo: redirectUrl }
+                    });
+                    if (error) showBanner(error.message, 'error');
+                });
 
-        if (data.user) {
-          showAlert('Logged in successfully.', 'success');
-          await loadProfile(data.user);
-        }
-      });
+                loginForm.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    const email = document.getElementById('loginEmail').value.trim();
+                    const password = document.getElementById('loginPassword').value;
+                    const { error } = await sb.auth.signInWithPassword({ email, password });
+                    if (error) {
+                        showBanner(error.message, 'error');
+                    } else {
+                        showBanner('Signed in successfully.', 'success');
+                    }
+                });
 
-      signupForm.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        if (!sb) {
-          showAlert('Authentication service is unavailable.', 'error');
-          return;
-        }
-        const btn = document.getElementById('signupSubmitBtn');
-        btn.disabled = true;
-        btn.textContent = 'Creating Account...';
+                registerForm.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    const fullName = document.getElementById('regName').value.trim();
+                    const email = document.getElementById('regEmail').value.trim();
+                    const password = document.getElementById('regPassword').value;
 
-        const fullName = document.getElementById('signupFullName').value.trim();
-        const email = document.getElementById('signupEmail').value.trim();
-        const password = document.getElementById('signupPassword').value;
+                    const { data, error } = await sb.auth.signUp({
+                        email,
+                        password,
+                        options: { data: { full_name: fullName } }
+                    });
+                    if (error) {
+                        showBanner(error.message, 'error');
+                    } else if (data && data.user) {
+                        await sb.from('profiles').upsert({
+                            id: data.user.id,
+                            email,
+                            full_name: fullName,
+                            updated_at: new Date().toISOString()
+                        }).catch(() => {});
+                        showBanner('Account created! Check your email if confirmation is enabled.', 'success');
+                    }
+                });
 
-        const { data, error } = await sb.auth.signUp({
-          email,
-          password,
-          options: { data: { full_name: fullName } }
-        });
+                profileForm.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    const { data: { user } } = await sb.auth.getUser();
+                    if (!user) return;
+                    const fullName = document.getElementById('profileName').value.trim();
+                    const phone = document.getElementById('profilePhone').value.trim();
 
-        btn.disabled = false;
-        btn.textContent = 'Create Account';
+                    const { error } = await sb.from('profiles').upsert({
+                        id: user.id,
+                        email: user.email,
+                        full_name: fullName,
+                        phone,
+                        updated_at: new Date().toISOString()
+                    });
+                    if (error) showBanner(error.message, 'error');
+                    else showBanner('Profile saved.', 'success');
+                });
 
-        if (error) {
-          showAlert(error.message || 'Unable to create account.', 'error');
-          return;
-        }
-
-        if (data.session && data.user) {
-          const initialProfile = {
-            id: data.user.id,
-            full_name: fullName,
-            email: data.user.email,
-            role: 'Buyer / Student'
-          };
-          try {
-            localStorage.setItem(PROFILE_CACHE_PREFIX + data.user.id, JSON.stringify(initialProfile));
-          } catch (_) {}
-          await sb.from('profiles').upsert(initialProfile, { onConflict: 'id' });
-          showAlert('Account created! Welcome to BISA.', 'success');
-          await loadProfile(data.user);
-        } else {
-          showAlert('Account created! Check your email to confirm your account, then log in.', 'success');
-          setAuthTab('login');
-        }
-      });
-
-      profileForm.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        if (!activeUser) return;
-
-        const btn = document.getElementById('saveProfileBtn');
-        btn.disabled = true;
-        btn.textContent = 'Saving...';
-
-        const payload = {
-          id: activeUser.id,
-          email: activeUser.email,
-          full_name: document.getElementById('profileFullName').value.trim(),
-          phone: document.getElementById('profilePhone').value.trim(),
-          location: document.getElementById('profileLocation').value.trim(),
-          role: document.getElementById('profileRole').value,
-          bio: document.getElementById('profileBio').value.trim(),
-          updated_at: new Date().toISOString()
-        };
-
-        try {
-          localStorage.setItem(PROFILE_CACHE_PREFIX + activeUser.id, JSON.stringify(payload));
-        } catch (_) {}
-
-        let dbError = null;
-        if (sb) {
-          const { error } = await sb.from('profiles').upsert(payload, { onConflict: 'id' });
-          dbError = error;
-          await sb.auth.updateUser({ data: { full_name: payload.full_name } });
-        }
-
-        btn.disabled = false;
-        btn.textContent = 'Save Profile';
-        applyProfileToUI(activeUser, payload);
-
-        if (dbError) {
-          showAlert('Profile saved locally. Create a `profiles` table in Supabase to sync across devices.', 'error');
-        } else {
-          showAlert('Profile saved!', 'success');
-        }
-      });
-
-      document.getElementById('logoutBtn').addEventListener('click', async () => {
-        if (sb) await sb.auth.signOut();
-        showLoggedOutState();
-        showAlert('You have been logged out.', 'success');
-      });
-
-      async function init() {
-        if (!sb) {
-          showLoggedOutState();
-          return;
-        }
-        const { data: { session } } = await sb.auth.getSession();
-        if (session && session.user) {
-          await loadProfile(session.user);
-        } else {
-          showLoggedOutState();
-        }
-      }
-
-      init();
-    })();
-  </script>
+                signOutBtn.addEventListener('click', async () => {
+                    await sb.auth.signOut();
+                    showBanner('Signed out.', 'success');
+                });
+            }
+        })();
+    </script>
 </body>
 </html>
