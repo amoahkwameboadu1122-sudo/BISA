@@ -40,7 +40,7 @@ insert into public.site_content(key,content,is_public) values
 on conflict(key) do nothing;
 
 -- Storage bucket for listing photos and homepage slides.
-insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types) values('bisa-media','bisa-media',true,5242880,array['image/jpeg','image/png','image/webp','image/gif']) on conflict(id) do update set public=true,file_size_limit=5242880,allowed_mime_types=excluded.allowed_mime_types;
+insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types) values('bisa-media','bisa-media',true,5242880,array['image/*']) on conflict(id) do update set public=true,file_size_limit=5242880,allowed_mime_types=excluded.allowed_mime_types;
 drop policy if exists "BISA public media read" on storage.objects;
 create policy "BISA public media read" on storage.objects for select to anon,authenticated using(bucket_id='bisa-media');
 drop policy if exists "BISA user upload own media" on storage.objects;
@@ -92,7 +92,7 @@ revoke all on function public.match_bisa_chat_request(uuid) from public;
 grant execute on function public.create_bisa_chat_request(text,text,text,text,text,double precision,double precision) to authenticated;
 grant execute on function public.set_bisa_chat_presence(boolean,text,text,text,text,text,double precision,double precision) to authenticated;
 grant execute on function public.match_bisa_waiting_requests() to authenticated;
-insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types) values('bisa-chat','bisa-chat',false,10485760,array['image/jpeg','image/png','image/webp','audio/webm','audio/ogg','audio/mp4']) on conflict(id) do update set public=false,file_size_limit=10485760,allowed_mime_types=excluded.allowed_mime_types;
+insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types) values('bisa-chat','bisa-chat',false,10485760,array['image/*','audio/webm','audio/ogg','audio/mp4','audio/mpeg','audio/wav']) on conflict(id) do update set public=false,file_size_limit=10485760,allowed_mime_types=excluded.allowed_mime_types;
 drop policy if exists "BISA chat participants read media" on storage.objects;create policy "BISA chat participants read media" on storage.objects for select to authenticated using(bucket_id='bisa-chat' and public.is_bisa_chat_participant((storage.foldername(name))[1]::uuid));
 drop policy if exists "BISA chat participants upload media" on storage.objects;create policy "BISA chat participants upload media" on storage.objects for insert to authenticated with check(bucket_id='bisa-chat' and (storage.foldername(name))[2]=auth.uid()::text and public.is_bisa_chat_participant((storage.foldername(name))[1]::uuid));
 do $$begin alter publication supabase_realtime add table public.chat_requests;exception when duplicate_object then null;when undefined_object then null;end$$;
