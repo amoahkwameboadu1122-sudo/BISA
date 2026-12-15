@@ -166,3 +166,10 @@ grant execute on function public.is_bisa_admin() to authenticated;
 alter table public.chat_requests add column if not exists expires_at timestamptz not null default (now() + interval '24 hours');
 create index if not exists chat_requests_waiting_expiry_idx on public.chat_requests(status, expires_at, created_at) where status='waiting';
 -- Matching and create-request functions are defined by migration bisa_optional_location_24h_chat_queue.
+
+
+-- Business listing image URLs (JSON array of public Supabase Storage URLs).
+-- Required by app.js when submitting, displaying and administering business listings.
+alter table public.businesses
+ add column if not exists image_urls jsonb not null default '[]'::jsonb;
+notify pgrst, 'reload schema';
