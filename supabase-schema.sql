@@ -51,3 +51,49 @@ create policy "BISA admin delete media" on storage.objects for delete to authent
 -- FIRST ADMIN: after registering and confirming your account, run:
 -- update public.profiles set role='admin' where email='YOUR-EMAIL-ADDRESS';
 -- Google sign-in must also be enabled in Supabase Authentication > Providers > Google.
+
+
+-- Location-aware BISA member matching and private live chat.
+alter table public.profiles add column if not exists chat_available boolean not null default false;
+alter table public.profiles add column if not exists chat_scope text not null default 'campus' check(chat_scope in('campus','city','region','country','everywhere'));
+alter table public.profiles add column if not exists chat_campus text;
+alter table public.profiles add column if not exists chat_city text;
+alter table public.profiles add column if not exists chat_region text;
+alter table public.profiles add column if not exists chat_country text;
+alter table public.profiles add column if not exists chat_lat double precision;
+alter table public.profiles add column if not exists chat_lng double precision;
+alter table public.profiles add column if not exists chat_last_seen timestamptz;
+create table if not exists public.chat_requests(id uuid primary key default gen_random_uuid(),requester_id uuid not null references public.profiles(id) on delete cascade,assigned_helper_id uuid references public.profiles(id) on delete set null,request_text text not null,campus text,city text,region text,country text,lat double precision,lng double precision,status text not null default 'waiting' check(status in('waiting','matched','closed')),created_at timestamptz not null default now(),updated_at timestamptz not null default now());
+create table if not exists public.chat_messages(id uuid primary key default gen_random_uuid(),request_id uuid not null references public.chat_requests(id) on delete cascade,sender_id uuid not null references public.profiles(id) on delete cascade,body text not null default '',attachment_urls jsonb not null default '[]'::jsonb,audio_url text,created_at timestamptz not null default now());
+alter table public.chat_requests enable row level security;alter table public.chat_messages enable row level security;
+create or replace function public.is_bisa_chat_participant(p_request uuid) returns boolean language sql stable security definer set search_path=public as $$select exists(select 1 from public.chat_requests r where r.id=p_request and (r.requester_id=auth.uid() or r.assigned_helper_id=auth.uid() or public.is_bisa_admin()));$$;
+drop policy if exists chat_requests_participant_read on public.chat_requests;create policy chat_requests_participant_read on public.chat_requests for select to authenticated using(requester_id=auth.uid() or assigned_helper_id=auth.uid() or public.is_bisa_admin());
+drop policy if exists chat_messages_participant_read on public.chat_messages;create policy chat_messages_participant_read on public.chat_messages for select to authenticated using(public.is_bisa_chat_participant(request_id));
+drop policy if exists chat_messages_participant_insert on public.chat_messages;create policy chat_messages_participant_insert on public.chat_messages for insert to authenticated with check(sender_id=auth.uid() and public.is_bisa_chat_participant(request_id));
+grant select on public.chat_requests to authenticated;grant select,insert on public.chat_messages to authenticated;
+create or replace function public.match_bisa_chat_request(p_request uuid) returns uuid language plpgsql security definer set search_path=public as $$
+declare req public.chat_requests; helper uuid;
+begin
+ select * into req from public.chat_requests where id=p_request and status='waiting' for update;
+ if not found then return null; end if;
+ select p.id into helper from public.profiles p where p.id<>req.requester_id and p.chat_available=true and p.chat_last_seen>now()-interval '2 minutes'
+ and ((p.chat_scope='everywhere') or (p.chat_scope='country' and lower(coalesce(p.chat_country,''))=lower(coalesce(req.country,''))) or
+ (p.chat_scope='region' and lower(coalesce(p.chat_region,''))=lower(coalesce(req.region,'')) and lower(coalesce(p.chat_country,''))=lower(coalesce(req.country,''))) or
+ (p.chat_scope='city' and lower(coalesce(p.chat_city,''))=lower(coalesce(req.city,'')) and lower(coalesce(p.chat_region,''))=lower(coalesce(req.region,''))) or
+ (p.chat_scope='campus' and coalesce(p.chat_campus,'')<>'' and lower(p.chat_campus)=lower(coalesce(req.campus,''))))
+ order by case when lower(coalesce(p.chat_campus,''))=lower(coalesce(req.campus,' ')) then 0 when lower(coalesce(p.chat_city,''))=lower(coalesce(req.city,' ')) then 1 when lower(coalesce(p.chat_region,''))=lower(coalesce(req.region,' ')) then 2 when lower(coalesce(p.chat_country,''))=lower(coalesce(req.country,' ')) then 3 else 4 end,
+ case when p.chat_lat is not null and p.chat_lng is not null and req.lat is not null and req.lng is not null then 6371*2*asin(sqrt(least(1,power(sin(radians(p.chat_lat-req.lat)/2),2)+cos(radians(req.lat))*cos(radians(p.chat_lat))*power(sin(radians(p.chat_lng-req.lng)/2),2)))) else 999999 end,p.chat_last_seen desc limit 1;
+ if helper is not null then update public.chat_requests set assigned_helper_id=helper,status='matched',updated_at=now() where id=p_request;end if;return helper;
+end;$$;
+create or replace function public.match_bisa_waiting_requests() returns integer language plpgsql security definer set search_path=public as $$declare r record;n integer:=0;begin for r in select id from public.chat_requests where status='waiting' order by created_at loop if public.match_bisa_chat_request(r.id) is not null then n:=n+1;end if;end loop;return n;end;$$;
+create or replace function public.create_bisa_chat_request(p_text text,p_campus text,p_city text,p_region text,p_country text,p_lat double precision,p_lng double precision) returns uuid language plpgsql security definer set search_path=public as $$declare rid uuid;begin if auth.uid() is null then raise exception 'Sign in to use live chat.';end if;insert into public.chat_requests(requester_id,request_text,campus,city,region,country,lat,lng) values(auth.uid(),left(trim(p_text),800),nullif(trim(p_campus),''),nullif(trim(p_city),''),nullif(trim(p_region),''),nullif(trim(p_country),''),p_lat,p_lng) returning id into rid;perform public.match_bisa_chat_request(rid);return rid;end;$$;
+create or replace function public.set_bisa_chat_presence(p_available boolean,p_scope text,p_campus text,p_city text,p_region text,p_country text,p_lat double precision,p_lng double precision) returns void language plpgsql security definer set search_path=public as $$begin if auth.uid() is null then raise exception 'Sign in required.';end if;update public.profiles set chat_available=p_available,chat_scope=case when p_scope in('campus','city','region','country','everywhere') then p_scope else 'campus' end,chat_campus=nullif(trim(p_campus),''),chat_city=nullif(trim(p_city),''),chat_region=nullif(trim(p_region),''),chat_country=nullif(trim(p_country),''),chat_lat=p_lat,chat_lng=p_lng,chat_last_seen=now() where id=auth.uid();if p_available then perform public.match_bisa_waiting_requests();end if;end;$$;
+revoke all on function public.match_bisa_chat_request(uuid) from public;
+grant execute on function public.create_bisa_chat_request(text,text,text,text,text,double precision,double precision) to authenticated;
+grant execute on function public.set_bisa_chat_presence(boolean,text,text,text,text,text,double precision,double precision) to authenticated;
+grant execute on function public.match_bisa_waiting_requests() to authenticated;
+insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types) values('bisa-chat','bisa-chat',false,10485760,array['image/jpeg','image/png','image/webp','audio/webm','audio/ogg','audio/mp4']) on conflict(id) do update set public=false,file_size_limit=10485760,allowed_mime_types=excluded.allowed_mime_types;
+drop policy if exists "BISA chat participants read media" on storage.objects;create policy "BISA chat participants read media" on storage.objects for select to authenticated using(bucket_id='bisa-chat' and public.is_bisa_chat_participant((storage.foldername(name))[1]::uuid));
+drop policy if exists "BISA chat participants upload media" on storage.objects;create policy "BISA chat participants upload media" on storage.objects for insert to authenticated with check(bucket_id='bisa-chat' and (storage.foldername(name))[2]=auth.uid()::text and public.is_bisa_chat_participant((storage.foldername(name))[1]::uuid));
+do $$begin alter publication supabase_realtime add table public.chat_requests;exception when duplicate_object then null;when undefined_object then null;end$$;
+do $$begin alter publication supabase_realtime add table public.chat_messages;exception when duplicate_object then null;when undefined_object then null;end$$;
