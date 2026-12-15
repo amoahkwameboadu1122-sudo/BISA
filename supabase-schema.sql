@@ -102,3 +102,15 @@ insert into public.site_content(key,content,is_public) values
 ('social_links','[{"name":"Instagram","url":""},{"name":"Facebook","url":""},{"name":"TikTok","url":""},{"name":"YouTube","url":""},{"name":"LinkedIn","url":""},{"name":"WhatsApp","url":""}]',true)
 on conflict(key) do nothing;
 revoke all on function public.match_bisa_waiting_requests() from public,authenticated;
+
+alter table public.profiles add column if not exists chat_status text not null default 'offline' check(chat_status in('available','away','offline'));
+create or replace function public.set_bisa_chat_presence(p_status text,p_scope text,p_campus text,p_city text,p_region text,p_country text,p_lat double precision,p_lng double precision) returns void language plpgsql security definer set search_path=public as $$
+begin
+ if auth.uid() is null then raise exception 'Sign in required.';end if;
+ update public.profiles set chat_status=case when p_status in('available','away','offline') then p_status else 'offline' end,
+ chat_available=(p_status='available'),chat_scope=case when p_scope in('campus','city','region','country','everywhere') then p_scope else 'campus' end,
+ chat_campus=nullif(trim(p_campus),''),chat_city=nullif(trim(p_city),''),chat_region=nullif(trim(p_region),''),chat_country=nullif(trim(p_country),''),
+ chat_lat=p_lat,chat_lng=p_lng,chat_last_seen=now() where id=auth.uid();
+ if p_status='available' then perform public.match_bisa_waiting_requests();end if;
+end;$$;
+grant execute on function public.set_bisa_chat_presence(text,text,text,text,text,text,double precision,double precision) to authenticated;
