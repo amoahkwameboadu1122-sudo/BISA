@@ -1,554 +1,113 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <title>BISA - List Your Business</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Submit a Business</title>
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-    <header class="header" id="siteHeader">
-        <div class="container header-container" id="headerContainer">
-            <a href="index.html" class="logo brand-lockup" id="siteLogoLink">
-                <svg class="brand-mark-svg" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-                    <rect width="36" height="36" rx="10" fill="#FFB319"/>
-                    <path d="M10 10H19.5C23.1 10 25.5 11.9 25.5 14.9C25.5 16.9 24.3 18.4 22.4 19C24.7 19.6 26.2 21.3 26.2 23.8C26.2 27.1 23.5 29 19.6 29H10V10ZM14 13.3V17.4H18.9C20.7 17.4 21.7 16.6 21.7 15.3C21.7 14 20.7 13.3 18.9 13.3H14ZM14 20.5V25.7H19.3C21.2 25.7 22.3 24.9 22.3 23.1C22.3 21.4 21.2 20.5 19.3 20.5H14Z" fill="#36132F"/>
-                </svg>
-                <span class="brand-wordmark" id="siteLogoText">BISA</span>
-            </a>
-            <nav class="nav" aria-label="Main Navigation">
-                <a href="index.html" class="nav-link">Home</a>
-                <a href="about.html" class="nav-link">About</a>
-                <a href="explore.html" class="nav-link">Explore</a>
-                <a href="business.html" class="nav-link active">List Your Business</a>
-                <a href="contact.html" class="nav-link">Contact</a>
-                <a href="account.html" class="nav-link" id="navAccountLink">Profile</a>
-            </nav>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand-logo" href="index.html">Local Ledger</a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="index.html">Home</a>
+        <a href="explore.html">Explore</a>
+        <a href="business.html">List a Business</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="accounts.html">Accounts &amp; Admin</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="card" style="max-width: 640px;">
+      <h1>Submit a Business Listing</h1>
+      <div class="notice-box">
+        <strong>Review &amp; Vetting Disclaimer:</strong> Submissions start as <em>pending</em> until reviewed by an administrator. Please read the <a href="about.html">About &amp; Policies</a> page before submitting.
+      </div>
+
+      <form id="business-form">
+        <div class="field">
+          <label for="biz-name">Business Name</label>
+          <input id="biz-name" type="text" required />
         </div>
-    </header>
-
-    <main class="main">
-        <div class="page-header-section">
-            <div class="container">
-                <p class="breadcrumb">Home / List Your Business</p>
-                <h1 class="page-title">List Your Business</h1>
-                <p class="page-subtitle">Submit your product, service, or student business for admin approval and optionally attach an image when ready.</p>
-            </div>
+        <div class="field">
+          <label for="biz-category">Category</label>
+          <select id="biz-category" required>
+            <option value="Food & Drink">Food &amp; Drink</option>
+            <option value="Services">Services</option>
+            <option value="Retail">Retail</option>
+          </select>
         </div>
-
-        <section class="section">
-            <div class="container form-container">
-                <div class="policy-notice-strip">
-                    <div class="policy-notice-copy" id="businessPolicyText">
-                        Vendor Listing Policy: Listings must represent real campus or local offerings accurately. Signed-in members see this policy once per session; guests see it each visit.
-                    </div>
-                    <button type="button" class="button button-plum" id="reviewBusinessPolicyBtn" style="min-height:36px;padding:6px 14px;font-size:0.84rem;">Read Full Policy</button>
-                </div>
-
-                <div id="businessFeedback" style="display:none;padding:12px 16px;border-radius:10px;font-weight:700;margin-bottom:16px;"></div>
-
-                <form class="business-form" id="businessForm">
-                    <div class="form-group">
-                        <label for="bizName" class="form-label">Business / Service Name</label>
-                        <input type="text" id="bizName" class="input" placeholder="e.g. Campus Fresh Bites" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="bizCategory" class="form-label">Category</label>
-                        <select id="bizCategory" class="input" required>
-                            <option value="Food & Snacks">Food &amp; Snacks</option>
-                            <option value="Graphics & Art">Graphics &amp; Art</option>
-                            <option value="Web & Tech">Web &amp; Tech</option>
-                            <option value="Books & Notes">Books &amp; Notes</option>
-                            <option value="Laundry">Laundry</option>
-                            <option value="Campus Services">Campus Services</option>
-                            <option value="Products">Products</option>
-                            <option value="Services">Services</option>
-                            <option value="Businesses">Businesses</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="bizPrice" class="form-label">Starting Price (GH&#8373;)</label>
-                        <input type="number" id="bizPrice" class="input" min="1" step="0.5" value="25" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="bizLocation" class="form-label">Area / Zone</label>
-                        <select id="bizLocation" class="input" required>
-                            <option value="Campus">Campus</option>
-                            <option value="Nearby Town">Nearby Town</option>
-                            <option value="Elmina">Elmina</option>
-                            <option value="Cape Coast">Cape Coast</option>
-                            <option value="Accra">Accra</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="bizServiceLocation" class="form-label">Pickup Spot / Where to Find You</label>
-                        <input type="text" id="bizServiceLocation" class="input" placeholder="e.g. Main Hall / Hostel B" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="bizPhone" class="form-label">Phone / WhatsApp</label>
-                        <input type="tel" id="bizPhone" class="input" placeholder="0554611569" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="bizEmail" class="form-label">Contact Email (receives approval notice)</label>
-                        <input type="email" id="bizEmail" class="input" placeholder="you@bisa.edu.gh" required>
-                    </div>
-
-                    <!-- Optional Image Upload to bisa-media when ready -->
-                    <div class="form-group" style="background:var(--bg-cream);border:1px dashed #C7B29E;border-radius:12px;padding:14px;">
-                        <label for="bizImageFile" class="form-label">Listing Image (Optional &mdash; uploads to <code>bisa-media</code> when selected)</label>
-                        <input type="file" id="bizImageFile" class="input" accept="image/png,image/jpeg,image/webp,image/gif" style="padding:8px;">
-                        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px;flex-wrap:wrap;">
-                            <span id="bizImageStatus" class="card-meta">No image selected yet (optional).</span>
-                            <button type="button" class="btn-close" id="clearBizImageBtn" style="display:none;min-height:32px;padding:4px 10px;font-size:0.8rem;">Remove Image</button>
-                        </div>
-                        <div id="bizImagePreviewWrap" style="display:none;margin-top:10px;">
-                            <img id="bizImagePreview" alt="Selected listing preview" style="max-height:160px;max-width:100%;border-radius:8px;border:1px solid var(--light-gray);display:block;">
-                        </div>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="bizDescription" class="form-label">Description</label>
-                        <textarea id="bizDescription" class="input textarea" placeholder="Describe what you offer, hours, and pricing..." required></textarea>
-                    </div>
-                    <button type="submit" class="button button-primary" id="submitBusinessBtn" style="width:100%;">Submit Listing for Review</button>
-                </form>
-            </div>
-        </section>
-    </main>
-
-    <footer class="footer" id="siteFooter">
-        <div class="container footer-content">
-            <div class="footer-col" id="footerBrandWrap">
-                <a href="admin.html" class="brand-lockup footer-brand-lockup" id="footerBrandLink" title="Admin Portal">
-                    <svg class="brand-mark-svg" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-                        <rect width="36" height="36" rx="10" fill="#FFB319"/>
-                        <path d="M10 10H19.5C23.1 10 25.5 11.9 25.5 14.9C25.5 16.9 24.3 18.4 22.4 19C24.7 19.6 26.2 21.3 26.2 23.8C26.2 27.1 23.5 29 19.6 29H10V10ZM14 13.3V17.4H18.9C20.7 17.4 21.7 16.6 21.7 15.3C21.7 14 20.7 13.3 18.9 13.3H14ZM14 20.5V25.7H19.3C21.2 25.7 22.3 24.9 22.3 23.1C22.3 21.4 21.2 20.5 19.3 20.5H14Z" fill="#36132F"/>
-                    </svg>
-                    <span class="brand-wordmark" id="footerBrandText">BISA</span>
-                </a>
-                <p id="footerTagline">Let's Do Business &amp; Share Ideas across campus.</p>
-            </div>
-            <div class="footer-col">
-                <h4>Quick Links</h4>
-                <a href="index.html">Home</a>
-                <a href="about.html">About</a>
-                <a href="explore.html">Explore</a>
-                <a href="business.html">List Your Business</a>
-            </div>
-            <div class="footer-col">
-                <h4>Account &amp; Support</h4>
-                <a href="contact.html">Contact</a>
-                <a href="account.html">Profile</a>
-            </div>
-            <div class="footer-col">
-                <h4>Socials</h4>
-                <div class="social-circles" id="footerSocialLinks">
-                    <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="social-circle-btn" aria-label="Facebook">
-                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.6c0-.9.3-1.6 1.6-1.6h1.7V4.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H7.7v3.2h2.8V22h3z"/></svg>
-                    </a>
-                    <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-circle-btn" aria-label="Instagram">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
-                    </a>
-                    <a href="https://whatsapp.com" target="_blank" rel="noopener noreferrer" class="social-circle-btn" aria-label="WhatsApp">
-                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.8 14.2c-.2.7-1.4 1.3-1.9 1.4-.5.1-1.1.2-3.4-.7-2.9-1.2-4.8-4.1-5-4.3-.1-.2-1.2-1.6-1.2-3s.7-2.1 1-2.4c.3-.3.6-.4.8-.4h.6c.2 0 .5 0 .7.5.2.6.9 2.2 1 2.4.1.2.1.4 0 .6-.1.2-.2.4-.4.6l-.3.4c-.1.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1.2-.2.8-.9 1-1.2.2-.3.4-.2.7-.1.3.1 1.9.9 2.2 1.1.3.1.5.2.6.4.1.2.1 1-.1 1.7z"/></svg>
-                    </a>
-                </div>
-            </div>
+        <div class="field">
+          <label for="biz-location">Location / Area</label>
+          <input id="biz-location" type="text" required />
         </div>
-        <div class="footer-bottom">
-            <p>&copy; 2026 BISA Campus Marketplace. All rights reserved.</p>
+        <div class="field">
+          <label for="biz-desc">Short Description</label>
+          <textarea id="biz-desc" rows="4" required></textarea>
         </div>
-    </footer>
-    <script>
-      window.BISA_CONFIG = {
-        supabaseUrl: "https://vrgbataasdiyyhtsmjsp.supabase.co",
-        supabaseKey: "sb_publishable_cJh3pYYwrQDqWPSNJJOdGg_oEjRqqkY",
-        siteOrigin: "https://bisa-blue.vercel.app",
-        storageBucket: "bisa-media",
-        adminEmail: "admin@bisa.edu.gh",
-        settingsKey: "bisa_settings_cache",
-        businessesKey: "bisa_businesses_cache",
-        messagesKey: "bisa_messages_cache",
-        notificationsKey: "bisa_approval_notifications_v1"
-      };
+        <div class="field checkbox-row">
+          <input id="accept-policy" type="checkbox" required />
+          <label for="accept-policy">I accept the directory policies and confirm this listing information is accurate.</label>
+        </div>
+        <button class="btn btn-primary" type="submit">Submit for Review</button>
+        <p class="status-msg" id="biz-status"></p>
+      </form>
+    </div>
+  </main>
 
-      (function () {
-        const cfg = window.BISA_CONFIG;
-        const sb = window.supabase && typeof window.supabase.createClient === "function"
-          ? window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseKey)
-          : null;
-        window.bisaSb = sb;
+  <footer class="site-footer">
+    <div class="container footer-wrap">
+      <span>Local Ledger Directory</span>
+      <div class="nav-links">
+        <a href="explore.html">Explore Listings</a>
+        <a href="about.html">Policies</a>
+      </div>
+    </div>
+  </footer>
 
-        function isSafeUrl(url) {
-          const raw = String(url || "").trim();
-          if (!raw) return false;
-          if (/^\s*(javascript|data|vbscript):/i.test(raw)) return false;
-          return raw.startsWith("https://") || raw.startsWith("http://") || raw.startsWith("./") || raw.startsWith("/") || !raw.includes(":");
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="app.js"></script>
+  <script>
+    (function initBusinessForm() {
+      const sb = window.getSupabase();
+      const form = document.getElementById('business-form');
+      const statusEl = document.getElementById('biz-status');
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!document.getElementById('accept-policy').checked) {
+          statusEl.textContent = 'Please accept the policy terms first.';
+          return;
         }
 
-        // Helper to upload an image File to bisa-media bucket and return { path, publicUrl }
-        window.uploadBisaMediaFile = async function (file, folder = "listings") {
-          if (!file) return null;
-          if (!sb) {
-            throw new Error("Supabase client is not initialized.");
-          }
-          const maxBytes = 5 * 1024 * 1024;
-          if (!file.type || !file.type.startsWith("image/")) {
-            throw new Error("Please choose a valid image file (PNG, JPG, WEBP, or GIF).");
-          }
-          if (file.size > maxBytes) {
-            throw new Error("Image must be 5 MB or smaller.");
-          }
-          const ext = (file.name.split(".").pop() || "jpg").toLowerCase().replace(/[^a-z0-9]/g, "") || "jpg";
-          const safeFolder = String(folder || "listings").replace(/[^a-zA-Z0-9/_-]/g, "");
-          const filePath = `${safeFolder}/${Date.now()}_${Math.random().toString(36).slice(2, 8)}.${ext}`;
-
-          const { error: uploadError } = await sb.storage
-            .from(cfg.storageBucket)
-            .upload(filePath, file, {
-              cacheControl: "3600",
-              upsert: false,
-              contentType: file.type
-            });
-
-          if (uploadError) {
-            throw new Error(uploadError.message || "Storage upload failed.");
-          }
-
-          const { data: urlData } = sb.storage
-            .from(cfg.storageBucket)
-            .getPublicUrl(filePath);
-
-          return {
-            path: filePath,
-            publicUrl: (urlData && urlData.publicUrl) || ""
-          };
+        const record = {
+          name: document.getElementById('biz-name').value.trim(),
+          category: document.getElementById('biz-category').value,
+          location: document.getElementById('biz-location').value.trim(),
+          description: document.getElementById('biz-desc').value.trim(),
+          status: 'pending'
         };
 
-        function applyBrandSettings(settings) {
-          if (!settings) return;
-          const brandName = (settings.brand_name || "BISA").trim() || "BISA";
-          const headerText = document.getElementById("siteLogoText");
-          const footerText = document.getElementById("footerBrandText");
-          if (headerText) headerText.textContent = brandName;
-          if (footerText) footerText.textContent = brandName;
-
-          const tagline = settings.site_assets && settings.site_assets.footer_tagline;
-          const taglineEl = document.getElementById("footerTagline");
-          if (tagline && taglineEl) taglineEl.textContent = tagline;
-
-          const placement = settings.logo_placement || "header-left";
-          const headerContainer = document.getElementById("headerContainer");
-          const footerBrandWrap = document.getElementById("footerBrandWrap");
-          if (headerContainer) headerContainer.classList.toggle("header-center", placement === "header-center");
-          if (footerBrandWrap) footerBrandWrap.classList.toggle("footer-brand-highlight", placement === "footer-brand");
-
-          const socialLinks = (settings.site_assets && settings.site_assets.social_links) || {};
-          const socialWrap = document.getElementById("footerSocialLinks");
-          if (socialWrap) {
-            const anchors = socialWrap.querySelectorAll("a");
-            const keys = ["facebook", "instagram", "whatsapp"];
-            anchors.forEach((a, idx) => {
-              const k = keys[idx];
-              if (k && socialLinks[k] && isSafeUrl(socialLinks[k])) {
-                a.href = socialLinks[k].trim();
-              }
-            });
-          }
+        if (!sb) {
+          statusEl.textContent = 'Form validated locally. Connect Supabase keys in supabase-config.js to save submissions.';
+          form.reset();
+          return;
         }
 
-        try {
-          const cached = localStorage.getItem(cfg.settingsKey);
-          if (cached) applyBrandSettings(JSON.parse(cached));
-        } catch (_) {}
-
-        if (sb) {
-          sb.from("bisa_settings")
-            .select("*")
-            .eq("id", 1)
-            .maybeSingle()
-            .then(({ data, error }) => {
-              if (!error && data) {
-                try { localStorage.setItem(cfg.settingsKey, JSON.stringify(data)); } catch (_) {}
-                applyBrandSettings(data);
-                document.dispatchEvent(new CustomEvent("bisa:settings-loaded", { detail: data }));
-              }
-            })
-            .catch(() => {});
+        const { error } = await sb.from('businesses').insert(record);
+        if (error) {
+          statusEl.textContent = `Submission error: ${error.message}`;
+          return;
         }
-
-        const footerAdminLink = document.getElementById("footerBrandLink");
-        if (footerAdminLink) {
-          footerAdminLink.addEventListener("click", async (e) => {
-            e.preventDefault();
-            if (!sb) {
-              window.location.href = "admin.html";
-              return;
-            }
-            try {
-              const { data: { session } } = await sb.auth.getSession();
-              if (session && session.user && (session.user.email || "").toLowerCase() === cfg.adminEmail.toLowerCase()) {
-                window.location.href = "admin.html";
-                return;
-              }
-            } catch (_) {}
-            window.location.href = "admin.html";
-          });
-        }
-
-        window.BISA_POLICY = {
-          async hasSession() {
-            if (!sb) return false;
-            try {
-              const { data: { session } } = await sb.auth.getSession();
-              return Boolean(session && session.user);
-            } catch (_) {
-              return false;
-            }
-          },
-          async shouldShowPagePolicy(pageKey) {
-            const signedIn = await this.hasSession();
-            if (signedIn) {
-              return sessionStorage.getItem("bisa_signed_policy_" + pageKey) !== "accepted";
-            }
-            return true;
-          },
-          async markPagePolicyAccepted(pageKey) {
-            const signedIn = await this.hasSession();
-            if (signedIn) {
-              sessionStorage.setItem("bisa_signed_policy_" + pageKey, "accepted");
-            }
-          },
-          async shouldShowListingPolicy(listingId) {
-            const signedIn = await this.hasSession();
-            if (signedIn) {
-              return sessionStorage.getItem("bisa_signed_listing_" + listingId) !== "accepted";
-            }
-            return true;
-          },
-          async markListingPolicyAccepted(listingId) {
-            const signedIn = await this.hasSession();
-            if (signedIn) {
-              sessionStorage.setItem("bisa_signed_listing_" + listingId, "accepted");
-            }
-          },
-          openModal({ title, body, confirmText = "I Understand & Continue", onConfirm, onCancel }) {
-            let backdrop = document.getElementById("bisaGlobalPolicyModal");
-            if (!backdrop) {
-              backdrop = document.createElement("div");
-              backdrop.id = "bisaGlobalPolicyModal";
-              backdrop.className = "bisa-modal-backdrop";
-              backdrop.innerHTML = `
-                <div class="bisa-modal-box" role="dialog" aria-modal="true">
-                  <h3 class="bisa-modal-title" id="bisaPolicyModalTitle"></h3>
-                  <div class="bisa-modal-body" id="bisaPolicyModalBody"></div>
-                  <div class="bisa-modal-actions">
-                    <button type="button" class="btn-close" id="bisaPolicyCancelBtn">Cancel</button>
-                    <button type="button" class="button button-primary" id="bisaPolicyConfirmBtn"></button>
-                  </div>
-                </div>
-              `;
-              document.body.appendChild(backdrop);
-            }
-            document.getElementById("bisaPolicyModalTitle").textContent = title;
-            document.getElementById("bisaPolicyModalBody").textContent = body;
-            const confirmBtn = document.getElementById("bisaPolicyConfirmBtn");
-            const cancelBtn = document.getElementById("bisaPolicyCancelBtn");
-            confirmBtn.textContent = confirmText;
-
-            const newConfirm = confirmBtn.cloneNode(true);
-            const newCancel = cancelBtn.cloneNode(true);
-            confirmBtn.replaceWith(newConfirm);
-            cancelBtn.replaceWith(newCancel);
-
-            function closeModal() {
-              backdrop.classList.remove("open");
-            }
-
-            newConfirm.addEventListener("click", () => {
-              closeModal();
-              if (typeof onConfirm === "function") onConfirm();
-            });
-
-            newCancel.addEventListener("click", () => {
-              closeModal();
-              if (typeof onCancel === "function") onCancel();
-            });
-
-            backdrop.classList.add("open");
-          }
-        };
-      })();
-    </script>
-    <script>
-      (function () {
-        const cfg = window.BISA_CONFIG;
-        const sb = window.bisaSb;
-        const vendorPolicyText = "BISA Vendor Policy: By submitting a listing, you confirm your information is accurate and lawful, that you will honor stated prices/availability, and that BISA administrators may approve, edit, or decline listings with an account notice.";
-
-        const fileInput = document.getElementById("bizImageFile");
-        const clearImgBtn = document.getElementById("clearBizImageBtn");
-        const imgStatus = document.getElementById("bizImageStatus");
-        const previewWrap = document.getElementById("bizImagePreviewWrap");
-        const previewImg = document.getElementById("bizImagePreview");
-        let objectPreviewUrl = null;
-
-        function resetImageSelection() {
-          fileInput.value = "";
-          clearImgBtn.style.display = "none";
-          previewWrap.style.display = "none";
-          previewImg.removeAttribute("src");
-          if (objectPreviewUrl) {
-            URL.revokeObjectURL(objectPreviewUrl);
-            objectPreviewUrl = null;
-          }
-          imgStatus.textContent = "No image selected yet (optional).";
-        }
-
-        fileInput.addEventListener("change", () => {
-          const file = fileInput.files && fileInput.files[0];
-          if (!file) {
-            resetImageSelection();
-            return;
-          }
-          if (objectPreviewUrl) URL.revokeObjectURL(objectPreviewUrl);
-          objectPreviewUrl = URL.createObjectURL(file);
-          previewImg.src = objectPreviewUrl;
-          previewWrap.style.display = "block";
-          clearImgBtn.style.display = "inline-flex";
-          imgStatus.textContent = `Ready to upload to ${cfg.storageBucket}: ${file.name} (${(file.size / 1024).toFixed(1)} KB)`;
-        });
-
-        clearImgBtn.addEventListener("click", resetImageSelection);
-
-        function showFeedback(msg, isError = false) {
-          const box = document.getElementById("businessFeedback");
-          box.style.display = "block";
-          box.style.background = isError ? "#FDECEA" : "#E6F7ED";
-          box.style.color = isError ? "#8A1F17" : "#145C32";
-          box.style.border = isError ? "1px solid #F5B5B0" : "1px solid #9FD8B7";
-          box.textContent = msg;
-        }
-
-        document.getElementById("reviewBusinessPolicyBtn").addEventListener("click", () => {
-          window.BISA_POLICY.openModal({
-            title: "BISA Vendor Policy",
-            body: vendorPolicyText,
-            confirmText: "Accept Policy"
-          });
-        });
-
-        async function initBusinessPolicy() {
-          const shouldShow = await window.BISA_POLICY.shouldShowPagePolicy("business");
-          if (shouldShow) {
-            window.BISA_POLICY.openModal({
-              title: "Vendor Policy Before Listing",
-              body: vendorPolicyText,
-              confirmText: "I Accept Vendor Policy",
-              onConfirm: async () => {
-                await window.BISA_POLICY.markPagePolicyAccepted("business");
-              }
-            });
-          }
-        }
-        initBusinessPolicy();
-
-        if (sb) {
-          sb.auth.getUser().then(({ data }) => {
-            if (data && data.user && data.user.email && !document.getElementById("bizEmail").value) {
-              document.getElementById("bizEmail").value = data.user.email;
-            }
-          }).catch(() => {});
-        }
-
-        document.getElementById("businessForm").addEventListener("submit", async (e) => {
-          e.preventDefault();
-          const btn = document.getElementById("submitBusinessBtn");
-          btn.disabled = true;
-          btn.textContent = "Submitting...";
-
-          let ownerId = null;
-          let activeEmail = document.getElementById("bizEmail").value.trim();
-          if (sb) {
-            try {
-              const { data } = await sb.auth.getUser();
-              if (data && data.user) {
-                ownerId = data.user.id;
-                if (!activeEmail) activeEmail = data.user.email || "";
-              }
-            } catch (_) {}
-          }
-
-          let uploadedImageUrl = null;
-          let uploadedImagePath = null;
-          const selectedFile = fileInput.files && fileInput.files[0];
-
-          if (selectedFile) {
-            try {
-              btn.textContent = "Uploading image to bisa-media...";
-              const uploadRes = await window.uploadBisaMediaFile(selectedFile, "listings");
-              if (uploadRes) {
-                uploadedImageUrl = uploadRes.publicUrl || null;
-                uploadedImagePath = uploadRes.path || null;
-              }
-            } catch (uploadErr) {
-              showFeedback("Image upload error: " + uploadErr.message, true);
-              btn.disabled = false;
-              btn.textContent = "Submit Listing for Review";
-              return;
-            }
-          }
-
-          btn.textContent = "Saving listing...";
-          const record = {
-            id: "biz_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7),
-            owner_id: ownerId,
-            business_name: document.getElementById("bizName").value.trim(),
-            category: document.getElementById("bizCategory").value,
-            price: Number(document.getElementById("bizPrice").value) || 25,
-            location: document.getElementById("bizLocation").value,
-            service_location: document.getElementById("bizServiceLocation").value.trim(),
-            phone: document.getElementById("bizPhone").value.trim(),
-            email: activeEmail,
-            description: document.getElementById("bizDescription").value.trim(),
-            image_url: uploadedImageUrl,
-            image_path: uploadedImagePath,
-            featured_on_campus: false,
-            status: "pending",
-            created_at: new Date().toISOString()
-          };
-
-          try {
-            const existing = JSON.parse(localStorage.getItem(cfg.businessesKey) || "[]");
-            existing.unshift(record);
-            localStorage.setItem(cfg.businessesKey, JSON.stringify(existing));
-          } catch (_) {}
-
-          if (sb) {
-            const dbPayload = { ...record };
-            if (!/^[0-9a-f-]{36}$/i.test(dbPayload.id)) delete dbPayload.id;
-            const { error } = await sb.from("bisa_businesses").insert(dbPayload);
-            if (error) {
-              showFeedback("Saved locally. (Supabase note: " + error.message + ")", false);
-            } else {
-              showFeedback(
-                uploadedImageUrl
-                  ? "Listing and image uploaded to bisa-media and submitted for admin review!"
-                  : "Listing submitted for admin review! You will receive a notice in your Profile once approved.",
-                false
-              );
-            }
-          } else {
-            showFeedback("Listing submitted for admin review!", false);
-          }
-
-          e.target.reset();
-          resetImageSelection();
-          btn.disabled = false;
-          btn.textContent = "Submit Listing for Review";
-        });
-      })();
-    </script>
+        statusEl.textContent = 'Submitted! An admin will review your listing before it goes live.';
+        form.reset();
+      });
+    })();
+  </script>
 </body>
 </html>
