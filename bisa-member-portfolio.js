@@ -21,10 +21,21 @@ async function initEditor(){
  const form=$("#member-portfolio-form");if(!form)return;
  const {data:{user}}=await db.auth.getUser();if(!user)return;
  let current=null,avatarUrl=null,items=[];
- const load=async()=>{const {data,error}=await db.from("member_portfolios").select("*").eq("id",user.id).maybeSingle();if(error){note($("#portfolio-feedback"),error.message,true);return;}current=data;if(!data)return;
- ["username","full_name","headline","bio","campus","location","website","instagram","linkedin","whatsapp"].forEach(k=>{const el=$("#portfolio-"+k);if(el)el.value=data[k]||"";});
- $("#portfolio-skills").value=(data.skills||[]).join(", ");$("#portfolio-services").value=(data.services||[]).join(", ");$("#portfolio-published").checked=!!data.is_published;avatarUrl=data.avatar_url;items=Array.isArray(data.portfolio_items)?data.portfolio_items:[];renderMedia();
- if(data.is_published)$("#portfolio-public-link").innerHTML='<a class="button secondary small" target="_blank" rel="noopener" href="member-profile.html?u='+encodeURIComponent(data.username)+'">View my public portfolio</a>';
+ const load=async()=>{
+  const {data:approved,error}=await db.from("member_portfolios").select("*").eq("id",user.id).maybeSingle();
+  if(error){note($("#portfolio-feedback"),error.message,true);return;}
+  current=approved;
+  const {data:pending,error:pendingError}=await db.from("member_portfolio_requests").select("id,proposed_profile,submitted_at").eq("member_id",user.id).eq("status","pending").order("submitted_at",{ascending:false}).limit(1).maybeSingle();
+  if(pendingError){note($("#portfolio-feedback"),pendingError.message,true);return;}
+  const data=pending?.proposed_profile||approved;
+  if(data){
+   ["username","full_name","headline","bio","campus","location","website","instagram","linkedin","whatsapp"].forEach(k=>{const el=$("#portfolio-"+k);if(el)el.value=data[k]||"";});
+   $("#portfolio-skills").value=(data.skills||[]).join(", ");$("#portfolio-services").value=(data.services||[]).join(", ");$("#portfolio-published").checked=!!data.is_published;
+   avatarUrl=data.avatar_url||null;items=Array.isArray(data.portfolio_items)?data.portfolio_items:[];renderMedia();
+  }
+  if(approved?.is_published)$("#portfolio-public-link").innerHTML='<a class="button secondary small" target="_blank" rel="noopener" href="member-profile.html?u='+encodeURIComponent(approved.username)+'">View currently approved public portfolio</a>';
+  if(pending)note($("#portfolio-feedback"),"Your latest portfolio submission is awaiting BISA admin/CEO approval. It will not appear publicly until it is approved. You can still edit and resubmit while it is pending.");
+  else if(approved)note($("#portfolio-feedback"),"Your approved portfolio is live. Any new edits must be reviewed and approved before the public version changes.");
  };
  const renderMedia=()=>{$("#portfolio-existing-media").innerHTML=items.map((x,i)=>'<label class="portfolio-media-item"><input type="checkbox" checked data-keep-media="'+i+'">'+(x.type==="video"?'<video src="'+esc(x.url)+'" muted></video>':'<img src="'+esc(x.url)+'" alt="">')+'<span>'+esc(x.title||"Portfolio item")+'</span></label>').join("")||'<p class="small-text muted">Your portfolio gallery is empty.</p>';};
  $("#portfolio-avatar")?.addEventListener("change",()=>{const f=$("#portfolio-avatar").files[0];if(f)$("#portfolio-avatar-name").textContent=f.name;});
@@ -40,7 +51,11 @@ async function initEditor(){
   const newFiles=[...($("#portfolio-gallery").files||[])];let added=[];
   for(let i=0;i<newFiles.length;i++){const f=newFiles[i];note($("#portfolio-feedback"),"Uploading portfolio media "+(i+1)+" of "+newFiles.length+"…");const url=await upload(f,user.id,"work");added.push({url,type:f.type.startsWith("video/")?"video":"image",title:f.name.replace(/\.[^.]+$/,"")});}
   const payload={id:user.id,username,full_name:$("#portfolio-full_name").value.trim(),headline:$("#portfolio-headline").value.trim(),bio:$("#portfolio-bio").value.trim(),campus:$("#portfolio-campus").value.trim(),location:$("#portfolio-location").value.trim(),avatar_url:avatarUrl||null,skills:split($("#portfolio-skills").value),services:split($("#portfolio-services").value),portfolio_items:[...kept,...added],website:safeUrl($("#portfolio-website").value),instagram:safeUrl($("#portfolio-instagram").value),linkedin:safeUrl($("#portfolio-linkedin").value),whatsapp:$("#portfolio-whatsapp").value.trim()||null,is_published:$("#portfolio-published").checked,updated_at:new Date().toISOString()};
-  const {error}=await db.from("member_portfolios").upsert(payload,{onConflict:"id"});if(error)throw error;current=payload;items=payload.portfolio_items;renderMedia();note($("#portfolio-feedback"),payload.is_published?"Your portfolio is saved and publicly visible.":"Your portfolio is saved as a draft. Turn on public visibility when you are ready.");$("#portfolio-public-link").innerHTML=payload.is_published?'<a class="button secondary small" target="_blank" rel="noopener" href="member-profile.html?u='+encodeURIComponent(username)+'">View my public portfolio</a>':"";
+  const {data:requestId,error}=await db.rpc("submit_bisa_member_portfolio",{p_profile:payload});if(error)throw error;
+  items=payload.portfolio_items;renderMedia();
+  note($("#portfolio-feedback"),"Thank you. Your portfolio has been submitted to the BISA admin/CEO for approval. It will only become visible publicly after it is approved. Any future changes, even a single-field edit, must also be approved before the public version is updated.");
+  $("#portfolio-public-link").innerHTML=current?.is_published?'<a class="button secondary small" target="_blank" rel="noopener" href="member-profile.html?u='+encodeURIComponent(current.username)+'">View currently approved public portfolio</a>':"";
+
  }catch(err){note($("#portfolio-feedback"),err.message||"Could not save your portfolio.",true);}finally{btn.disabled=false;}
  });
  load();
