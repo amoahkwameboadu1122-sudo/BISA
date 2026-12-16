@@ -141,3 +141,62 @@ body.bisa-admin-mode{background:#f5f3f6}body.bisa-admin-mode>header,body.bisa-ad
 @media(max-width:760px){.account-quick-nav{grid-template-columns:repeat(2,minmax(0,1fr))}.account-hero-mark{font-size:3rem}.account-dashboard-hero{padding:24px}}
 @media(max-width:520px){.account-dashboard{width:calc(100% - 26px);margin-top:17px}.account-dashboard-hero{padding:22px 18px;border-radius:19px}.account-identity{gap:12px}.account-avatar{width:62px;height:62px;flex-basis:62px;font-size:1.35rem}.account-identity h1{font-size:1.42rem}.account-hero-mark{display:none}.account-quick-nav{gap:8px;margin:12px 0 24px}.account-quick-nav a{padding:11px 9px;grid-template-columns:32px 1fr;column-gap:7px}.account-quick-nav a>span{width:32px;height:32px}.account-quick-nav strong{font-size:.78rem}.account-quick-nav small{font-size:.66rem}.account-dashboard-heading{align-items:flex-start;flex-direction:column}.portfolio-progress-copy{align-items:flex-start;flex-direction:column;gap:3px}.portfolio-progress-copy span{text-align:left}.portfolio-media-item{width:calc(50% - 6px)}}
 @media(prefers-reduced-motion:reduce){.account-quick-nav a,.account-quick-nav a>span,.account-section-card,.portfolio-progress-track span,.portfolio-media-item{transition:none!important}.account-section-card{opacity:1;transform:none}.account-quick-nav a:hover,.account-quick-nav a:focus-visible{transform:none}}
+
+
+/* BISA navigation interaction: expressive, clear and accessible */
+.site-header{transition:background .28s ease,box-shadow .28s ease}
+.site-header:has(.nav-links a:hover){box-shadow:0 9px 28px rgba(53,21,47,.08)}
+.nav-links{gap:clamp(5px,1vw,13px)}
+.nav-links a{
+ position:relative;isolation:isolate;display:inline-flex;align-items:center;
+ min-height:42px;padding:8px 13px;border-radius:12px;
+ color:#5e535d;font-weight:700;letter-spacing:.005em;
+ transition:color .22s ease,background .22s ease,transform .22s cubic-bezier(.2,.75,.25,1),box-shadow .22s ease;
+}
+.nav-links a::before{
+ content:"";position:absolute;z-index:-1;inset:0;border-radius:12px;
+ background:linear-gradient(120deg,rgba(255,176,46,.18),rgba(241,107,75,.10));
+ opacity:0;transform:scale(.88);transition:opacity .22s ease,transform .28s cubic-bezier(.2,.75,.25,1);
+}
+.nav-links a::after{
+ content:"";position:absolute;left:13px;right:13px;bottom:5px;height:2px;
+ border-radius:4px;background:linear-gradient(90deg,var(--gold),var(--coral));
+ transform:scaleX(0);transform-origin:left;transition:transform .26s cubic-bezier(.2,.75,.25,1);
+}
+.nav-links a:hover,.nav-links a:focus-visible{
+ color:var(--plum);transform:translateY(-2px);outline:none;
+}
+.nav-links a:hover::before,.nav-links a:focus-visible::before{opacity:1;transform:scale(1)}
+.nav-links a:hover::after,.nav-links a:focus-visible::after{transform:scaleX(1)}
+.nav-links a[aria-current=page]{
+ color:var(--plum);background:rgba(84,35,74,.075);font-weight:850;
+}
+.nav-links a[aria-current=page]::after{transform:scaleX(1)}
+.nav-links a[data-page="accounts"]{
+ margin-left:5px;padding-inline:18px;color:#fff;background:var(--gradient);
+ box-shadow:0 5px 14px rgba(84,35,74,.15);
+}
+.nav-links a[data-page="accounts"]::before{background:linear-gradient(120deg,rgba(255,176,46,.32),rgba(255,255,255,.12))}
+.nav-links a[data-page="accounts"]::after{background:var(--gold);left:18px;right:18px}
+.nav-links a[data-page="accounts"]:hover,.nav-links a[data-page="accounts"]:focus-visible{
+ color:#fff;transform:translateY(-2px);box-shadow:0 9px 20px rgba(84,35,74,.23)
+}
+.nav-links a[data-page="accounts"][aria-current=page]{background:linear-gradient(120deg,#35152f,#793b55);color:#fff}
+.menu-toggle{transition:background .2s ease,color .2s ease,border-color .2s ease,transform .2s ease}
+.menu-toggle:hover,.menu-toggle:focus-visible{background:var(--plum);color:#fff;border-color:var(--plum);transform:translateY(-1px);outline:3px solid rgba(241,107,75,.18);outline-offset:2px}
+@media(max-width:800px){
+ .nav-links{gap:5px;padding:12px 0 7px}
+ .nav-links a{width:100%;min-height:45px;padding:10px 14px;border-radius:10px}
+ .nav-links a::after{left:14px;right:auto;width:28px;bottom:5px}
+ .nav-links a[aria-current=page]::after{width:34px}
+ .nav-links a[data-page="accounts"]{width:100%;margin:5px 0 0;justify-content:center}
+ .nav-links a[data-page="accounts"]::after{left:calc(50% - 17px);right:auto;width:34px}
+}
+@media(hover:none){
+ .nav-links a:hover{transform:none}
+ .nav-links a:active{transform:scale(.985);background:rgba(84,35,74,.09)}
+}
+@media(prefers-reduced-motion:reduce){
+ .site-header,.nav-links a,.nav-links a::before,.nav-links a::after,.menu-toggle{transition:none!important}
+ .nav-links a:hover,.nav-links a:focus-visible{transform:none}
+}
