@@ -293,3 +293,105 @@ create policy bisa_member_portfolio_public_read on storage.objects for select to
 create policy bisa_member_portfolio_owner_insert on storage.objects for insert to authenticated with check(bucket_id='bisa-member-portfolio' and (storage.foldername(name))[1]=(select auth.uid())::text);
 create policy bisa_member_portfolio_owner_update on storage.objects for update to authenticated using(bucket_id='bisa-member-portfolio' and (storage.foldername(name))[1]=(select auth.uid())::text) with check(bucket_id='bisa-member-portfolio' and (storage.foldername(name))[1]=(select auth.uid())::text);
 create policy bisa_member_portfolio_owner_delete on storage.objects for delete to authenticated using(bucket_id='bisa-member-portfolio' and (storage.foldername(name))[1]=(select auth.uid())::text);
+
+
+-- Business profile video uploads. Videos are stored privately and only
+-- become readable by the public after their path is included in an approved
+-- business record. Owner uploads use <auth.uid()>/<random-file-name>.
+alter table public.businesses
+  add column if not exists media_urls jsonb not null default '[]'::jsonb;
+
+insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types)
+values('bisa-business-videos','bisa-business-videos',false,26214400,array['video/mp4','video/webm'])
+on conflict (id) do update set public=false,file_size_limit=excluded.file_size_limit,allowed_mime_types=excluded.allowed_mime_types;
+
+drop policy if exists "bisa business videos owner upload" on storage.objects;
+create policy "bisa business videos owner upload" on storage.objects for insert to authenticated
+with check(bucket_id='bisa-business-videos' and (storage.foldername(name))[1]=(select auth.uid())::text);
+drop policy if exists "bisa business videos owner read" on storage.objects;
+create policy "bisa business videos owner read" on storage.objects for select to authenticated
+using(bucket_id='bisa-business-videos' and (storage.foldername(name))[1]=(select auth.uid())::text);
+drop policy if exists "bisa business videos admin read" on storage.objects;
+create policy "bisa business videos admin read" on storage.objects for select to authenticated
+using(bucket_id='bisa-business-videos' and public.is_bisa_admin());
+drop policy if exists "bisa business videos approved public read" on storage.objects;
+create policy "bisa business videos approved public read" on storage.objects for select to anon,authenticated
+using(bucket_id='bisa-business-videos' and exists(
+  select 1 from public.businesses b
+  where b.status='approved'
+    and b.media_urls @> jsonb_build_array(jsonb_build_object('path',storage.objects.name))
+));
+
+drop policy if exists businesses_authenticated_submit on public.businesses;
+create policy businesses_authenticated_submit on public.businesses for insert to authenticated
+with check(
+  owner_id=(select auth.uid()) and status='pending'
+  and jsonb_typeof(coalesce(media_urls,'[]'::jsonb))='array'
+  and not exists(select 1 from jsonb_array_elements(coalesce(media_urls,'[]'::jsonb)) item
+    where coalesce(item->>'path','') not like (select auth.uid())::text || '/%')
+);
+
+create or replace function public.submit_bisa_business_update(p_business_id uuid,p_changes jsonb)
+returns uuid language plpgsql security definer set search_path to 'public'
+as $function$
+declare new_id uuid;
+begin
+ if auth.uid() is null then raise exception 'Sign in is required.'; end if;
+ if not exists(select 1 from public.businesses where id=p_business_id and owner_id=auth.uid()) then
+  raise exception 'You can only edit a business you own.';
+ end if;
+ if jsonb_typeof(p_changes)<>'object' or p_changes='{}'::jsonb then
+  raise exception 'Please provide business details to update.';
+ end if;
+ if exists(select 1 from public.business_update_requests where business_id=p_business_id and status='pending') then
+  raise exception 'This business already has an update awaiting review.';
+ end if;
+ if (p_changes-array['name','category','description','location','phone','website','image_urls','media_urls','opening_hours','price_range','service_area','social_links'])<>'{}'::jsonb then
+  raise exception 'The update contains unsupported fields.';
+ end if;
+ if p_changes?'image_urls' and jsonb_typeof(p_changes->'image_urls')<>'array' then
+  raise exception 'Images must be submitted as a list.';
+ end if;
+ if p_changes?'media_urls' then
+  if jsonb_typeof(p_changes->'media_urls')<>'array' then raise exception 'Business videos must be submitted as a list.'; end if;
+  if exists(select 1 from jsonb_array_elements(p_changes->'media_urls') item
+   where jsonb_typeof(item)<>'object' or coalesce(item->>'path','') not like auth.uid()::text || '/%') then
+   raise exception 'A submitted video does not belong to your account.';
+  end if;
+ end if;
+ insert into public.business_update_requests(business_id,owner_id,proposed_changes)
+ values(p_business_id,auth.uid(),p_changes) returning id into new_id;
+ return new_id;
+end;
+$function$;
+
+create or replace function public.review_bisa_business_update(p_request_id uuid,p_decision text)
+returns void language plpgsql security definer set search_path to 'public'
+as $function$
+declare req public.business_update_requests;
+begin
+ if auth.uid() is null or not public.is_bisa_admin() then raise exception 'Administrator access is required.'; end if;
+ if p_decision not in ('approved','rejected') then raise exception 'Invalid review decision.'; end if;
+ select * into req from public.business_update_requests where id=p_request_id and status='pending' for update;
+ if not found then raise exception 'This update is no longer awaiting review.'; end if;
+ if p_decision='approved' then
+  update public.businesses set
+   name=coalesce(req.proposed_changes->>'name',name),
+   category=coalesce(req.proposed_changes->>'category',category),
+   description=coalesce(req.proposed_changes->>'description',description),
+   location=coalesce(req.proposed_changes->>'location',location),
+   phone=coalesce(req.proposed_changes->>'phone',phone),
+   website=case when req.proposed_changes?'website' then nullif(req.proposed_changes->>'website','') else website end,
+   image_urls=case when req.proposed_changes?'image_urls' then req.proposed_changes->'image_urls' else image_urls end,
+   media_urls=case when req.proposed_changes?'media_urls' then req.proposed_changes->'media_urls' else media_urls end,
+   opening_hours=case when req.proposed_changes?'opening_hours' then nullif(req.proposed_changes->>'opening_hours','') else opening_hours end,
+   price_range=case when req.proposed_changes?'price_range' then nullif(req.proposed_changes->>'price_range','') else price_range end,
+   service_area=case when req.proposed_changes?'service_area' then nullif(req.proposed_changes->>'service_area','') else service_area end,
+   social_links=case when req.proposed_changes?'social_links' then req.proposed_changes->'social_links' else social_links end
+  where id=req.business_id and owner_id=req.owner_id;
+ end if;
+ update public.business_update_requests set status=p_decision,reviewed_at=now(),reviewed_by=auth.uid() where id=p_request_id;
+end;
+$function$;
+grant execute on function public.submit_bisa_business_update(uuid,jsonb) to authenticated;
+grant execute on function public.review_bisa_business_update(uuid,text) to authenticated;
