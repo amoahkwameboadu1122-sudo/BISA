@@ -28,6 +28,7 @@ async function initEditor(){
   const {data:pending,error:pendingError}=await db.from("member_portfolio_requests").select("id,proposed_profile,submitted_at").eq("member_id",user.id).eq("status","pending").order("submitted_at",{ascending:false}).limit(1).maybeSingle();
   if(pendingError){note($("#portfolio-feedback"),pendingError.message,true);return;}
   const data=pending?.proposed_profile||approved;
+  const avatar=$("#account-dashboard-avatar");if(avatar&&data?.avatar_url){const img=document.createElement("img");img.src=data.avatar_url;img.alt="Your portfolio profile photo";img.referrerPolicy="no-referrer";avatar.replaceChildren(img);}
   if(data){
    ["username","full_name","headline","bio","campus","location","website","instagram","linkedin","whatsapp"].forEach(k=>{const el=$("#portfolio-"+k);if(el)el.value=data[k]||"";});
    $("#portfolio-skills").value=(data.skills||[]).join(", ");$("#portfolio-services").value=(data.services||[]).join(", ");$("#portfolio-published").checked=!!data.is_published;
