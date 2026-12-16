@@ -395,3 +395,8 @@ end;
 $function$;
 grant execute on function public.submit_bisa_business_update(uuid,jsonb) to authenticated;
 grant execute on function public.review_bisa_business_update(uuid,text) to authenticated;
+
+revoke execute on function public.submit_bisa_business_update(uuid,jsonb) from public, anon;
+revoke execute on function public.review_bisa_business_update(uuid,text) from public, anon;
+grant execute on function public.submit_bisa_business_update(uuid,jsonb) to authenticated;
+grant execute on function public.review_bisa_business_update(uuid,text) to authenticated;
