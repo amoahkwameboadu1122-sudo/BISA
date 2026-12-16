@@ -120,3 +120,7 @@ body.bisa-admin-mode{background:#f5f3f6}body.bisa-admin-mode>header,body.bisa-ad
 @media(max-width:800px){.business-detail{grid-template-columns:1fr}.detail-media-stage{max-height:390px}.member-directory-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.contact-hero{grid-template-columns:1fr}.contact-intro{min-height:360px}}
 @media(max-width:600px){.container{width:min(100% - 28px,1140px)}.business-detail-card{padding:17px}.detail-facts{grid-template-columns:1fr 1fr;gap:8px}.detail-facts>div{padding:10px}.member-directory-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.member-card>img,.member-card-avatar{height:112px}.member-card-copy{padding:10px}.member-card-copy .eyebrow{font-size:.62rem}.member-card-copy h3{font-size:.9rem}.member-card-copy p{font-size:.75rem}.member-card-copy small{font-size:.67rem}.member-card-link{font-size:.72rem}.contact-page{padding-top:12px}.contact-intro{min-height:350px;padding:27px 23px}.contact-stamp{width:68px;height:68px;right:18px;bottom:18px}.contact-form-card{padding:21px}.section-head{align-items:flex-start;flex-direction:column}.nav-wrap{padding:10px 14px}}
 @media(prefers-reduced-motion:reduce){.contact-orbit,.contact-form-card{animation:none!important;transition:none!important}}
+
+/* Business video upload and responsive media previews */
+.owner-current-image video{display:block;width:132px;height:104px;object-fit:cover;border-radius:9px;background:#241a25}
+@media(max-width:540px){.owner-current-image video{width:112px;height:88px}}
