@@ -30,7 +30,9 @@ async function initEditor(){
  $("#portfolio-avatar")?.addEventListener("change",()=>{const f=$("#portfolio-avatar").files[0];if(f)$("#portfolio-avatar-name").textContent=f.name;});
  form.addEventListener("submit",async e=>{e.preventDefault();const btn=form.querySelector('[type="submit"]');btn.disabled=true;
  try{
-  const username=$("#portfolio-username").value.trim().toLowerCase();if(!/^[a-z0-9][a-z0-9._-]{2,29}$/.test(username))throw Error("Username must be 3–30 characters: letters, numbers, dots, underscores or hyphens.");
+  const typedUsername=$("#portfolio-username").value.trim().toLowerCase();
+  const username=typedUsername||current?.username||("member-"+user.id.replace(/-/g,"").slice(0,8));
+  if(username.length>30||! /^[a-z0-9._-]+$/.test(username))throw Error("Use only letters, numbers, dots, underscores or hyphens for your username (maximum 30 characters).");
   const avatarFile=$("#portfolio-avatar").files[0];if(avatarFile)avatarUrl=await upload(avatarFile,user.id,"avatar");
   const kept=items.filter((x,i)=>$('[data-keep-media="'+i+'"]')?.checked);
   const newFiles=[...($("#portfolio-gallery").files||[])];let added=[];
