@@ -243,7 +243,32 @@ create policy "BISA admins delete slideshow videos" on storage.objects for delet
 -- Public member portfolios (personal profiles are separate from business listings).
 create table if not exists public.member_portfolios (
  id uuid primary key references auth.users(id) on delete cascade,
- username text not null unique check (username ~ '^[a-z0-9][a-z0-9._-]{2,29}$'),
+ username text not null unique check (username ~ '^[a-z0-9._-]{1,30}
+ full_name text not null default '', headline text not null default '', bio text not null default '',
+ campus text not null default '', location text not null default '', avatar_url text,
+ skills text[] not null default '{}', services text[] not null default '{}',
+ portfolio_items jsonb not null default '[]'::jsonb,
+ website text, instagram text, linkedin text, whatsapp text,
+ is_published boolean not null default false,
+ created_at timestamptz not null default now(), updated_at timestamptz not null default now()
+);
+alter table public.member_portfolios enable row level security;
+create policy member_portfolios_public_read on public.member_portfolios for select to anon,authenticated using (is_published=true or id=(select auth.uid()));
+create policy member_portfolios_owner_insert on public.member_portfolios for insert to authenticated with check (id=(select auth.uid()));
+create policy member_portfolios_owner_update on public.member_portfolios for update to authenticated using (id=(select auth.uid())) with check (id=(select auth.uid()));
+grant select on public.member_portfolios to anon,authenticated;
+grant insert,update on public.member_portfolios to authenticated;
+
+-- Portfolio media is public to view, but only the signed-in owner can upload, replace or delete within their UUID folder.
+insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types)
+values('bisa-member-portfolio','bisa-member-portfolio',true,26214400,
+ array['image/jpeg','image/png','image/webp','image/gif','image/avif','video/mp4','video/webm'])
+on conflict(id) do update set public=true,file_size_limit=26214400,allowed_mime_types=excluded.allowed_mime_types;
+create policy bisa_member_portfolio_public_read on storage.objects for select to anon,authenticated using(bucket_id='bisa-member-portfolio');
+create policy bisa_member_portfolio_owner_insert on storage.objects for insert to authenticated with check(bucket_id='bisa-member-portfolio' and (storage.foldername(name))[1]=(select auth.uid())::text);
+create policy bisa_member_portfolio_owner_update on storage.objects for update to authenticated using(bucket_id='bisa-member-portfolio' and (storage.foldername(name))[1]=(select auth.uid())::text) with check(bucket_id='bisa-member-portfolio' and (storage.foldername(name))[1]=(select auth.uid())::text);
+create policy bisa_member_portfolio_owner_delete on storage.objects for delete to authenticated using(bucket_id='bisa-member-portfolio' and (storage.foldername(name))[1]=(select auth.uid())::text);
+),
  full_name text not null default '', headline text not null default '', bio text not null default '',
  campus text not null default '', location text not null default '', avatar_url text,
  skills text[] not null default '{}', services text[] not null default '{}',
