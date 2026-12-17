@@ -264,3 +264,6 @@ body.bisa-admin-mode{background:#f5f3f6}body.bisa-admin-mode>header,body.bisa-ad
 @media(max-width:800px){.listing-hero{grid-template-columns:1fr;padding:38px 0 25px}.listing-hero-card{min-height:300px}.listing-benefits{grid-template-columns:1fr}.listing-form-heading{align-items:flex-start;flex-direction:column;gap:7px}.about-story>div:first-child{position:static}}
 @media(max-width:560px){.listing-hero-card{padding:24px;min-height:285px}.listing-hero-actions .button{width:100%}.listing-benefits article{padding:14px}.listing-form-heading{margin-top:30px}.listing-form>button[type=submit]{width:100%}.about-hero{padding-top:35px}.about-hero-art{height:235px}}
 @media(prefers-reduced-motion:reduce){.listing-benefits article,.about-pillars article:after{transition:none!important}}
+
+/* Use the BISA gold logo dot instead of decorative sparkle glyphs */
+.contact-points i{display:inline-block;width:9px;height:9px;flex:0 0 9px;border-radius:50%;background:#ffb02e;box-shadow:0 0 0 5px #ffb02e24;font-size:0;line-height:0}
