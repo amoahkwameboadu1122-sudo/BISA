@@ -267,3 +267,28 @@ body.bisa-admin-mode{background:#f5f3f6}body.bisa-admin-mode>header,body.bisa-ad
 
 /* Use the BISA gold logo dot instead of decorative sparkle glyphs */
 .contact-points i{display:inline-block;width:9px;height:9px;flex:0 0 9px;border-radius:50%;background:#ffb02e;box-shadow:0 0 0 5px #ffb02e24;font-size:0;line-height:0}
+
+
+/* Final visual polish: BISA gold-circle motif and calmer page movement */
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+:focus-visible{outline:3px solid #ffb02e;outline-offset:3px}
+.about-hero-art{isolation:isolate}
+.about-hero-art:before{content:"";position:absolute;z-index:3;top:17%;right:18%;width:11px;height:11px;border-radius:50%;background:#ffb02e;box-shadow:0 0 0 7px #ffb02e24;pointer-events:none}
+.about-hero-art:after{z-index:-1}
+.about-hero-copy .actions{gap:13px}
+.about-story>div:last-child{padding:clamp(18px,3vw,30px);border-left:3px solid #ffb02e;background:linear-gradient(100deg,#fff7eb 0%,rgba(255,255,255,0) 100%);border-radius:0 14px 14px 0}
+.about-pillars article{min-height:210px;display:flex;flex-direction:column;align-items:flex-start}
+.about-pillars article p{margin-top:auto;padding-top:8px}
+.about-people{box-shadow:0 12px 34px rgba(84,35,74,.055)}
+.about-people-panel{border:1px solid #f0e5e2}
+.site-header{will-change:backdrop-filter}
+.nav-links a,.button,.category-tile{touch-action:manipulation}
+@media(max-width:760px){
+ .about-story>div:last-child{padding:18px;border-left-width:3px}
+ .about-pillars article{min-height:0}
+ .about-hero-art:before{top:14%;right:14%}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .about-orbit{animation:none!important}
+}
