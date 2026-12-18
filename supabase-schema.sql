@@ -400,3 +400,30 @@ revoke execute on function public.submit_bisa_business_update(uuid,jsonb) from p
 revoke execute on function public.review_bisa_business_update(uuid,text) from public, anon;
 grant execute on function public.submit_bisa_business_update(uuid,jsonb) to authenticated;
 grant execute on function public.review_bisa_business_update(uuid,text) to authenticated;
+
+
+-- Admin-only business rating moderation. Use an RPC so review decisions are
+-- checked against the current authenticated BISA admin identity.
+create or replace function public.review_bisa_business_rating(p_review_id uuid, p_decision text)
+returns void
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+begin
+  if auth.uid() is null or not public.is_bisa_admin() then
+    raise exception 'Administrator access is required.';
+  end if;
+  if p_decision not in ('approved','rejected') then
+    raise exception 'Decision must be approved or rejected.';
+  end if;
+  update public.business_reviews
+     set status = p_decision, reviewed_at = now(), reviewed_by = auth.uid()
+   where id = p_review_id and status = 'pending';
+  if not found then
+    raise exception 'This rating is no longer awaiting review.';
+  end if;
+end;
+$$;
+revoke all on function public.review_bisa_business_rating(uuid,text) from public, anon;
+grant execute on function public.review_bisa_business_rating(uuid,text) to authenticated;
