@@ -477,3 +477,27 @@ html{scroll-behavior:smooth;scroll-padding-top:92px}
  .detail-facts{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 }
 @media(max-width:420px){.detail-facts{grid-template-columns:1fr!important}.admin-review-card-top{align-items:flex-start}}
+
+/* Clearer rating summary directly on every business listing card */
+.business-card .card-body{gap:0}
+.business-card-rating{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin:0 0 12px;padding:9px 11px;border-radius:10px;background:#fff8eb;color:#69451f;font-size:.78rem;line-height:1.35}
+.business-card-rating .rating-stars{color:#d49320;font-size:1.05rem}
+.business-card-rating strong{color:var(--plum);font-size:.86rem}
+.business-card-rating>span:last-child{color:#765f4b}
+.business-card-rating.is-new{background:#f8f4f7;color:#705b6d}
+.rating-new-dot{width:7px;height:7px;border-radius:50%;background:var(--coral);flex:0 0 auto}
+.business-card .card-body>p:not(.business-card-rating){line-height:1.55}
+/* Business detail modal: consistent rhythm and readable content hierarchy */
+.business-detail-card{width:min(1080px,calc(100vw - 28px));overflow-y:auto}
+.business-detail-header{display:flex;align-items:flex-start;justify-content:space-between;gap:18px}
+.business-detail-header>div{min-width:0}
+.business-detail-header .close{flex:0 0 auto}
+.business-detail-info{gap:18px}
+.detail-overview{padding:clamp(16px,2vw,23px)}
+.detail-section-heading{padding:2px 2px 0}
+.detail-section-heading h3,.detail-overview h3{margin:5px 0 8px}
+.detail-facts>div{min-height:72px;display:flex;flex-direction:column;justify-content:center}
+.detail-contact-actions{padding-top:2px}
+.business-review-panel{background:#fffdfb}
+@media(max-width:800px){.business-detail-card{width:calc(100vw - 20px);max-height:94vh!important;padding:16px!important}.business-detail{grid-template-columns:minmax(0,1fr)!important;gap:18px!important}.business-detail-media{position:static!important}.detail-media-stage{aspect-ratio:16/10;max-height:300px}.business-detail-header{position:static;padding-bottom:13px;margin-bottom:14px}.detail-facts{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:440px){.detail-facts{grid-template-columns:1fr!important}.business-detail-card{width:calc(100vw - 12px);padding:13px!important}.business-detail-info{gap:13px}}
