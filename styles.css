@@ -529,3 +529,11 @@ html{scroll-behavior:smooth;scroll-padding-top:92px}
 @keyframes businessAccordionIn{from{opacity:.3;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:800px){.business-detail-info{gap:12px}.business-info-item>summary{padding:14px;min-height:70px}.business-info-content{padding:0 14px 16px}.detail-contact-actions{position:sticky;bottom:0}}
 @media(prefers-reduced-motion:reduce){.business-info-item,.accordion-chevron{transition:none}.business-info-content{animation:none}}
+
+/* Admin rating editor: controlled edits to stars, text and publication state */
+.admin-review-editor{display:grid;gap:12px;margin-top:15px;padding:16px;border:1px solid #e7d9e4;border-radius:12px;background:#fffaf5}
+.admin-review-editor label{display:grid;gap:6px;color:var(--plum);font-size:.84rem;font-weight:750}
+.admin-review-editor select,.admin-review-editor textarea{width:100%;padding:11px 12px;border:1px solid #d9ccd5;border-radius:9px;background:#fff;color:#292329;font:inherit}
+.admin-review-editor select:focus,.admin-review-editor textarea:focus{outline:3px solid #f16b4b35;border-color:#a77c9a}
+.admin-review-editor textarea{resize:vertical;line-height:1.5}
+.admin-review-editor button:disabled{opacity:.55;cursor:wait}
