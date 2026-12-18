@@ -537,3 +537,12 @@ html{scroll-behavior:smooth;scroll-padding-top:92px}
 .admin-review-editor select:focus,.admin-review-editor textarea:focus{outline:3px solid #f16b4b35;border-color:#a77c9a}
 .admin-review-editor textarea{resize:vertical;line-height:1.5}
 .admin-review-editor button:disabled{opacity:.55;cursor:wait}
+
+/* Business detail refinements: header scrolls away; long descriptions expand on demand */
+.business-detail-header{position:relative!important;top:auto!important;z-index:1!important;margin:0 0 20px!important}
+.business-detail-card{scroll-padding-top:12px}
+.detail-description{line-height:1.75;overflow-wrap:anywhere;white-space:pre-line}
+.detail-description:not(.is-expanded){display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:6;line-clamp:6;overflow:hidden}
+.detail-description-toggle{display:inline-flex;align-items:center;justify-content:center;margin-top:9px;padding:7px 13px;border:1px solid #e7d9e1;border-radius:999px;background:#fff;color:var(--plum);font-weight:750;font-size:.82rem;cursor:pointer}
+.detail-description-toggle:hover{border-color:var(--coral);color:var(--coral)}
+@media(max-width:760px){.business-detail-header{padding:4px 0 14px!important}.detail-description:not(.is-expanded){-webkit-line-clamp:5;line-clamp:5}}
