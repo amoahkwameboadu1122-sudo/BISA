@@ -648,3 +648,49 @@ html{scroll-behavior:smooth;scroll-padding-top:92px}
 .marketplace-category-links{display:flex;flex-wrap:wrap;gap:8px;padding:14px}
 .market-category-chip{border:1px solid #e7d6df;background:#fff;border-radius:999px;padding:8px 13px;color:var(--plum);font-size:.8rem;font-weight:750}
 .market-category-chip:hover{background:var(--plum);color:#fff;border-color:var(--plum)}
+
+
+/* BISA member status — WhatsApp-inspired, using existing brand colours */
+.member-status-manager{margin:22px 0;padding:22px;background:#fff;border:1px solid var(--line);border-radius:14px}
+.member-status-manager h2,.member-status-pane h2{margin:6px 0;color:var(--plum)}
+.member-status-manager form{display:grid;gap:12px;max-width:720px}
+.member-status-manager input[type=file]{padding:12px;background:#fff;border:1px dashed #cdb7c8;border-radius:10px;width:100%}
+.member-own-statuses{margin-top:24px}
+.member-own-status-grid,.member-status-bubbles{display:flex;gap:12px;overflow-x:auto;padding:8px 2px 14px}
+.member-own-status{min-width:190px;max-width:210px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.member-own-status img,.member-own-status video{width:100%;height:145px;object-fit:cover;background:#241b25}
+.member-own-status>div{padding:10px}
+.member-own-status small{color:var(--muted);font-size:.72rem}
+.member-own-status p{margin:5px 0 10px;font-size:.85rem}
+.member-status-ring{outline:3px solid var(--coral);outline-offset:3px;border-radius:50%!important}
+.member-status-live{display:inline-flex;margin-top:8px;color:#b34b37;font-size:.72rem;font-weight:850}
+.member-profile-tabs{display:flex;gap:8px;margin:24px 0 14px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.member-profile-tabs button{border:1px solid var(--line);border-radius:999px;padding:10px 18px;background:#fff;color:var(--plum);font-weight:800}
+.member-profile-tabs button.active{background:var(--plum);border-color:var(--plum);color:#fff}
+.member-status-pane{padding:18px 0 28px}
+.member-status-pane-head{display:flex;justify-content:space-between;align-items:center}
+.member-status-bubbles{align-items:flex-start}
+.member-status-bubble{position:relative;flex:0 0 112px;width:112px;border:0;background:transparent;padding:4px;text-align:center;color:var(--muted)}
+.member-status-bubble img{display:block;width:100px;height:145px;object-fit:cover;border-radius:14px;border:3px solid var(--coral);padding:2px;background:#fff}
+.member-status-video-mark{display:grid;place-items:center;width:100px;height:145px;border-radius:14px;border:3px solid var(--gold);background:var(--plum);color:#fff;font-size:2rem}
+.member-status-bubble small{display:block;margin-top:6px;font-size:.7rem}
+.bisa-status-viewer{position:fixed;inset:0;z-index:1000;display:none;place-items:center;background:rgba(13,9,14,.96);padding:16px}
+.bisa-status-viewer.open{display:grid}
+.bisa-status-shell{position:relative;width:min(430px,100%);height:min(820px,92vh);min-height:460px;background:#171219;border-radius:18px;overflow:hidden;color:#fff;display:flex;flex-direction:column;box-shadow:0 25px 80px #0008}
+.bisa-status-top{position:absolute;z-index:3;top:0;left:0;right:0;padding:12px 14px;background:linear-gradient(#0009,transparent)}
+.bisa-status-progress{display:flex;gap:4px;margin-bottom:12px}
+.bisa-status-progress span{height:3px;background:#ffffff65;flex:1;border-radius:4px;overflow:hidden}
+.bisa-status-progress span.done{background:#fff}
+.bisa-status-progress span.current i{display:block;height:100%;width:100%;background:#fff;animation:bisa-status-progress 5s linear}
+@keyframes bisa-status-progress{from{transform:translateX(-100%)}to{transform:translateX(0)}}
+.bisa-status-owner{display:flex;flex-direction:column;gap:1px;padding-right:45px}
+.bisa-status-owner small{font-size:.72rem;color:#eee}
+.bisa-status-close{position:absolute;right:12px;top:24px;border:0;background:#0006;color:#fff;border-radius:50%;width:36px;height:36px;font-size:1.7rem}
+.bisa-status-stage{height:100%;display:grid;place-items:center;background:#09080a}
+.bisa-status-stage img,.bisa-status-stage video{width:100%;height:100%;object-fit:contain}
+.bisa-status-prev,.bisa-status-next{position:absolute;z-index:2;top:45%;border:0;background:#0002;color:#fff;font-size:2.2rem;width:42px;height:70px}
+.bisa-status-prev{left:0}.bisa-status-next{right:0}
+.bisa-status-caption{position:absolute;bottom:24px;left:0;right:0;padding:35px 18px 16px;background:linear-gradient(transparent,#000b);text-align:center;font-weight:600}
+.bisa-status-view-count{position:absolute;bottom:7px;left:0;right:0;text-align:center;font-size:.7rem;color:#fff}
+@media(max-width:600px){.member-status-manager{padding:16px}.bisa-status-viewer{padding:0}.bisa-status-shell{width:100%;height:100%;max-height:none;border-radius:0}.member-status-bubble{flex-basis:94px;width:94px}.member-status-bubble img,.member-status-video-mark{width:84px;height:124px}}
+@media(prefers-reduced-motion:reduce){.bisa-status-progress span.current i{animation:none;width:100%}}
