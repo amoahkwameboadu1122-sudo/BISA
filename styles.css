@@ -742,3 +742,16 @@ input:focus,textarea:focus,select:focus{outline:3px solid rgba(255,176,46,.32);b
 .community-nav-prompt:hover{background:var(--vanilla)}
 
 .member-profile-avatar-wrap{position:relative;display:inline-flex;width:max-content;height:max-content}.member-profile-avatar-wrap .member-avatar{display:block}
+
+.account-panel-collapsed{display:none!important}
+.account-quick-nav a{transition:transform .2s,box-shadow .2s,border-color .2s}
+.account-quick-nav a.active,.account-quick-nav a:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 10px 25px rgba(84,35,74,.12)}
+.category-tile{min-height:154px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:14px;padding:22px;background:#fff;border:1px solid #efe3df;border-radius:18px;transition:transform .22s,box-shadow .22s,border-color .22s}
+.category-tile:hover{transform:translateY(-5px);box-shadow:0 15px 32px rgba(84,35,74,.12);border-color:#e6c6a6}
+.category-tile>span{width:66px;height:66px;display:grid;place-items:center;border-radius:17px;background:var(--vanilla);color:var(--plum)}
+.category-tile>span svg{width:47px;height:47px;display:block}
+.category-tile strong{font-size:1rem;color:var(--plum)}
+.community-chat-panel .bisa-chat-panel{display:flex!important;height:650px;max-height:75vh}
+.community-chat-panel .community-open-chat{display:none!important}
+.community-chat-panel .bisa-chat-messages{flex:1;min-height:320px;overflow:auto}
+@media(max-width:600px){.community-chat-panel .bisa-chat-panel{height:70vh;max-height:720px}.category-tile{min-height:130px}}
