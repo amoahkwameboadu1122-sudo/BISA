@@ -49,7 +49,7 @@
       if (!host || !live.length) return;
       const ids = [...new Set(live.map(x => x.business_id).filter(Boolean))];
       if (!ids.length) return;
-      const {data:businesses,error} = await db.from("businesses").select("id,name,image_urls").eq("status","approved").in("id",ids);
+      const {data:businesses,error} = await db.from("businesses").select("id,name,image_urls").eq("status","approved").or("listing_plan.eq.contract,listing_expires_at.is.null,listing_expires_at.gt."+new Date().toISOString()).in("id",ids);
       if (error) throw error;
       const map = new Map((businesses || []).map(b => [b.id,b]));
       const visible = live.filter(p => map.has(p.business_id));
