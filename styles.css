@@ -640,3 +640,11 @@ html{scroll-behavior:smooth;scroll-padding-top:92px}
 #marketplace-categories{width:100%;padding:12px;border:1px solid var(--line);border-radius:8px;margin:8px 0 12px}
 @media(max-width:850px){.market-promo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.market-promo-grid{grid-template-columns:1fr}.market-promo-card{grid-template-columns:96px 1fr}.market-promo-card img,.market-promo-art{width:96px;height:108px}.market-promo-heading{align-items:flex-start;flex-direction:column}}
+
+.marketplace-category-browser{margin:0 0 18px;background:#fff;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.marketplace-category-browser summary{padding:14px 17px;font-weight:850;color:var(--plum);cursor:pointer;display:flex;justify-content:space-between;list-style:none}
+.marketplace-category-browser summary::-webkit-details-marker{display:none}
+.marketplace-category-browser[open] summary{background:var(--vanilla);border-bottom:1px solid var(--line)}
+.marketplace-category-links{display:flex;flex-wrap:wrap;gap:8px;padding:14px}
+.market-category-chip{border:1px solid #e7d6df;background:#fff;border-radius:999px;padding:8px 13px;color:var(--plum);font-size:.8rem;font-weight:750}
+.market-category-chip:hover{background:var(--plum);color:#fff;border-color:var(--plum)}
