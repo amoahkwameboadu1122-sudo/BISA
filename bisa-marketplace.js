@@ -18,6 +18,20 @@
       const [categories,promos] = await Promise.all([read("marketplace_categories"),read("marketplace_promotions")]);
       const live = Array.isArray(promos) ? promos.filter(x => x && x.active) : [];
       window.BISAMarketplacePromos = live;
+      const annotateCards = () => {
+        const promosById = new Map(live.map(p => [p.business_id,p]));
+        $("[data-business]").forEach(card => {
+          if (card.querySelector(".business-promo-badge")) return;
+          const promo = promosById.get(card.dataset.business);
+          const tag = $(".card-body .tag",card);
+          if (promo && tag) { const badge=document.createElement("span"); badge.className="business-promo-badge"; badge.textContent=promo.badge || "FEATURED"; tag.after(badge); }
+        });
+      };
+      annotateCards();
+      if (!window.bisaPromoObserver && document.body) {
+        window.bisaPromoObserver = new MutationObserver(annotateCards);
+        window.bisaPromoObserver.observe(document.body,{childList:true,subtree:true});
+      }
       const categoryHost = $("#marketplace-category-links");if(categoryHost){const filter=$("#category-filter");const names=[...new Set([...(Array.isArray(categories)?categories:[]),...(filter?[...filter.options].map(o=>o.value).filter(Boolean):[])])].sort();categoryHost.innerHTML=names.map(c=>'<button type="button" class="market-category-chip" data-market-category="'+esc(c)+'">'+esc(c)+'</button>').join("")||'<p class="muted">Categories will appear as businesses are listed.</p>';$("[data-market-category]",categoryHost).forEach(btn=>btn.addEventListener("click",()=>{if(filter){filter.value=btn.dataset.marketCategory;filter.dispatchEvent(new Event("change",{bubbles:true}));$("#directory-list")?.scrollIntoView({behavior:"smooth",block:"start"});}}));}const select = $("#business-category");
       if (select && Array.isArray(categories) && categories.length) {
         const current = select.value;
