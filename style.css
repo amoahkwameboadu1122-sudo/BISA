@@ -17,6 +17,7 @@
   font-display: swap;
 }
 
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700;800&display=swap');
 :root {
   /* Replace these hex values with your brand colors */
   --brand-primary: #1f4e46;
@@ -28,7 +29,7 @@
   --brand-muted: #5c6663;
   --brand-border: #e3ddd3;
 
-  --font-display: 'Gilroy', 'Montserrat', sans-serif;
+  --font-display: 'Montserrat', sans-serif;
   --font-body: 'Montserrat', sans-serif;
   --radius: 8px;
 }
@@ -310,3 +311,6 @@ main {
   gap: 1rem;
   flex-wrap: wrap;
 }
+
+/* Legacy admin entry: consistent BISA typography and quiet navigation. */
+body{font-family:'Montserrat',sans-serif}input,textarea,select,.card-meta{font-family:'DM Sans',sans-serif}.nav-link,.nav-link:hover,.nav-link:focus,.nav-link.active{background:transparent!important;outline:0!important;box-shadow:none!important;border-color:transparent!important}.nav-link:after{display:none!important}
