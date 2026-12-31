@@ -619,3 +619,24 @@ html{scroll-behavior:smooth;scroll-padding-top:92px}
 @media(prefers-reduced-motion:reduce){
  .market-shortcuts a,.category-tile,.business-card{transition:none}
 }
+
+/* Marketplace offers, vendor pricing and admin merchandising */
+.business-card-price{font-weight:900;color:var(--plum);font-size:1rem;margin:3px 0 8px}
+.marketplace-promotions-section{padding-top:24px;padding-bottom:24px}
+.market-promo-heading{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:14px}
+.market-promo-heading h2{margin:5px 0;color:var(--plum)}
+.market-promo-heading>a{font-weight:800;color:var(--plum)}
+.market-promo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.market-promo-card{display:grid;grid-template-columns:112px 1fr;gap:13px;background:#fff;border:1px solid var(--line);border-radius:9px;padding:10px;box-shadow:0 6px 18px rgba(53,21,47,.06);transition:transform .2s,box-shadow .2s}
+.market-promo-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.market-promo-card img,.market-promo-art{width:112px;height:118px;object-fit:cover;border-radius:6px;background:var(--vanilla)}
+.market-promo-art{display:grid;place-items:center;background:var(--gradient);color:#fff;font-weight:900;font-size:1.5rem}
+.market-promo-card h3{margin:7px 0 5px;color:var(--plum);font-size:1rem}
+.market-promo-card p{margin:0 0 7px;color:var(--muted);font-size:.82rem;line-height:1.4}
+.market-promo-card strong{font-size:.75rem;color:var(--plum)}
+.business-promo-badge{display:inline-flex;background:var(--coral);color:#fff;font-size:.65rem;font-weight:900;letter-spacing:.07em;padding:5px 8px;border-radius:4px}
+.admin-market-promo{padding:12px 0;border-bottom:1px solid var(--line)}
+.admin-market-promo p{margin:5px 0;color:var(--muted);font-size:.85rem}
+#marketplace-categories{width:100%;padding:12px;border:1px solid var(--line);border-radius:8px;margin:8px 0 12px}
+@media(max-width:850px){.market-promo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.market-promo-grid{grid-template-columns:1fr}.market-promo-card{grid-template-columns:96px 1fr}.market-promo-card img,.market-promo-art{width:96px;height:108px}.market-promo-heading{align-items:flex-start;flex-direction:column}}
