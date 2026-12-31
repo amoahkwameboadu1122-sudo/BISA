@@ -728,3 +728,5 @@ input:focus,textarea:focus,select:focus{outline:3px solid rgba(255,176,46,.32);b
 .bisa-private-business label{display:grid;gap:4px;margin:9px 0;font-size:.86rem;font-weight:700}
 .bisa-private-business input,.bisa-private-business select{width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;background:#fff}
 @media(max-width:650px){.bisa-private-business-grid{grid-template-columns:1fr}.hero{padding-top:42px}}
+
+.chat-mark{display:inline-block;width:11px;height:11px;border-radius:50%;background:#ffb02e;box-shadow:0 0 0 4px rgba(255,176,46,.18);vertical-align:middle}
