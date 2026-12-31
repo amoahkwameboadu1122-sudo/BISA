@@ -18,7 +18,7 @@
       const [categories,promos] = await Promise.all([read("marketplace_categories"),read("marketplace_promotions")]);
       const live = Array.isArray(promos) ? promos.filter(x => x && x.active) : [];
       window.BISAMarketplacePromos = live;
-      const select = $("#business-category");
+      const categoryHost = $("#marketplace-category-links");if(categoryHost){const filter=$("#category-filter");const names=[...new Set([...(Array.isArray(categories)?categories:[]),...(filter?[...filter.options].map(o=>o.value).filter(Boolean):[])])].sort();categoryHost.innerHTML=names.map(c=>'<button type="button" class="market-category-chip" data-market-category="'+esc(c)+'">'+esc(c)+'</button>').join("")||'<p class="muted">Categories will appear as businesses are listed.</p>';$("[data-market-category]",categoryHost).forEach(btn=>btn.addEventListener("click",()=>{if(filter){filter.value=btn.dataset.marketCategory;filter.dispatchEvent(new Event("change",{bubbles:true}));$("#directory-list")?.scrollIntoView({behavior:"smooth",block:"start"});}}));}const select = $("#business-category");
       if (select && Array.isArray(categories) && categories.length) {
         const current = select.value;
         select.innerHTML = '<option value="">Choose a category</option>' + categories.map(c => '<option>'+esc(c)+'</option>').join("") + '<option>Other</option>';
