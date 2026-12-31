@@ -546,3 +546,76 @@ html{scroll-behavior:smooth;scroll-padding-top:92px}
 .detail-description-toggle{display:inline-flex;align-items:center;justify-content:center;margin-top:9px;padding:7px 13px;border:1px solid #e7d9e1;border-radius:999px;background:#fff;color:var(--plum);font-weight:750;font-size:.82rem;cursor:pointer}
 .detail-description-toggle:hover{border-color:var(--coral);color:var(--coral)}
 @media(max-width:760px){.business-detail-header{padding:4px 0 14px!important}.detail-description:not(.is-expanded){-webkit-line-clamp:5;line-clamp:5}}
+
+
+/* BISA marketplace refresh — stronger hierarchy, richer contrast, familiar shopping flow */
+.market-topline{background:var(--plum-deep);color:#fff;font-size:.76rem;font-weight:650}
+.market-topline-inner{min-height:34px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.market-topline a{color:var(--gold);font-weight:800}
+.market-topline a b,.market-shortcuts a b{margin-left:5px}
+.market-search-band{background:linear-gradient(100deg,#fff1da 0%,#fffaf3 55%,#ffe4d6 100%);padding:18px 0}
+.market-search-inner{grid-template-columns:.78fr 1.22fr}
+.market-search-inner h2{font-size:clamp(1.45rem,2.5vw,2rem);font-weight:850}
+.market-search{border:2px solid var(--plum);border-radius:9px;padding:5px;box-shadow:0 8px 24px rgba(53,21,47,.10)}
+.market-search input{padding:12px 14px;font-size:.96rem}
+.market-search .button{border-radius:7px;background:var(--plum);box-shadow:none}
+.market-search .button:hover{background:var(--coral)}
+.market-shortcuts{background:#fff;border-bottom:1px solid var(--line);box-shadow:0 5px 18px rgba(53,21,47,.035)}
+.market-shortcuts-inner{display:flex;align-items:center;gap:0;overflow-x:auto;scrollbar-width:none}
+.market-shortcuts-inner::-webkit-scrollbar{display:none}
+.market-shortcuts a{white-space:nowrap;padding:13px 19px;font-size:.82rem;font-weight:750;color:#5e4d5b;border-right:1px solid var(--line);transition:background .18s,color .18s}
+.market-shortcuts a:first-child{padding-left:0;color:var(--plum)}
+.market-shortcuts a:hover{background:var(--vanilla);color:var(--plum)}
+.marketplace-hero{padding:42px 0 44px;background:linear-gradient(120deg,#fffaf3 0%,#fff1da 52%,#f9d5c8 100%)}
+.marketplace-hero .hero-grid{gap:36px}
+.marketplace-hero-copy{padding:18px 0}
+.marketplace-hero .eyebrow{display:inline-flex;padding:7px 11px;border-radius:4px;background:var(--gold);color:#3c2337;letter-spacing:.12em}
+.marketplace-hero h1{max-width:650px;font-size:clamp(2.35rem,4.2vw,4.35rem);line-height:1.04;margin:16px 0}
+.marketplace-hero p{max-width:570px;color:#544650;font-size:1.08rem}
+.marketplace-points{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}
+.marketplace-points span{background:#fff;border:1px solid #ead7cf;border-radius:5px;padding:7px 10px;font-size:.78rem;font-weight:750;color:var(--plum)}
+.marketplace-hero .actions{margin-top:22px}
+.marketplace-hero .button{border-radius:7px}
+.marketplace-hero .hero-slideshow{height:365px;border-radius:12px 12px 12px 38px;border:5px solid rgba(255,255,255,.72);box-shadow:0 18px 40px rgba(53,21,47,.18)}
+.category-section{padding-top:34px}
+.category-section .section-head h2,.section-head h2{font-weight:850}
+.category-tiles{gap:10px}
+.category-tile{border-radius:8px;border-bottom:3px solid var(--gold);min-height:112px;box-shadow:0 5px 18px rgba(53,21,47,.045)}
+.category-tile:hover{border-bottom-color:var(--coral);transform:translateY(-3px)}
+.business-card{border-radius:9px;box-shadow:0 5px 18px rgba(53,21,47,.075)}
+.business-card img{height:190px}
+.business-card .button{border-radius:6px}
+.marketplace-browse-panel{margin:8px 0 22px;padding:23px;background:linear-gradient(110deg,#fff1da,#fffaf3);border:1px solid #f0d9c9;border-radius:12px}
+.marketplace-browse-heading{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:18px}
+.marketplace-browse-heading h2{margin:6px 0;font-size:clamp(1.5rem,3vw,2.2rem);color:var(--plum)}
+.marketplace-browse-heading p{margin:0;color:var(--muted)}
+.marketplace-browse-heading .button{white-space:nowrap;border-radius:6px}
+.marketplace-toolbar{display:grid;grid-template-columns:1fr 245px;gap:12px;margin:0;padding:0;background:transparent}
+.market-search-field,.market-category-field{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #ddcbd5;border-radius:7px;padding:0 13px}
+.market-search-field>span{font-size:1.55rem;color:var(--plum)}
+.market-search-field input,.market-category-field select{border:0!important;box-shadow:none!important;background:transparent!important;min-width:0}
+.market-category-field{display:block;padding:6px 12px}
+.market-category-field span{display:block;font-size:.67rem;text-transform:uppercase;letter-spacing:.08em;font-weight:800;color:var(--muted)}
+.market-category-field select{padding:3px 0;width:100%;font-weight:750;color:var(--plum)}
+@media(max-width:850px){
+ .market-topline-inner{padding-top:7px;padding-bottom:7px;flex-wrap:wrap}
+ .market-topline-inner>span:nth-child(2){display:none}
+ .marketplace-hero .hero-grid{gap:22px}
+ .marketplace-hero .hero-slideshow{height:300px}
+ .marketplace-toolbar{grid-template-columns:1fr 210px}
+}
+@media(max-width:600px){
+ .market-topline-inner{font-size:.69rem}
+ .market-topline-inner>a{margin-left:auto}
+ .market-shortcuts a{padding:11px 13px;font-size:.76rem}
+ .marketplace-hero{padding:28px 0}
+ .marketplace-hero .hero-grid{grid-template-columns:1fr;gap:20px}
+ .marketplace-hero .hero-slideshow{height:235px;order:2}
+ .marketplace-hero h1{font-size:2.55rem}
+ .marketplace-browse-panel{padding:16px}
+ .marketplace-browse-heading{align-items:flex-start;flex-direction:column}
+ .marketplace-toolbar{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+ .market-shortcuts a,.category-tile,.business-card{transition:none}
+}
