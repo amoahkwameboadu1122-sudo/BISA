@@ -14,8 +14,8 @@
   $$("[data-owner-edit]",host).forEach(b=>b.onclick=()=>open(businesses.find(x=>x.id===b.dataset.ownerEdit)));
  }
  async function open(b){
-  if(!b)return;editing=b;$("#owner-business-id").value=b.id;
-  const vals={"name":b.name,"category":b.category,"description":b.description,"location":b.location,"phone":b.phone,"website":b.website,"hours":b.opening_hours,"price":b.price_range,"area":b.service_area};
+  if(!b)return;editing=b;$("#owner-business-id").value=b.id;const {data:privateContact}=await db.from("business_private_contacts").select("phone").eq("business_id",b.id).maybeSingle();
+  const vals={"name":b.name,"category":b.category,"description":b.description,"location":b.location,"phone":privateContact?.phone||"","website":b.website,"hours":b.opening_hours,"price":b.price_range,"area":b.service_area};
   Object.entries(vals).forEach(([k,v])=>$("#owner-business-"+k).value=v||"");
   const socials=Array.isArray(b.social_links)?b.social_links:Object.values(b.social_links||{});
   $("#owner-business-socials").value=socials.join("\n");
