@@ -694,3 +694,37 @@ html{scroll-behavior:smooth;scroll-padding-top:92px}
 .bisa-status-view-count{position:absolute;bottom:7px;left:0;right:0;text-align:center;font-size:.7rem;color:#fff}
 @media(max-width:600px){.member-status-manager{padding:16px}.bisa-status-viewer{padding:0}.bisa-status-shell{width:100%;height:100%;max-height:none;border-radius:0}.member-status-bubble{flex-basis:94px;width:94px}.member-status-bubble img,.member-status-video-mark{width:84px;height:124px}}
 @media(prefers-reduced-motion:reduce){.bisa-status-progress span.current i{animation:none;width:100%}}
+
+/* BISA visual refinement */
+:root{--plum:#54234a;--plum-deep:#35152f;--gold:#ffb02e;--coral:#f16b4b;--vanilla:#fff1da;--ink:#28212a;--muted:#6d626b;--paper:#fffaf3;--line:#e8dedf;--shadow:0 14px 38px rgba(53,21,47,.09);--gradient:linear-gradient(135deg,#54234a,#6a3159);--warm-gradient:linear-gradient(135deg,#ffb02e,#f4a13b)}
+body{background:#fffaf5;color:#29232a}
+.site-header{background:rgba(255,250,245,.97);border-bottom-color:#e8dfe2}
+.nav-links{color:#514750}
+.nav-links a:hover,.nav-links a[aria-current=page]{color:#54234a}
+.button{background:#54234a;box-shadow:0 5px 14px rgba(84,35,74,.13)}
+.button:hover{background:#35152f;box-shadow:0 9px 20px rgba(84,35,74,.18)}
+.button.warm{background:#ffb02e;color:#35152f;box-shadow:none}
+.button.secondary{background:#fff;color:#54234a;border-color:#ded0d9}
+.card-body,.admin-card,.form-panel,.business-info-item,.category-tile{box-shadow:0 8px 25px rgba(53,21,47,.055)}
+.hero-slideshow{background:#54234a;box-shadow:0 18px 45px rgba(53,21,47,.12)}
+.eyebrow{color:#a94d3d}
+h1,h2,h3{color:#35152f}
+.notice{background:#fff1da;border:1px solid #f1d7aa;color:#49343b;border-radius:12px}
+.business-detail-card,.modal-card{border:1px solid #eee2e5;box-shadow:0 24px 70px rgba(35,20,34,.2)}
+.business-info-item[open] summary{background:#fff4e3}
+.business-info-item summary{color:#35152f}
+.business-card{border:1px solid #eee5e5;box-shadow:0 8px 26px rgba(53,21,47,.06);transition:transform .22s ease,box-shadow .22s ease}
+.business-card:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(53,21,47,.11)}
+input:focus,textarea:focus,select:focus{outline:3px solid rgba(255,176,46,.32);border-color:#b87924}
+.bisa-enquiry-form{display:grid;gap:12px;margin-top:14px;padding:18px;background:#fffaf5;border:1px solid var(--line);border-radius:14px}
+.bisa-enquiry-form label{display:grid;gap:5px;font-weight:700;color:var(--plum)}
+.bisa-enquiry-form input,.bisa-enquiry-form textarea{width:100%;border:1px solid var(--line);border-radius:9px;padding:11px;background:#fff}
+.bisa-enquiry-contact{padding:12px 14px;background:#fff1da;border-radius:10px;color:#35152f;font-weight:700}
+.bisa-admin-enquiry,.bisa-private-business{padding:16px;margin:12px 0;border:1px solid var(--line);border-radius:12px;background:#fff}
+.bisa-admin-enquiry h3,.bisa-private-business h3{margin:0 0 6px}
+.bisa-admin-enquiry p,.bisa-private-business p{margin:5px 0}
+.bisa-admin-enquiry-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.bisa-private-business-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.bisa-private-business label{display:grid;gap:4px;margin:9px 0;font-size:.86rem;font-weight:700}
+.bisa-private-business input,.bisa-private-business select{width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;background:#fff}
+@media(max-width:650px){.bisa-private-business-grid{grid-template-columns:1fr}.hero{padding-top:42px}}
